@@ -73,7 +73,7 @@ Fonctions utiles définies dans le script principal : `$` / `$$` (sélecteurs), 
 
 ### Animations complètes et animations douces
 
-L'attribut `data-motion` sur `<html>` vaut `full` ou `soft`. Il se règle avec les boutons « Complètes » et « Douces » du pied de page, et se met de lui-même sur `soft` quand l'appareil demande moins de mouvement.
+L'attribut `data-motion` sur `<html>` vaut `full` ou `soft`. Il se règle avec les boutons « Complètes » et « Douces » du pied de page. Par choix, il reste sur `full` même quand l'appareil demande moins de mouvement (`let soft=false` dans le script). En mode doux, un lien « Animations douces activées. Tout réactiver » apparaît sous la promesse de l'accueil.
 
 En mode doux :
 - Lenis et les effets GSAP sont coupés ;
@@ -125,10 +125,10 @@ Section épinglée sur environ 4 écrans :
 
 ### Trois pôles, opérations et brief (script « v4 »)
 - **Design** : une affiche faite de six formes (ronds, aplats, « Aa », « NMD ») passe d'une composition à l'autre toutes les 4 secondes, ou au clic sur l'affiche ou sur « Recomposer ». Les compositions sont dans le tableau `L`.
-- **3D** : deux anneaux entrelacés dessinés en WebGL (lancer de rayons dans un seul shader). Ils tournent seuls ; on les fait tourner en glissant. Le rendu ne tourne que lorsque l'objet est à l'écran.
+- **3D** : deux anneaux entrelacés dessinés en WebGL (lancer de rayons dans un seul shader). Ils tournent seuls ; on les fait tourner en glissant, ou au clavier avec les flèches une fois l'objet sélectionné (touche Tab). Le rendu ne tourne que lorsque l'objet est à l'écran.
 - **Web** : un faux site (Maison Rivage) et un téléphone (Braise) dont les pages défilent avec la page.
-- **Roue des opérations** : six mécaniques (`OPS`) ; la roue s'arrête sur l'une d'elles et le texte à côté la décrit.
-- **Brief** : les cases cochées écrivent une phrase (« Je souhaite… »). Elle peut être copiée, et elle est transmise à Calendly (voir plus bas).
+- **Roue des opérations** : six mécaniques (`OPS`) ; la roue s'arrête sur l'une d'elles et le texte à côté la décrit (annoncé aux lecteurs d'écran). Le bouton garde le focus pendant que la roue tourne.
+- **Brief** : trois groupes (« Votre projet », « Votre objectif », « Votre calendrier ») ; les cases cochées écrivent une phrase (« Je souhaite… »). Elle peut être copiée, et elle est transmise à Calendly (voir plus bas).
 - En mode « Animations douces », l'affiche ne change qu'au clic, l'objet 3D ne tourne qu'à la main et la roue tourne en moins d'une seconde.
 
 ## Licences et crédits
