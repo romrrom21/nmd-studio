@@ -17,3 +17,6 @@ secrets/
 # Fichiers de travail
 *.log
 *.tmp
+
+# Archive pour Hostinger
+*.zip

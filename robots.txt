@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://romrrom21.github.io/nmd-studio/sitemap.xml
+Sitemap: https://nmdstudio.fr/sitemap.xml
