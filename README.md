@@ -125,11 +125,11 @@ Section épinglée sur environ 4 écrans :
 
 ### Trois pôles, opérations et brief (script « v4 »)
 - **Design** : une affiche faite de six formes (ronds, aplats, « Aa », « NMD ») passe d'une composition à l'autre toutes les 4 secondes, ou au clic sur l'affiche ou sur « Recomposer ». Les compositions sont dans le tableau `L`.
-- **3D** : deux anneaux entrelacés dessinés en WebGL (lancer de rayons dans un seul shader). Ils tournent seuls ; on les fait tourner en glissant, ou au clavier avec les flèches une fois l'objet sélectionné (touche Tab). Le rendu ne tourne que lorsque l'objet est à l'écran.
+- **3D** : un petit atelier de modélisation en WebGL (lancer de rayons dans un seul shader). Quatre formes (`FORMS` : Bille, Flacon, Galet, Bague) à choisir avec les boutons ; sans action du visiteur, l'objet passe seul à la suivante toutes les 5 secondes. À chaque changement, le rendu bleu se retire, l'objet se transforme en argile, puis une ligne de rendu le balaie de bas en haut avec un compteur « Rendu N % ». On le fait tourner en glissant, ou avec les flèches une fois sélectionné (touche Tab). Le rendu ne tourne que lorsque l'objet est à l'écran.
 - **Web** : un faux site (Maison Rivage) et un téléphone (Braise) dont les pages défilent avec la page.
 - **Roue des opérations** : six mécaniques (`OPS`) ; la roue s'arrête sur l'une d'elles et le texte à côté la décrit (annoncé aux lecteurs d'écran). Le bouton garde le focus pendant que la roue tourne.
-- **Brief** : trois groupes (« Votre projet », « Votre objectif », « Votre calendrier ») ; les cases cochées écrivent une phrase (« Je souhaite… »). Elle peut être copiée, et elle est transmise à Calendly (voir plus bas).
-- En mode « Animations douces », l'affiche ne change qu'au clic, l'objet 3D ne tourne qu'à la main et la roue tourne en moins d'une seconde.
+- **Brief** : trois groupes (« Votre projet », « Votre objectif », « Votre calendrier ») ; les cases cochées écrivent une phrase (« Je souhaite… »). Le grand titre du contact et celui de la fenêtre de rendez-vous suivent le projet coché : « Parlons de votre boutique. », « … de votre marque. », « … de votre projet. » si plusieurs cases sont cochées (table `WORD`). Le titre rétrécit si le mot ne tient pas dans l'écran. Elle peut être copiée, et elle est transmise à Calendly (voir plus bas).
+- En mode « Animations douces », l'affiche ne change qu'au clic, l'objet 3D ne tourne qu'à la main et change de forme sans transition, et la roue tourne en moins d'une seconde.
 
 ## Licences et crédits
 

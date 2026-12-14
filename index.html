@@ -392,6 +392,9 @@ body.insim .top{transform:translateY(-110%)}
 .end{background:var(--a);color:#fff;overflow:hidden;padding-bottom:0}
 .end h2{font-size:clamp(46px,11vw,220px);line-height:.84;font-weight:900;text-transform:uppercase;letter-spacing:-.03em;white-space:nowrap;margin-top:22px}
 .end h2 span{display:inline-block;font-variation-settings:"wdth" var(--wd,92);transition:font-variation-settings .5s var(--ease)}
+.end h2 span.nw{animation:roadin .7s var(--ease) both;animation-delay:calc(var(--i)*28ms)}
+@keyframes roadin{from{opacity:0;transform:translateY(.32em);filter:blur(10px)}}
+[data-motion="soft"] .end h2 span.nw{animation:none}
 .end .l2{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:clamp(30px,5vw,60px);align-items:end}
 @media (max-width:720px){.end .l2{grid-template-columns:1fr}}
 .end p{font-size:clamp(18px,1.8vw,24px);max-width:38ch}
@@ -1044,7 +1047,15 @@ body.booking .cur{opacity:0!important}
 .pv-3d:active{cursor:grabbing}
 .pv-3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block;border-radius:inherit}
 .pv-3d canvas:focus-visible{outline:3px solid var(--a-k);outline-offset:-3px}
-.pv-3d .hint{position:absolute;left:0;right:0;bottom:6cqw;text-align:center;font-size:13px;color:#b4b9cc;letter-spacing:.04em;transition:opacity .6s}
+.pv-3d .hint{position:absolute;right:5cqw;top:5cqw;font-size:13px;color:#b4b9cc;letter-spacing:.04em;transition:opacity .6s}
+.pv-3d .rp{position:absolute;left:5cqw;top:5cqw;display:grid;gap:2px;pointer-events:none}
+.pv-3d .rp b{font-weight:800;font-variation-settings:"wdth" 64;text-transform:uppercase;font-size:clamp(22px,7cqw,40px);line-height:.9;color:#fff}
+.pv-3d .rp span{font-size:13px;color:#b4b9cc;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+.pv-3d .forms{position:absolute;left:0;right:0;bottom:5cqw;display:flex;justify-content:center;flex-wrap:wrap;gap:6px;padding:0 4cqw}
+.pv-3d .forms button{min-height:40px;padding:0 15px;border:1px solid rgba(255,255,255,.3);border-radius:99px;font-size:14px;color:#dfe2ec;background:rgba(5,6,8,.35);transition:background-color .3s,color .3s,border-color .3s}
+.pv-3d .forms button:hover{border-color:#fff;color:#fff}
+.pv-3d .forms button[aria-pressed="true"]{background:#fff;border-color:#fff;color:var(--k)}
+.pv-3d.nogl .forms,.pv-3d.nogl .rp{display:none}
 .pv-3d.used .hint{opacity:0}
 .pv-3d.nogl .hint{display:none}
 /* le site et le téléphone */
@@ -1138,7 +1149,7 @@ body.booking .cur{opacity:0!important}
 
 <header class="hd6" id="hd">
   <nav aria-label="Navigation"><a href="#simulations">Exemples</a><a href="#poles">Pôles</a><a href="#operations">Opérations</a><a href="#methode">Méthode</a></nav>
-  <a class="mk" href="#top" aria-label="Nomad Studio, haut de page"><i></i></a>
+  <a class="mk" href="#top" aria-label="NMD Studio, haut de page"><i></i></a>
   <div class="r"><a href="https://nmdstudio.fr/contact.html" data-cur="Go" data-book>Parlons-en</a></div>
 </header>
 
@@ -1320,8 +1331,11 @@ body.booking .cur{opacity:0!important}
 
   <article class="pole rev" aria-labelledby="pole-3">
     <div class="pv pv-3d fd" data-cur="Tourner">
-      <canvas id="obj3d" role="img" tabindex="0" aria-label="Objet 3D : deux anneaux bleus entrelacés. Faites-les tourner en glissant, ou avec les flèches du clavier."></canvas>
-      <p class="hint" aria-hidden="true">Glissez pour le faire tourner</p>
+      <canvas id="obj3d" role="img" tabindex="0" aria-label="Objet 3D : bille bleue. Faites-la tourner en glissant, ou avec les flèches du clavier."></canvas>
+      <p class="rp" aria-hidden="true"><b id="rpn">Bille</b><span id="rpv">Rendu 100 %</span></p>
+      <p class="hint" aria-hidden="true">Glissez pour tourner</p>
+      <div class="forms" role="group" aria-label="Forme à modéliser"><button type="button" aria-pressed="true">Bille</button><button type="button" aria-pressed="false">Flacon</button><button type="button" aria-pressed="false">Galet</button><button type="button" aria-pressed="false">Bague</button></div>
+      <p class="sr" id="rpl" aria-live="polite"></p>
     </div>
     <div class="pc fd">
       <h3 class="cond pn" id="pole-3">3D</h3>
@@ -1396,7 +1410,6 @@ body.booking .cur{opacity:0!important}
 
 
 <section class="wrap end blue" id="end" data-th="k">
-  <span class="eyebrow">Contact</span>
   <h2 id="road" aria-label="Parlons de votre site."></h2>
   <div class="l2">
     <div><p>30 minutes pour parler de votre projet et de vos clients : en visio, par téléphone ou autour d’un café à Casablanca. C’est offert, et sans engagement.</p>
@@ -1439,10 +1452,10 @@ body.booking .cur{opacity:0!important}
   <div class="sheet">
     <div class="side">
       <button class="x" type="button" aria-label="Fermer"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15"/></svg></button>
-      <span class="eyebrow">Rendez-vous · 30 min · offert</span>
       <h2 class="cond" id="bookt">Parlons de votre site.</h2>
       <p>Choisissez un créneau. On parle de votre projet, de vos clients et de ce que vous voulez leur faire ressentir.</p>
       <ul>
+        <li><b>Durée</b><span>30 minutes</span></li>
         <li><b>Où</b><span>En visio, par téléphone ou autour d’un café à Casablanca</span></li>
         <li><b>Combien</b><span>Rien. C’est offert et sans engagement</span></li>
         <li><b>Avec qui</b><span>Un seul interlocuteur, du premier appel à la mise en ligne</span></li>
@@ -1451,7 +1464,6 @@ body.booking .cur{opacity:0!important}
     <div class="main">
       <div class="wait" aria-live="polite"><i></i><span>Chargement de l’agenda…</span></div>
       <div class="done" role="status" tabindex="-1">
-        <span class="eyebrow">C’est noté</span>
         <h3 class="cond">À très <em>vite.</em></h3>
         <p>Vous allez recevoir une confirmation par e-mail avec le lien du rendez-vous. D’ici là, rien à préparer : venez avec vos envies.</p>
       </div>
@@ -1883,12 +1895,17 @@ $$('#amb button').forEach(b=>b.onclick=()=>{const k=b.dataset.a;if(k==='b'&&glRu
   amb=k;document.body.dataset.amb=k;$$('#amb button').forEach(x=>x.setAttribute('aria-pressed',x===b));});
 
 /* ================= 11 titre qui s'étire ================= */
-const road=$('#road');road.innerHTML=['Parlons de','votre site.'].map(l=>'<div>'+[...l].map(c=>c===' '?' ':'<span>'+c+'</span>').join('')+'</div>').join('');
-const rs=$$('span',road);let rt=0;
-function stretch(cx){rs.forEach(s=>{const b=s.getBoundingClientRect(),d=Math.abs(cx-(b.left+b.width/2))/(innerWidth*.3);s.style.setProperty('--wd',Math.round(122-clamp(d,0,1)*52));});}
+const road=$('#road');let rs=[],rt=0,rcx=innerWidth*.25,rword='';
+/* le titre se réécrit avec le brief : « Parlons de votre boutique. » ; il rétrécit si le mot est trop long pour l'écran */
+function roadFit(){road.style.fontSize='';const k=road.clientWidth/road.scrollWidth;if(k<1)road.style.fontSize=(parseFloat(getComputedStyle(road).fontSize)*k*.97)+'px';}
+function roadSet(w){if(w===rword)return;const first=!rword;rword=w;
+  let i=0;road.innerHTML=['Parlons de','votre '+w+'.'].map((l,li)=>'<div>'+[...l].map(c=>c===' '?' ':'<span'+(li&&!first?' class="nw" style="--i:'+(i++)+'"':'')+'>'+c+'</span>').join('')+'</div>').join('');
+  road.setAttribute('aria-label','Parlons de votre '+w+'.');const bt=document.getElementById('bookt');if(bt)bt.textContent='Parlons de votre '+w+'.';rs=$$('span',road);roadFit();stretch(rcx);}
+window.NMD_ROAD=roadSet;addEventListener('resize',()=>setTimeout(roadFit,150));
+function stretch(cx){rcx=cx;rs.forEach(s=>{const b=s.getBoundingClientRect(),d=Math.abs(cx-(b.left+b.width/2))/(innerWidth*.3);s.style.setProperty('--wd',Math.round(122-clamp(d,0,1)*52));});}
 $('#end').addEventListener('pointermove',e=>{if(e.pointerType==='mouse')stretch(e.clientX);});
 setInterval(()=>{if(soft||fine)return;rt+=.8;stretch(innerWidth*(.5+.5*Math.sin(rt)));},700);
-stretch(innerWidth*.25);
+roadSet('site');
 
 /* ================= 12 bac à billes ================= */
 const pit=$('#pit'),pc=$('#pitc'),px=pc.getContext('2d');let PW=0,PH=0,B=[],pitOn=false,grab=null,pm={x:0,y:0,px:0,py:0};
@@ -1992,49 +2009,82 @@ if(poster){
   poster.addEventListener('click',()=>{next();loop();});
 }
 
-/* --- l'objet 3D : un tore bleu dessiné au rayon, que l'on fait tourner --- */
+/* --- l'objet 3D : un atelier de modélisation. L'objet passe d'une forme à l'autre, en argile, puis le rendu le balaie de bas en haut --- */
 const cv=$('#obj3d');
 if(cv){
   const box=cv.parentElement;let gl=null;
   try{gl=cv.getContext('webgl',{antialias:false,alpha:false,depth:false,stencil:false,powerPreference:'low-power'});}catch(e){}
-  const FS=`precision highp float;uniform vec2 R;uniform float T;uniform vec2 A;
+  const FS=`precision highp float;uniform vec2 R;uniform float T;uniform vec2 A;uniform float KA;uniform float KB;uniform float M;uniform float RD;
 mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
 float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
+float sbox(vec3 p,vec3 b,float r){vec3 q=abs(p)-b+r;return length(max(q,0.))+min(max(q.x,max(q.y,q.z)),0.)-r;}
+float scyl(vec3 p,float r,float h){vec2 d=abs(vec2(length(p.xz),p.y))-vec2(r,h);return min(max(d.x,d.y),0.)+length(max(d,0.));}
+float sell(vec3 p,vec3 r){float k0=length(p/r),k1=length(p/(r*r));return k0*(k0-1.)/k1;}
 float tor(vec3 p,float R,float r){return length(vec2(length(p.xz)-R,p.y))-r;}
+float shape(float k,vec3 p){
+  if(k<.5)return length(p)-.78;
+  if(k<1.5){float b=sbox(p-vec3(0.,-.2,0.),vec3(.5,.52,.27),.16),n=scyl(p-vec3(0.,.42,0.),.12,.16),c=sbox(p-vec3(0.,.72,0.),vec3(.22,.13,.22),.06);return smin(smin(b,n,.08),c,.03);}
+  if(k<2.5){vec3 q=p;q.xy*=rot(.25);return sell(q,vec3(.86,.42,.68))+.012*sin(5.*p.x)*sin(4.*p.z);}
+  float r=tor(vec3(p.x,p.z,p.y+.12),.55,.13),g=length(p-vec3(0.,.64,0.))-.2;return smin(r,g,.06);}
 float map(vec3 p){p.yz*=rot(A.y);p.xz*=rot(A.x);
-  float d1=tor(p-vec3(-.34,0.,0.),.6,.19);
-  vec3 q=p-vec3(.34,0.,0.);q=vec3(q.x,q.z,-q.y);float d2=tor(q,.6,.19);
-  return smin(d1,d2,.06)+.012*sin(7.*p.x+T*1.3)*sin(7.*p.y+T*1.1)*sin(7.*p.z+T*.9);}
+  return mix(shape(KA,p),shape(KB,p),M)+.006*sin(7.*p.x+T*1.3)*sin(7.*p.y+T*1.1)*sin(7.*p.z+T*.9);}
 vec3 nrm(vec3 p){vec2 e=vec2(.0015,0.);return normalize(vec3(map(p+e.xyy)-map(p-e.xyy),map(p+e.yxy)-map(p-e.yxy),map(p+e.yyx)-map(p-e.yyx)));}
 void main(){vec2 uv=(gl_FragCoord.xy-.5*R)/R.y;vec3 ac=vec3(.19,.31,.94);
   vec3 col=mix(vec3(.027,.035,.06),vec3(.075,.1,.23),smoothstep(-.7,.9,uv.y));
   vec2 g=(uv-vec2(0.,-.4))*vec2(1.2,4.5);col+=ac*.3*exp(-dot(g,g)*2.5);
   vec3 ro=vec3(0.,0.,5.2),rd=normalize(vec3(uv,-1.5));float t=0.,hit=0.;
-  for(int i=0;i<80;i++){float d=map(ro+rd*t);if(d<.0015){hit=1.;break;}t+=d*.85;if(t>7.)break;}
-  if(hit>.5){vec3 p=ro+rd*t,n=nrm(p),l=normalize(vec3(.55,.75,.6));
-    float dif=max(dot(n,l),0.),fre=pow(1.-max(dot(n,-rd),0.),3.),sp=pow(max(dot(n,normalize(l-rd)),0.),80.);
-    col=ac*(.1+.85*dif)+ac*.28*(.5+.5*n.y);vec3 r=reflect(rd,n);
-    col+=vec3(.75,.82,1.)*smoothstep(.55,.95,r.y)*.38+vec3(.55,.62,1.)*fre*.85+vec3(1.)*sp*1.1;}
+  for(int i=0;i<96;i++){float d=map(ro+rd*t);if(d<.0015){hit=1.;break;}t+=d*.75;if(t>7.)break;}
+  if(hit>.5){vec3 p=ro+rd*t,n=nrm(p),l=normalize(vec3(.55,.75,.6)),h=normalize(l-rd);
+    float dif=max(dot(n,l),0.),fre=pow(1.-max(dot(n,-rd),0.),3.),sp=pow(max(dot(n,h),0.),80.);
+    vec3 blue=ac*(.1+.85*dif)+ac*.28*(.5+.5*n.y);vec3 r=reflect(rd,n);
+    blue+=vec3(.75,.82,1.)*smoothstep(.55,.95,r.y)*.38+vec3(.55,.62,1.)*fre*.85+vec3(1.)*sp*1.1;
+    vec3 clay=vec3(.94,.92,.89)*(.2+.68*dif+.14*(.5+.5*n.y))+vec3(.3,.36,.7)*fre*.16+vec3(1.)*pow(max(dot(n,h),0.),14.)*.05;
+    float L=mix(-1.15,1.15,RD),k=smoothstep(L+.012,L-.012,p.y);
+    col=mix(clay,blue,k)+vec3(.55,.66,1.)*exp(-abs(p.y-L)*60.)*step(.001,RD)*step(RD,.999)*1.3;}
   gl_FragColor=vec4(pow(col,vec3(.92)),1.);}`;
-  let ok=false,uR,uT,uA;
+  let ok=false,uR,uT,uA,uKA,uKB,uM,uRD;
   if(gl){const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o;},pg=gl.createProgram();
     gl.attachShader(pg,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));gl.attachShader(pg,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pg);
     if(gl.getProgramParameter(pg,gl.LINK_STATUS)){ok=true;gl.useProgram(pg);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
-      const a=gl.getAttribLocation(pg,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);uR=gl.getUniformLocation(pg,'R');uT=gl.getUniformLocation(pg,'T');uA=gl.getUniformLocation(pg,'A');}}
+      const a=gl.getAttribLocation(pg,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
+      [uR,uT,uA,uKA,uKB,uM,uRD]=['R','T','A','KA','KB','M','RD'].map(n=>gl.getUniformLocation(pg,n));}}
   if(!ok){box.classList.add('nogl');cv.setAttribute('aria-hidden','true');cv.removeAttribute('tabindex');}
   else{
     let ax=.5,ay=-.3,vx=.006,vy=0,drag=null,vis=false,dirty=true,T=0,last=performance.now();
+    /* la forme : ka -> kb (mo de 0 à 1), puis le rendu rd balaie l'objet de bas en haut */
+    const FORMS=['Bille','Flacon','Galet','Bague'],chips=$$('.forms button',box),rpn=$('#rpn'),rpv=$('#rpv'),rpl=$('#rpl');
+    let ka=0,kb=0,mo=1,rd=1,rd0=1,anim=0,auto=true,lastCh=performance.now(),shown='';
+    const cl=(x)=>Math.max(0,Math.min(1,x)),eo=x=>1-Math.pow(1-x,3),eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+    const status=s=>{if(s!==shown){shown=s;rpv.textContent=s;}};
+    const NAMES=['bille bleue','flacon bleu','galet bleu','bague bleue'];
+    const label=()=>cv.setAttribute('aria-label','Objet 3D : '+NAMES[kb]+'. Faites-le tourner en glissant, ou avec les flèches du clavier.');
+    function pick(k,user){
+      if(user)auto=false;
+      chips.forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
+      lastCh=performance.now();
+      if(k===kb&&!anim)return;
+      ka=anim?(mo<.5?ka:kb):kb;kb=k;rpn.textContent=FORMS[k];label();
+      if(soft()){ka=kb;mo=1;rd=1;anim=0;status('Rendu 100 %');rpl.textContent=FORMS[k]+' : rendu terminé.';dirty=true;return;}
+      mo=0;rd0=rd;anim=performance.now();dirty=true;}
+    chips.forEach((b,i)=>b.addEventListener('click',()=>pick(i,true)));
     const size=()=>{const k=Math.min(devicePixelRatio||1,1.5)*(innerWidth<700?.55:.7);cv.width=Math.max(2,Math.round(box.clientWidth*k));cv.height=Math.max(2,Math.round(box.clientHeight*k));gl.viewport(0,0,cv.width,cv.height);dirty=true;};
     size();addEventListener('resize',()=>setTimeout(size,120));
-    box.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};vx=0;vy=0;box.classList.add('used');});
+    box.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag={x:e.clientX,y:e.clientY};vx=0;vy=0;box.classList.add('used');});
     addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;vx=dx*.009;vy=dy*.007;ax+=vx;ay=Math.max(-1.3,Math.min(1.3,ay+vy));dirty=true;});
     const up=()=>{drag=null;};addEventListener('pointerup',up);addEventListener('pointercancel',up);
     cv.addEventListener('keydown',e=>{const K={ArrowLeft:[-.25,0],ArrowRight:[.25,0],ArrowUp:[0,-.2],ArrowDown:[0,.2]}[e.key];if(!K)return;e.preventDefault();vx=0;vy=0;ax+=K[0];ay=Math.max(-1.3,Math.min(1.3,ay+K[1]));box.classList.add('used');dirty=true;});
-    seen(box,v=>{vis=v;dirty=true;},0);
+    seen(box,v=>{vis=v;dirty=true;if(v)lastCh=performance.now();},0);
     (function f(now){const dt=Math.min(now-last,50);last=now;
       if(vis&&!document.hidden){const still=soft();
         if(!drag&&!still){vx+=(.006-vx)*.03;vy*=.92;ax+=vx*dt/16;ay=Math.max(-1.3,Math.min(1.3,ay+vy));T+=dt/1000;dirty=true;}
-        if(dirty){gl.uniform2f(uR,cv.width,cv.height);gl.uniform1f(uT,T);gl.uniform2f(uA,ax,ay);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);dirty=false;}}
+        if(anim){const e=now-anim;
+          /* 1 · le rendu se retire (argile)  2 · la forme se transforme  3 · le rendu remonte */
+          rd=rd0*(1-eo(cl(e/380)));mo=eio(cl((e-260)/900));
+          if(e>1150){rd=eo(cl((e-1150)/1500));status('Rendu '+Math.round(rd*100)+' %');}else status('Modélisation…');
+          if(e>=2650){anim=0;ka=kb;mo=1;rd=1;status('Rendu 100 %');rpl.textContent=FORMS[kb]+' : rendu terminé.';}
+          dirty=true;}
+        else if(auto&&!still&&!drag&&now-lastCh>5200)pick((kb+1)%FORMS.length,false);
+        if(dirty){gl.uniform2f(uR,cv.width,cv.height);gl.uniform1f(uT,T);gl.uniform2f(uA,ax,ay);gl.uniform1f(uKA,ka);gl.uniform1f(uKB,kb);gl.uniform1f(uM,mo);gl.uniform1f(uRD,rd);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);dirty=false;}}
       requestAnimationFrame(f);})(last);
   }
 }
@@ -2072,7 +2122,9 @@ if(wh&&go){
 const bf=$('#brief');
 if(bf){const sum=$('#bsum'),cp=$('#bcopy'),EMPTY=sum.textContent;
   const and=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' et '+a[a.length-1];
+  const WORD={'une identité':'marque','une campagne':'campagne','de la 3D':'produit','un site vitrine':'site','une boutique en ligne':'boutique','une opération en ligne':'jeu'};
   const upd=()=>{const p=$$('input[name=p]:checked',bf).map(i=>i.value),g=$('input[name=g]:checked',bf),t=$('input[name=t]:checked',bf);
+    if(window.NMD_ROAD)window.NMD_ROAD(p.length===1?WORD[p[0]]:p.length?'projet':'site');
     if(!p.length&&!g&&!t){sum.textContent=EMPTY;window.NMD_BRIEF='';cp.hidden=true;return;}
     let txt='Je souhaite '+(p.length?and(p):'un projet sur mesure');if(g)txt+=' pour '+g.value;if(t)txt+=', '+t.value;txt+='.';
     sum.textContent='« '+txt+' »';window.NMD_BRIEF=txt;cp.hidden=false;cp.textContent='Copier mon brief';};
