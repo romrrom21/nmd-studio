@@ -135,3 +135,13 @@ L'ancienne « éclosion » WebGL et la « fumée de lumière » de l'accueil son
 | zephyr-patio.webp | 1565020244281-fe53df7df170 |
 
 Les marques des exemples (Maison Rivage, OUED architectes, Braise, Dar Zéphyr) sont fictives.
+
+## Prise de rendez-vous (Calendly)
+
+Les 4 boutons de contact (« Parlons-en », « Démarrer un projet », « Parlons du vôtre », « Réserver un créneau ») portent l’attribut `data-book`. Ils ouvrent une fenêtre aux couleurs du site (`<dialog id="book">`) qui affiche l’agenda Calendly.
+
+- **Activer :** mettre le lien Calendly dans `data-url` de `<dialog id="book">`, par exemple `data-url="https://calendly.com/votre-nom/30min"`.
+- **Sans lien :** les boutons gardent leur adresse d’origine (`nmdstudio.fr/contact.html`).
+- L’agenda n’est chargé qu’à la première ouverture : aucun script ni cookie Calendly sur la page avant le clic.
+- Après une réservation, Calendly prévient la page et la fenêtre affiche « À très vite. ».
+- Fermeture : bouton ×, touche Échap ou clic hors de la fenêtre. Le défilement doux (Lenis) est mis en pause tant qu’elle est ouverte.
