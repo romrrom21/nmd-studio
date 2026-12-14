@@ -3,7 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NMD Studio · Sites immersifs sur mesure</title>
+<title>NMD Studio · Design, 3D et sites immersifs sur mesure · Casablanca</title>
+<meta name="description" content="NMD Studio, studio de création à Casablanca : design, 3D et sites web immersifs sur mesure. Un seul interlocuteur, de l’idée à la mise en ligne.">
+<meta name="theme-color" content="#050608">
+<link rel="canonical" href="https://romrrom21.github.io/nmd-studio/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="NMD Studio">
+<meta property="og:title" content="NMD Studio · Un site qui vous ressemble">
+<meta property="og:description" content="NMD Studio, studio de création à Casablanca : design, 3D et sites web immersifs sur mesure. Un seul interlocuteur, de l’idée à la mise en ligne.">
+<meta property="og:url" content="https://romrrom21.github.io/nmd-studio/">
+<meta property="og:image" content="https://romrrom21.github.io/nmd-studio/images/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="NMD Studio, un site qui vous ressemble.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"NMD Studio","url":"https://romrrom21.github.io/nmd-studio/","image":"https://romrrom21.github.io/nmd-studio/images/og.jpg","description":"NMD Studio, studio de création à Casablanca : design, 3D et sites web immersifs sur mesure. Un seul interlocuteur, de l’idée à la mise en ligne.","areaServed":"Maroc","address":{"@type":"PostalAddress","addressLocality":"Casablanca","addressCountry":"MA"},"knowsAbout":["Identité visuelle","Design graphique","Modélisation 3D","Sites web sur mesure","Pages d’opération et jeux concours"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@400..700&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&display=swap" rel="stylesheet">
@@ -862,7 +880,7 @@ footer .tog{flex-wrap:wrap}
 .hero>.seedball.seedball{position:fixed;left:0;top:0;z-index:0;margin:0;border-radius:50%;pointer-events:none;transform-origin:50% 50%;background:radial-gradient(circle at 34% 30%,#a9b6ff 0,#3050F0 52%,#1a2a99 100%);box-shadow:0 0 .35em .1em rgba(80,110,255,.85),0 0 1.4em .4em rgba(60,90,255,.35);will-change:transform}
 /* ===== harmonisation : 2 polices (Archivo pour les grands titres, Inter pour tout le reste), un seul langage d'animation, le fil bleu ===== */
 :root{--sans:"Inter",system-ui,-apple-system,sans-serif}
-#pourquoi .txt,#pourquoi p,#savoir-faire li,#savoir-faire p:not(.wide):not(.cond),#methode p,.end p,.seq+.sec p{font-family:var(--sans);letter-spacing:-.005em}
+#pourquoi .txt,#pourquoi p,#poles li,#poles p:not(.wide):not(.cond):not(.pt),#operations p,#operations li,.brief,#methode p,.end p,.seq+.sec p{font-family:var(--sans);letter-spacing:-.005em}
 #pourquoi h3.wide{font-family:var(--sans);font-weight:600;font-stretch:100%;font-variation-settings:normal;text-transform:none;font-size:clamp(20px,2vw,26px);letter-spacing:-.02em;color:#fff;display:flex;align-items:baseline;gap:.55em}
 #pourquoi h3.wide::before{content:"";flex:none;width:.42em;height:.42em;border-radius:50%;background:var(--a);box-shadow:0 0 .5em rgba(80,110,255,.8);transform:translateY(-.05em)}
 main p.wide:not(.hsub),.sec p.wide{font-family:var(--sans);font-weight:600;font-stretch:100%;font-size:12px;letter-spacing:.16em}
@@ -988,6 +1006,119 @@ body.booking .cur{opacity:0!important}
   .book h2{font-size:clamp(34px,10vw,52px)}
   .book .x{top:12px;right:14px}
 }
+
+/* ================= v4 · trois pôles ================= */
+.poles .sfh .txt{max-width:40ch;font-size:clamp(16px,1.3vw,19px)}
+.pole{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,96px);align-items:center;padding:clamp(56px,9vw,130px) 0;border-top:1px solid #23273a}
+.pole:first-of-type{margin-top:clamp(40px,6vw,90px)}
+.pole.rev .pv{order:2}
+.pn{font-size:clamp(84px,12vw,200px);line-height:.8}
+.pole .pt{font-weight:800;font-variation-settings:"wdth" 125;text-transform:uppercase;color:var(--a-k);font-size:clamp(15px,1.35vw,20px);letter-spacing:.01em;line-height:1.1;margin:clamp(18px,2vw,28px) 0 16px}
+.pole .txt{font-size:clamp(16px,1.25vw,19px)}
+.po{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:26px 0}
+.po li{border:1px solid #33384c;border-radius:99px;padding:8px 14px;font-size:14px;color:#dfe2ec;transition:border-color .3s,background-color .3s}
+.po li:hover{border-color:var(--a-k);background-color:rgba(48,80,240,.16)}
+.pd{color:#b4b9cc;font-size:15px;max-width:44ch}.pd b{color:#fff;font-weight:600}
+.pv{position:relative;overflow:hidden;border-radius:clamp(12px,1.4vw,20px);aspect-ratio:4/5;width:min(100%,calc(84svh*.8));justify-self:center;container-type:size;box-shadow:0 40px 80px -40px rgba(0,0,0,.7)}
+/* l'affiche */
+.pv-design{background:#EFEBE3;cursor:pointer}
+.pp .e{position:absolute;left:calc(var(--x)*1cqw);top:calc(var(--y)*1cqw);width:calc(var(--w)*1cqw);height:calc(var(--h,var(--w))*1cqw);transform:rotate(calc(var(--r,0)*1deg));
+  transition:left 1.2s var(--ease) var(--d),top 1.2s var(--ease) var(--d),width 1.2s var(--ease) var(--d),height 1.2s var(--ease) var(--d),transform 1.2s var(--ease) var(--d),font-size 1.2s var(--ease) var(--d),color .6s,background-color .6s}
+.pp .e1{--d:0s;border-radius:50%;background:var(--a)}
+.pp .e2{--d:.06s;background:var(--k)}
+.pp .e3{--d:.12s;background:var(--a)}
+.pp .e4{--d:.18s;border-radius:50%;background:var(--c4,#6F86FF)}
+.pp .e5,.pp .e6{width:auto;height:auto;line-height:.78;white-space:nowrap}
+.pp .e5{--d:.1s;font-family:"Fraunces",Georgia,serif;font-style:italic;font-weight:400;font-size:calc(var(--s)*1cqw);color:var(--k)}
+.pp .e6{--d:.16s;font-weight:800;font-variation-settings:"wdth" 64;text-transform:uppercase;font-size:calc(var(--s)*1cqw);color:var(--c6,var(--k))}
+.sw{position:absolute;left:0;right:0;bottom:0;height:9cqw;display:flex;font-size:max(10px,2.2cqw);font-weight:600;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.sw span{flex:1;background:var(--c);color:var(--t,#fff);display:flex;align-items:center;padding:0 2.6cqw}
+.pbtn{flex:1.3;display:flex;align-items:center;justify-content:center;gap:8px;border:0;background:#fff;color:var(--k);font:inherit;letter-spacing:.04em;cursor:pointer;transition:background-color .3s,color .3s}
+.pbtn svg{width:1.15em;height:1.15em;transition:transform .6s var(--ease)}
+.pbtn:hover{background:var(--a);color:#fff}.pbtn:hover svg{transform:rotate(-180deg)}
+.pbtn:focus-visible{outline:3px solid var(--a);outline-offset:-3px}
+[data-motion="soft"] .pp .e{transition-duration:.01s}
+/* l'objet 3D */
+.pv-3d{background:radial-gradient(110% 80% at 50% 25%,#141b3c 0%,#07090f 65%);touch-action:pan-y;cursor:grab}
+.pv-3d:active{cursor:grabbing}
+.pv-3d canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.pv-3d .hint{position:absolute;left:0;right:0;bottom:6cqw;text-align:center;font-size:13px;color:#b4b9cc;letter-spacing:.04em;transition:opacity .6s}
+.pv-3d.used .hint{opacity:0}
+.pv-3d.nogl .hint{display:none}
+/* le site et le téléphone */
+.pv-web{background:linear-gradient(165deg,#111735,#06070b 70%)}
+.bw{position:absolute;left:6cqw;top:9cqw;width:84cqw;height:74cqw;border-radius:1.6cqw;overflow:hidden;background:#FBF7F0;box-shadow:0 30px 60px -20px rgba(0,0,0,.65)}
+.bwbar{position:relative;z-index:1;height:6.5cqw;display:flex;align-items:center;gap:1.2cqw;padding:0 2.4cqw;background:#ECEEF3;color:#5b6072;font-size:max(9px,2.1cqw)}
+.bwbar i{width:1.6cqw;height:1.6cqw;border-radius:50%;background:#cfd3de}
+.bwbar span{margin-left:1.6cqw;background:#fff;border-radius:99px;padding:.5cqw 2.4cqw;flex:1;max-width:46cqw}
+.bwv{position:absolute;inset:6.5cqw 0 0;overflow:hidden}
+.bwp{transform:translateY(calc(var(--wp,.2)*-46cqw));will-change:transform;color:#0F1F38;font-family:"Fraunces",Georgia,serif}
+.bwh{position:relative;height:44cqw}
+.bwh img,.bwg img,.php img{display:block;width:100%;object-fit:cover}
+.bwh img{height:100%}
+.bwh b{position:absolute;left:5cqw;bottom:5cqw;color:#fff;font-weight:400;font-size:6.4cqw;line-height:1;max-width:12ch;text-shadow:0 2px 20px rgba(0,0,0,.35)}
+.bwr{padding:4.4cqw 5cqw}
+.bwr small{font-family:var(--f);font-size:max(9px,2.1cqw);letter-spacing:.1em;text-transform:uppercase;color:#4a5875}
+.bwg{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6cqw;margin-top:2.4cqw}
+.bwg img{aspect-ratio:3/4;border-radius:.8cqw}
+.bwr.dark{background:#0F1F38;color:#F6EBDD;display:grid;gap:3cqw;padding-bottom:9cqw}
+.bwr.dark b{font-weight:400;font-size:4.6cqw;line-height:1.05;max-width:16ch}
+.bwr.dark span{justify-self:start;font-family:var(--f);font-size:max(9px,2.1cqw);font-weight:600;background:#F6EBDD;color:#0F1F38;padding:1.4cqw 2.6cqw;border-radius:99px}
+.ph6{position:absolute;right:5cqw;bottom:6cqw;width:31cqw;height:62cqw;border-radius:5cqw;background:#050608;padding:1.3cqw;box-shadow:0 30px 50px -14px rgba(0,0,0,.75),0 0 0 1px #2a2e40;transform:translateY(calc(var(--wp,.2)*-5cqw))}
+.phv{height:100%;border-radius:3.8cqw;overflow:hidden;background:#1B1416}
+.php{transform:translateY(calc(var(--wp,.2)*-30cqw));color:#F2E8DC;font-family:"Fraunces",Georgia,serif;text-align:center}
+.php img{aspect-ratio:4/5}
+.php b{display:block;font-weight:400;font-size:6cqw;margin-top:3cqw}
+.php small{display:block;font-family:var(--f);font-size:max(8px,1.7cqw);letter-spacing:.08em;text-transform:uppercase;color:#CDBFB0;margin:1cqw 0 3cqw}
+.php span{display:inline-block;margin:3cqw 0 6cqw;font-family:var(--f);font-size:max(8px,1.9cqw);font-weight:600;border:1px solid #F2E8DC;border-radius:99px;padding:1.2cqw 3cqw}
+@media (max-width:860px){
+  .pole{grid-template-columns:1fr}
+  .pole.rev .pv{order:0}
+  .pv{width:100%}
+}
+
+/* ================= v4 · la roue des opérations ================= */
+.opg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,6vw,110px);align-items:center}
+.ops .opc>.txt{margin-top:clamp(22px,3vw,36px);font-size:clamp(16px,1.3vw,19px)}
+.opr{margin-top:clamp(30px,4vw,50px);padding-top:22px;border-top:1px solid #2a2e40;min-height:10em}
+.opr h3{font-size:clamp(34px,4.2vw,64px);transition:opacity .4s,filter .4s}
+.opr p{color:#c9cddb;margin-top:12px;max-width:40ch;transition:opacity .4s,filter .4s}
+.opr.wait h3,.opr.wait p{opacity:.2;filter:blur(5px)}
+.wheel{position:relative;width:min(100%,560px);aspect-ratio:1;justify-self:center}
+.wh{position:absolute;inset:0;border-radius:50%;transition:transform 4.8s cubic-bezier(.12,.68,.06,1);box-shadow:0 50px 100px -40px rgba(48,80,240,.6)}
+.wh svg{width:100%;height:100%;display:block;overflow:visible}
+.wh text{font-family:var(--f);font-weight:800;font-size:8.6px;letter-spacing:.02em;text-transform:uppercase;font-variation-settings:"wdth" 70}
+.wpt{position:absolute;left:50%;top:-12px;width:30px;height:36px;transform:translateX(-50%);background:#fff;clip-path:polygon(0 0,100% 0,50% 100%);z-index:2;filter:drop-shadow(0 6px 10px rgba(0,0,0,.4))}
+.wgo{position:absolute;left:50%;top:50%;width:28%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;border:0;background:#fff;color:var(--k);font:800 clamp(15px,1.7vw,22px)/1 var(--f);font-variation-settings:"wdth" 64;text-transform:uppercase;padding:0 4%;cursor:pointer;z-index:2;box-shadow:0 12px 30px rgba(0,0,0,.5);transition:transform .4s var(--ease),background-color .3s,color .3s}
+.wgo:hover{background:var(--a);color:#fff;transform:translate(-50%,-50%) scale(1.05)}
+.wgo:disabled{cursor:progress;transform:translate(-50%,-50%) scale(.96)}
+.wgo:focus-visible{outline:3px solid var(--a-k);outline-offset:5px}
+[data-motion="soft"] .wh{transition-duration:.8s}
+@media (max-width:860px){.opg{grid-template-columns:1fr;gap:0}.opc{display:contents}.opc>h2{order:1}.opc>.txt{order:2}.wheel{order:3;width:min(100%,440px);margin-top:44px}.opr{order:4;min-height:0}.opc>.po{order:5}}
+
+/* ================= v4 · méthode : et après ================= */
+.after{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px 40px;align-items:baseline;margin-top:clamp(50px,8vw,120px);padding-top:clamp(26px,3vw,40px);border-top:1px solid #2a2e40}
+.after h3{font-size:clamp(44px,6vw,96px)}
+.after .txt{font-size:clamp(16px,1.3vw,19px)}
+@media (max-width:720px){.after{grid-template-columns:1fr}}
+
+/* ================= v4 · contact : le brief ================= */
+.brief{margin-top:clamp(28px,3.4vw,44px);display:grid;gap:20px}
+.brief fieldset{border:0;min-width:0}
+.brief legend{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.82);margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;cursor:pointer}
+.chips input{position:absolute;opacity:0;width:1px;height:1px;pointer-events:none}
+.chips span{display:inline-block;padding:10px 16px;border-radius:99px;border:1px solid rgba(255,255,255,.55);font-size:15px;line-height:1.2;transition:background-color .25s,color .25s,border-color .25s}
+.chips label:hover span{border-color:#fff}
+.chips input:checked+span{background:#fff;color:var(--a);border-color:#fff}
+.chips input:focus-visible+span{outline:2px solid #fff;outline-offset:3px}
+.brief .bsum{font-size:clamp(18px,1.7vw,24px);line-height:1.35;max-width:34ch;font-weight:600;min-height:2.7em;margin-top:6px}
+.end .bcta{flex-direction:column;align-items:flex-end;justify-content:flex-end;gap:14px}
+.bcopy{background:none;border:0;color:#fff;font:600 15px/1.2 var(--f);text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:6px 2px}
+.bcopy:hover{text-decoration-thickness:2px}
+.bcopy:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (max-width:720px){.end .bcta{align-items:stretch}}
 </style>
 </head>
 <body data-amb="a">
@@ -1002,19 +1133,18 @@ body.booking .cur{opacity:0!important}
 <div class="amb" id="amb" role="group" aria-label="Choisir l’ambiance du fond"><span>Ambiance</span><button type="button" data-a="a" aria-pressed="true">Poussière</button><button type="button" data-a="b" aria-pressed="false">Liquide</button><button type="button" data-a="c" aria-pressed="false">Constellation</button></div>
 
 <header class="hd6" id="hd">
-  <nav aria-label="Navigation"><a href="#simulations">Exemples</a><a href="#savoir-faire">Savoir-faire</a><a href="#methode">Méthode</a></nav>
+  <nav aria-label="Navigation"><a href="#simulations">Exemples</a><a href="#poles">Pôles</a><a href="#operations">Opérations</a><a href="#methode">Méthode</a></nav>
   <a class="mk" href="#top" aria-label="Nomad Studio, haut de page"><i></i></a>
   <div class="r"><a href="https://nmdstudio.fr/contact.html" data-cur="Go" data-book>Parlons-en</a></div>
 </header>
 
 <main>
 <section class="hero" id="top">
-  <canvas id="fluid" aria-hidden="true"></canvas>
   <div class="reel" aria-hidden="true">
-    <img src="images/rivage-jour.webp" alt="" decoding="async" fetchpriority="high">
-    <img src="images/oued-facade.webp" alt="" decoding="async">
-    <img src="images/braise-feu.webp" alt="" decoding="async">
-    <img src="images/zephyr-patio.webp" alt="" decoding="async">
+    <img src="images/rivage-jour.webp" srcset="images/rivage-jour-1200.webp 1200w, images/rivage-jour.webp 2000w" sizes="100vw" alt="" decoding="async" fetchpriority="high">
+    <img src="images/oued-facade.webp" srcset="images/oued-facade-1200.webp 1200w, images/oued-facade.webp 2000w" sizes="100vw" alt="" decoding="async">
+    <img src="images/braise-feu.webp" srcset="images/braise-feu-1200.webp 1200w, images/braise-feu.webp 2000w" sizes="100vw" alt="" decoding="async">
+    <img src="images/zephyr-patio.webp" srcset="images/zephyr-patio-1200.webp 1200w, images/zephyr-patio.webp 2000w" sizes="100vw" alt="" decoding="async">
     <i class="veil"></i><i class="grn"></i>
   </div>
   <h1 class="logo" aria-label="NMD Studio"><span class="ln">NMD</span><span class="hz"></span><span class="ln">STUDIO<i class="dot" id="dot"><b></b></i></span></h1>
@@ -1053,7 +1183,7 @@ body.booking .cur{opacity:0!important}
 <section class="sec">
   <div class="stmt">
   <h2 class="cond big rv" style="margin:0"><span class="l"><span>Un site n’est</span></span><span class="l"><span>pas une</span></span><span class="l"><span style="color:var(--a-k)">brochure.</span></span></h2>
-  <p class="txt fd" style="font-size:clamp(17px,1.5vw,21px)">C’est un lieu que l’on traverse. Nous dessinons des sites qui se parcourent comme un film, et dont vos clients se souviennent. Ce que vous voyez ici, la lumière qui réagit à votre main, la colonne qui tourne, les exemples qui vivent, nous le fabriquons pour vous.</p>
+  <p class="txt fd" style="font-size:clamp(17px,1.5vw,21px)">C’est un lieu que l’on traverse. Nous dessinons des sites qui se parcourent comme un film, et dont vos clients se souviennent. Ce que vous voyez ici, la lumière qui suit votre main, les exemples qui vivent, l’objet 3D que vous faites tourner, nous le fabriquons pour vous.</p>
   </div>
 </section>
 
@@ -1069,8 +1199,8 @@ body.booking .cur{opacity:0!important}
       <div class="site s-rivage">
         <svg class="rfx" aria-hidden="true" width="0" height="0"><filter id="rwater" x="0" y="0" width="100%" height="100%"><feTurbulence id="rturb" type="fractalNoise" baseFrequency="0.006 0.09" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
         <div class="rscene day">
-          <img class="ph" src="images/rivage-jour.webp" alt="Villa contemporaine et piscine à débordement face à l’océan" loading="lazy" decoding="async">
-          <img class="ph water" src="images/rivage-jour.webp" alt="" loading="lazy" decoding="async">
+          <img class="ph" src="images/rivage-jour.webp" srcset="images/rivage-jour-1200.webp 1200w, images/rivage-jour.webp 2000w" sizes="100vw" alt="Villa contemporaine et piscine à débordement face à l’océan" loading="lazy" decoding="async">
+          <img class="ph water" src="images/rivage-jour.webp" srcset="images/rivage-jour-1200.webp 1200w, images/rivage-jour.webp 2000w" sizes="100vw" alt="" loading="lazy" decoding="async">
           <div class="gold" aria-hidden="true"></div>
           <button type="button" class="hs" style="--x:55%;--y:73%;--i:0" data-k="0"><i></i><span><b>Piscine à débordement</b>18 m, chauffée toute l’année</span></button>
           <button type="button" class="hs" style="--x:66%;--y:56%;--i:1" data-k="1"><i></i><span><b>Vue mer</b>180°, sans vis-à-vis</span></button>
@@ -1078,7 +1208,7 @@ body.booking .cur{opacity:0!important}
           <button type="button" class="hs side" style="--x:82%;--y:66%;--i:3" data-k="3"><i></i><span><b>Jardin</b>Bougainvilliers et palmiers</span></button>
         </div>
         <div class="rscene dusk">
-          <img class="ph" src="images/rivage-soir.webp" alt="" loading="lazy" decoding="async">
+          <img class="ph" src="images/rivage-soir.webp" srcset="images/rivage-soir-1200.webp 1200w, images/rivage-soir.webp 2000w" sizes="100vw" alt="" loading="lazy" decoding="async">
           <i class="stars" aria-hidden="true"></i><i class="stars s2" aria-hidden="true"></i>
           <div class="lights" aria-hidden="true"><i style="--x:30%;--y:76%"></i><i style="--x:48%;--y:66%"></i><i style="--x:66%;--y:70%"></i><i style="--x:84%;--y:52%"></i><i style="--x:40%;--y:63%;--d:1.4s"></i><i style="--x:72%;--y:58%;--d:.7s"></i></div>
         </div>
@@ -1110,8 +1240,8 @@ body.booking .cur{opacity:0!important}
         </div>
         <div class="ovis">
           <svg id="axo" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Un immeuble en axonométrie éclatée qui s’assemble étage par étage"></svg>
-          <figure class="real"><img src="images/oued-facade.webp" alt="Façade d’immeuble en béton clair et brique orange" loading="lazy" decoding="async"></figure>
-          <figure class="mat w2"><img src="images/oued-brique.webp" alt="Détail de façade en brique et béton" loading="lazy" decoding="async"><figcaption>Matière</figcaption></figure>
+          <figure class="real"><img src="images/oued-facade.webp" srcset="images/oued-facade-1200.webp 1200w, images/oued-facade.webp 2000w" sizes="100vw" alt="Façade d’immeuble en béton clair et brique orange" loading="lazy" decoding="async"></figure>
+          <figure class="mat w2"><img src="images/oued-brique.webp" srcset="images/oued-brique-1200.webp 1200w, images/oued-brique.webp 2000w" sizes="(max-width: 760px) 100vw, 50vw" alt="Détail de façade en brique et béton" loading="lazy" decoding="async"><figcaption>Matière</figcaption></figure>
         </div>
       </div><i class="prog" aria-hidden="true"></i></div>
   </article>
@@ -1123,9 +1253,9 @@ body.booking .cur{opacity:0!important}
         <canvas id="embers" aria-hidden="true"></canvas>
         <nav class="snav" aria-hidden="true"><b>Braise</b><span>La carte</span><span>La cave</span><em>Réserver</em></nav>
         <div class="btrack">
-          <div class="bp hero"><img src="images/braise-feu.webp" alt="Flammes vives sur un grill au feu de bois" loading="lazy" decoding="async"><div><small>Cuisine de feu · Casablanca</small><h3>Braise</h3><p>Un menu en sept temps, cuit au bois, servi au comptoir.</p></div></div>
-          <div class="bp dish"><figure><img src="images/braise-poulpe.webp" alt="Poulpe grillé dressé sur une assiette sombre" loading="lazy" decoding="async"></figure><div><small>Premier temps</small><h4>Poulpe, harissa fumée, citron confit</h4><p>Saisi sur la braise, laqué au piment doux.</p></div></div>
-          <div class="bp dish"><figure><img src="images/braise-agneau.webp" alt="Viande grillée sur les flammes" loading="lazy" decoding="async"></figure><div><small>Quatrième temps</small><h4>Agneau de l’Atlas, purée d’herbes</h4><p>Douze heures près du feu, jus court au safran.</p></div></div>
+          <div class="bp hero"><img src="images/braise-feu.webp" srcset="images/braise-feu-1200.webp 1200w, images/braise-feu.webp 2000w" sizes="100vw" alt="Flammes vives sur un grill au feu de bois" loading="lazy" decoding="async"><div><small>Cuisine de feu · Casablanca</small><h3>Braise</h3><p>Un menu en sept temps, cuit au bois, servi au comptoir.</p></div></div>
+          <div class="bp dish"><figure><img src="images/braise-poulpe.webp" srcset="images/braise-poulpe-1200.webp 1200w, images/braise-poulpe.webp 2000w" sizes="(max-width: 760px) 100vw, 50vw" alt="Poulpe grillé dressé sur une assiette sombre" loading="lazy" decoding="async"></figure><div><small>Premier temps</small><h4>Poulpe, harissa fumée, citron confit</h4><p>Saisi sur la braise, laqué au piment doux.</p></div></div>
+          <div class="bp dish"><figure><img src="images/braise-agneau.webp" srcset="images/braise-agneau-1200.webp 1200w, images/braise-agneau.webp 2000w" sizes="(max-width: 760px) 100vw, 50vw" alt="Viande grillée sur les flammes" loading="lazy" decoding="async"></figure><div><small>Quatrième temps</small><h4>Agneau de l’Atlas, purée d’herbes</h4><p>Douze heures près du feu, jus court au safran.</p></div></div>
           <div class="bp fin"><small>Du mardi au samedi · dès 19 h 30</small><h4>Une table pour ce soir&nbsp;?</h4><span class="sbtn">Réserver</span></div>
         </div>
       </div><i class="prog" aria-hidden="true"></i></div>
@@ -1135,8 +1265,8 @@ body.booking .cur{opacity:0!important}
     <div class="case-meta"><b>Dar Zéphyr</b><span>Riad · la caméra traverse l’arche</span><i>4 / 4</i></div>
     <div class="frame"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>darzephyr.ma</span></div>
       <div class="site s-zephyr">
-        <img class="ph patio" src="images/zephyr-patio.webp" alt="Patio de riad avec bassin et végétation" loading="lazy" decoding="async">
-        <img class="ph arch" src="images/zephyr-arche.webp" alt="Arche sculptée ouvrant sur la cour d’un palais de Marrakech" loading="lazy" decoding="async">
+        <img class="ph patio" src="images/zephyr-patio.webp" srcset="images/zephyr-patio-1200.webp 1200w, images/zephyr-patio.webp 2000w" sizes="100vw" alt="Patio de riad avec bassin et végétation" loading="lazy" decoding="async">
+        <img class="ph arch" src="images/zephyr-arche.webp" srcset="images/zephyr-arche-1200.webp 1200w, images/zephyr-arche.webp 2000w" sizes="100vw" alt="Arche sculptée ouvrant sur la cour d’un palais de Marrakech" loading="lazy" decoding="async">
         <div class="scrim"></div>
         <nav class="snav" aria-hidden="true"><b>Dar Zéphyr</b><span>Chambres</span><span>Table</span><em>Réserver</em></nav>
         <div class="cp w0"><small>Riad · Médina de Marrakech</small><h3>Dar <em>Zéphyr</em></h3><p>Poussez la porte.</p></div>
@@ -1154,10 +1284,10 @@ body.booking .cur{opacity:0!important}
 <section class="seq" id="seq" aria-label="Alors nous dessinons des sites qui se traversent comme un film.">
   <div class="pin6" aria-hidden="true">
     <div class="screen">
-      <img class="sh" src="images/rivage-jour.webp" alt="" loading="lazy" decoding="async">
-      <img class="sh" src="images/oued-facade.webp" alt="" loading="lazy" decoding="async">
-      <img class="sh" src="images/braise-feu.webp" alt="" loading="lazy" decoding="async">
-      <img class="sh" src="images/zephyr-patio.webp" alt="" loading="lazy" decoding="async">
+      <img class="sh" src="images/rivage-jour.webp" srcset="images/rivage-jour-1200.webp 1200w, images/rivage-jour.webp 2000w" sizes="100vw" alt="" loading="lazy" decoding="async">
+      <img class="sh" src="images/oued-facade.webp" srcset="images/oued-facade-1200.webp 1200w, images/oued-facade.webp 2000w" sizes="100vw" alt="" loading="lazy" decoding="async">
+      <img class="sh" src="images/braise-feu.webp" srcset="images/braise-feu-1200.webp 1200w, images/braise-feu.webp 2000w" sizes="100vw" alt="" loading="lazy" decoding="async">
+      <img class="sh" src="images/zephyr-patio.webp" srcset="images/zephyr-patio-1200.webp 1200w, images/zephyr-patio.webp 2000w" sizes="100vw" alt="" loading="lazy" decoding="async">
       <i class="vig"></i><i class="grain"></i>
     </div>
     <div class="lbx top"><span>NMD Studio · Sc. 01</span><span class="tc">00:00:00:00</span></div>
@@ -1167,17 +1297,77 @@ body.booking .cur{opacity:0!important}
   </div>
 </section>
 
-<section class="sec" id="savoir-faire">
-  <div class="sfh"><h2 class="cond big rv" style="margin:0"><span class="l"><span>Sept</span></span><span class="l"><span>savoir-faire</span></span></h2><p class="wide fd">Un seul interlocuteur, du premier trait à la mise en ligne</p></div>
-  <ol class="list">
-    <li class="io"><em>01</em><b class="cond">Stratégie</b><span>Trouver l’idée qui vous distingue, avant de dessiner quoi que ce soit.</span></li>
-    <li class="io"><em>02</em><b class="cond">Direction artistique</b><span>Un univers cohérent partout : site, réseaux, vitrine.</span></li>
-    <li class="io"><em>03</em><b class="cond">Identité</b><span>Une marque qu’on reconnaît en un regard.</span></li>
-    <li class="io"><em>04</em><b class="cond">Design graphique</b><span>Tout ce qui se touche.</span></li>
-    <li class="io"><em>05</em><b class="cond">Design web</b><span>Des pages claires, belles sur téléphone, pensées pour qu’on vous contacte.</span></li>
-    <li class="io"><em>06</em><b class="cond">Direction photo</b><span>Nous pilotons vos shootings avec des photographes partenaires.</span></li>
-    <li class="io"><em>07</em><b class="cond">Développement</b><span>Un site rapide, animé, et trouvé sur Google.</span></li>
-  </ol>
+<section class="sec poles" id="poles" aria-labelledby="poles-h">
+  <div class="sfh"><h2 class="cond big rv" id="poles-h" style="margin:0"><span class="l"><span>Trois pôles,</span></span><span class="l"><span style="color:var(--a-k)">un seul studio.</span></span></h2><p class="txt fd">Une idée se pense, se voit, puis se vit. Nous la dessinons, nous lui donnons du volume, puis nous la mettons en ligne. Une seule équipe et une seule cohérence, du premier croquis au dernier pixel.</p></div>
+
+  <article class="pole" aria-labelledby="pole-d">
+    <div class="pv pv-design fd" id="poster" data-cur="Composer">
+      <div class="pp" aria-hidden="true"><i class="e e1"></i><i class="e e2"></i><i class="e e3"></i><i class="e e4"></i><b class="e e5">Aa</b><span class="e e6">NMD</span></div>
+      <div class="sw"><span style="--c:#3050F0">3050F0</span><span style="--c:#050608">050608</span><span style="--c:#6F86FF;--t:#050608">6F86FF</span><button type="button" class="pbtn"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2.5v3h-3"/></svg>Recomposer</button></div>
+    </div>
+    <div class="pc fd">
+      <h3 class="cond pn" id="pole-d">Design</h3>
+      <p class="pt">L’idée qui fait qu’on s’arrête.</p>
+      <p class="txt">On cherche l’angle avant le visuel : ce que votre marque doit provoquer, chez qui, et pourquoi on s’en souviendra. Puis on le décline partout où l’on vous croise.</p>
+      <ul class="po"><li>Identité et logo</li><li>Campagnes et affiches</li><li>Illustration</li><li>Print et objets de marque</li></ul>
+      <p class="pd"><b>Vous recevez</b> une identité prête à l’emploi, avec ses fichiers pour l’écran, l’impression et la fabrication.</p>
+    </div>
+  </article>
+
+  <article class="pole rev" aria-labelledby="pole-3">
+    <div class="pv pv-3d fd" data-cur="Tourner">
+      <canvas id="obj3d" role="img" aria-label="Objet 3D bleu que l’on fait tourner en le faisant glisser"></canvas>
+      <p class="hint" aria-hidden="true">Glissez pour le faire tourner</p>
+    </div>
+    <div class="pc fd">
+      <h3 class="cond pn" id="pole-3">3D</h3>
+      <p class="pt">Voir votre produit avant qu’il existe.</p>
+      <p class="txt">Un croquis devient un objet que l’on fait tourner, que l’on éclaire, que l’on montre. La 3D vous aide à valider une idée, à convaincre et à communiquer avant même le premier prototype.</p>
+      <ul class="po"><li>Modélisation de produits</li><li>Mascottes et personnages</li><li>Rendus réalistes</li><li>Teasers animés</li><li>3D interactive sur votre site</li></ul>
+      <p class="pd"><b>Vous recevez</b> des rendus haute définition, de courtes vidéos et, si vous le souhaitez, l’objet 3D prêt à vivre sur votre site.</p>
+    </div>
+  </article>
+
+  <article class="pole" aria-labelledby="pole-w">
+    <div class="pv pv-web fd" aria-hidden="true">
+      <div class="bw"><div class="bwbar"><i></i><i></i><i></i><span>maisonrivage.ma</span></div>
+        <div class="bwv"><div class="bwp">
+          <div class="bwh"><img src="images/rivage-jour-1200.webp" alt="" loading="lazy" decoding="async"><b>Vivre face à l’océan.</b></div>
+          <div class="bwr"><small>Trois villas disponibles</small><div class="bwg"><img src="images/rivage-soir-1200.webp" alt="" loading="lazy" decoding="async"><img src="images/zephyr-patio-1200.webp" alt="" loading="lazy" decoding="async"><img src="images/oued-facade-1200.webp" alt="" loading="lazy" decoding="async"></div></div>
+          <div class="bwr dark"><b>La visite commence au coucher du soleil.</b><span>Réserver une visite</span></div>
+        </div></div>
+      </div>
+      <div class="ph6"><div class="phv"><div class="php">
+        <img src="images/braise-feu-1200.webp" alt="" loading="lazy" decoding="async">
+        <b>Braise</b><small>Cuisine au feu de bois</small>
+        <img src="images/braise-poulpe-1200.webp" alt="" loading="lazy" decoding="async">
+        <span>Réserver</span>
+      </div></div></div>
+    </div>
+    <div class="pc fd">
+      <h3 class="cond pn" id="pole-w">Web</h3>
+      <p class="pt">Un site que l’on traverse.</p>
+      <p class="txt">Site vitrine, boutique en ligne ou page d’opération : chaque projet est dessiné pour votre métier, rapide sur téléphone et pensé pour qu’on vous contacte.</p>
+      <ul class="po"><li>Site vitrine</li><li>Boutique en ligne</li><li>Pages d’opération et jeux concours</li><li>Référencement local</li><li>Maintenance et évolutions</li></ul>
+      <p class="pd"><b>Vous recevez</b> un site en ligne, testé sur tous les écrans, et la prise en main pour le faire vivre.</p>
+    </div>
+  </article>
+</section>
+
+<section class="sec ops" id="operations" aria-labelledby="ops-h">
+  <div class="opg">
+    <div class="opc">
+      <h2 class="cond big rv" id="ops-h" style="margin:0"><span class="l"><span>Une page,</span></span><span class="l"><span>un jeu,</span></span><span class="l"><span style="color:var(--a-k)">des clients.</span></span></h2>
+      <p class="txt fd">Lancement, ouverture, salon, fidélité : une page d’opération transforme une simple visite en participation. Nous la dessinons à vos couleurs, la relions à votre fichier clients et la mettons en ligne le temps de l’opération.</p>
+      <div class="opr fd" id="opr" aria-live="polite"><h3 class="cond" id="opn">Tentez votre chance.</h3><p id="opd">Lancez la roue : elle s’arrête sur une mécanique que nous savons construire.</p></div>
+      <ul class="po fd"><li>Page à vos couleurs</li><li>Pensée pour le téléphone</li><li>Export des participants</li><li>Statistiques de l’opération</li></ul>
+    </div>
+    <div class="wheel fd">
+      <div class="wh" id="wheel"></div>
+      <i class="wpt" aria-hidden="true"></i>
+      <button type="button" class="wgo" id="wgo" data-cur="Go">Lancer la roue</button>
+    </div>
+  </div>
 </section>
 
 <section class="sec" id="methode">
@@ -1196,6 +1386,7 @@ body.booking .cur{opacity:0!important}
       </div>
     </div>
   </div>
+  <div class="after fd"><h3 class="cond">Et après&nbsp;?</h3><p class="txt">On reste là. Mises à jour, corrections, nouvelles pages, nouvelles opérations : votre site continue d’évoluer avec vous, avec le même interlocuteur.</p></div>
 </section>
 
 
@@ -1204,15 +1395,38 @@ body.booking .cur{opacity:0!important}
   <span class="eyebrow">Contact</span>
   <h2 id="road" aria-label="Parlons de votre site."></h2>
   <div class="l2">
-    <div><p>30 minutes pour parler de votre adresse et de vos clients : en visio, par téléphone ou autour d’un café à Casablanca. C’est offert, et sans engagement.</p></div>
-    <div class="cta" style="justify-content:flex-end"><a class="btn mag" href="https://nmdstudio.fr/contact.html" data-cur="Go" data-book><span>Réserver un créneau</span><small>30 MIN · OFFERT</small></a></div>
+    <div><p>30 minutes pour parler de votre projet et de vos clients : en visio, par téléphone ou autour d’un café à Casablanca. C’est offert, et sans engagement.</p>
+      <form class="brief" id="brief" aria-label="Composer votre brief" onsubmit="return false">
+        <fieldset><legend>Votre projet</legend><div class="chips">
+          <label><input type="checkbox" name="p" value="une identité"><span>Identité</span></label>
+          <label><input type="checkbox" name="p" value="une campagne"><span>Campagne</span></label>
+          <label><input type="checkbox" name="p" value="de la 3D"><span>3D</span></label>
+          <label><input type="checkbox" name="p" value="un site vitrine"><span>Site vitrine</span></label>
+          <label><input type="checkbox" name="p" value="une boutique en ligne"><span>Boutique en ligne</span></label>
+          <label><input type="checkbox" name="p" value="une opération en ligne"><span>Opération, jeu</span></label>
+        </div></fieldset>
+        <fieldset><legend>Pour</legend><div class="chips">
+          <label><input type="radio" name="g" value="être trouvé sur Google"><span>Être trouvé</span></label>
+          <label><input type="radio" name="g" value="lancer un produit"><span>Lancer un produit</span></label>
+          <label><input type="radio" name="g" value="faire venir du monde"><span>Faire venir du monde</span></label>
+          <label><input type="radio" name="g" value="changer d’image"><span>Changer d’image</span></label>
+        </div></fieldset>
+        <fieldset><legend>Quand</legend><div class="chips">
+          <label><input type="radio" name="t" value="dès que possible"><span>Dès que possible</span></label>
+          <label><input type="radio" name="t" value="d’ici trois mois"><span>D’ici trois mois</span></label>
+          <label><input type="radio" name="t" value="sans urgence"><span>Je me renseigne</span></label>
+        </div></fieldset>
+        <p class="bsum" id="bsum" aria-live="polite">Cochez ce qui vous ressemble : votre brief s’écrit tout seul.</p>
+      </form>
+    </div>
+    <div class="cta bcta"><a class="btn mag" href="https://nmdstudio.fr/contact.html" data-cur="Go" data-book><span>Réserver un créneau</span><small>30 MIN · OFFERT</small></a><button type="button" class="bcopy" id="bcopy" hidden>Copier mon brief</button></div>
   </div>
   <div class="pit" id="pit" data-cur="Lancer"><canvas id="pitc" aria-hidden="true"></canvas><span class="eyebrow">Le bac à billes · attrapez-en une</span></div>
 </section>
 </main>
 
 <footer>
-  <span>NMD STUDIO · Sites immersifs sur mesure · Casablanca · nmdstudio.fr</span>
+  <span>NMD STUDIO · Design, 3D et sites web sur mesure · Casablanca</span>
   <div class="tog" id="tog" role="group" aria-label="Niveau d’animation"><span>Animations</span><button type="button" data-m="full" aria-pressed="true">Complètes</button><button type="button" data-m="soft" aria-pressed="false">Douces</button><button type="button" id="replay">Revoir l’intro</button></div>
 </footer>
 
@@ -1270,12 +1484,12 @@ tickClock();setInterval(tickClock,20000);
 function cotes(){}
 
 /* ================= 03 héros : fumée de lumière. Le logo et les savoir-faire dégagent une fumée lumineuse que le doigt ou la souris déplace ================= */
-const WORDS=['STRATÉGIE','DIRECTION ARTISTIQUE','IDENTITÉ','DESIGN GRAPHIQUE','DESIGN WEB','DIRECTION PHOTO','DÉVELOPPEMENT'];
+const WORDS=['STRATÉGIE','IDENTITÉ','DIRECTION ARTISTIQUE','CAMPAGNE','MODÉLISATION 3D','DESIGN WEB','DÉVELOPPEMENT','OPÉRATION EN LIGNE'];
 const hero=$('#top'),bandEl=$('#band'),kw=$('#kw'),sr=$('#srword');
 let cur=0,ready=false,heroOn=true,introDone=false,fontsDone=false,FX=null;
 /* le mot qui change : typo animée (machine à écrire au curseur lumineux, mots qui passent du bleu au blanc, mot qui surgit d'un flou lumineux, étincelle) */
-const LBL=['Stratégie','Direction artistique','Identité','Design graphique','Design web','Direction photo','Développement'];
-const KFX=['type','fade','glow','spark','type','fade','glow'];
+const LBL=['Stratégie','Identité','Direction artistique','Campagne','Modélisation 3D','Design web','Développement','Opération en ligne'];
+const KFX=['type','glow','fade','spark','type','fade','glow','type'];
 let kT=[],kGen=0;const kClear=()=>{kT.forEach(clearTimeout);kT=[];};const kAt=(ms,f)=>kT.push(setTimeout(f,ms));
 const SPARK='<svg class="spk" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="spg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9aa8ff"/><stop offset="1" stop-color="#3050F0"/></linearGradient></defs><path d="M12 0c.9 6.6 4.8 10.6 12 12-7.2 1.4-11.1 5.4-12 12-.9-6.6-4.8-10.6-12-12C7.2 10.6 11.1 6.6 12 0z" fill="url(#spg)"/></svg>';
 function fitWord(){kw.style.fontSize='';const mw=bandEl.clientWidth,w=kw.scrollWidth;if(w>mw+1){const fs=parseFloat(getComputedStyle(kw).fontSize);kw.style.fontSize=(fs*mw/w*.97)+'px';}}
@@ -1293,76 +1507,6 @@ function setWord(i,quiet){cur=i;const g=++kGen,t=LBL[i],fx=KFX[i];kClear();kw.cl
     $$('.w2',kw).forEach((e,j)=>{kAt(90+j*230,()=>e.classList.add('in'));kAt(520+j*260,()=>e.classList.add('on'));});
     kAt(3150,()=>kw.classList.add('out'));}
   else{kw.innerHTML='<span class="gl">'+t+'</span>';kAt(3150,()=>kw.classList.add('out'));}}
-/* couleurs de la fumée (argent, choisi le 7 déc.) : la fumée ne sort plus du logo, et une ombre douce le détache du fond */
-const SMK=Object.assign({dye:[.45,.47,.55],logo:[.12,.12,.15],word:[.55,.57,.66],ex:.9,edge:[.6,.65,.8],hole:.85},window.SMK||{});
-let HB=[.3,.8,.3,.15];
-function makeFluid(cv){
-  let gl;try{gl=cv.getContext('webgl',{alpha:false,antialias:false,depth:false,stencil:false});}catch(e){}if(!gl)return null;
-  const hf=gl.getExtension('OES_texture_half_float');if(!hf)return null;const lin=gl.getExtension('OES_texture_half_float_linear');gl.getExtension('EXT_color_buffer_half_float');
-  const HF=hf.HALF_FLOAT_OES,FL=lin?gl.LINEAR:gl.NEAREST;
-  const VS='attribute vec2 a;varying vec2 v;void main(){v=a*.5+.5;gl_Position=vec4(a,0.,1.);}',HD='precision highp float;varying vec2 v;uniform vec2 px;';
-  const vs=gl.createShader(gl.VERTEX_SHADER);gl.shaderSource(vs,VS);gl.compileShader(vs);
-  function prog(src){const f=gl.createShader(gl.FRAGMENT_SHADER);gl.shaderSource(f,HD+src);gl.compileShader(f);const p=gl.createProgram();gl.attachShader(p,vs);gl.attachShader(p,f);gl.bindAttribLocation(p,0,'a');gl.linkProgram(p);
-    if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw new Error(gl.getShaderInfoLog(f));const u={},n=gl.getProgramParameter(p,gl.ACTIVE_UNIFORMS);for(let i=0;i<n;i++){const nm=gl.getActiveUniform(p,i).name;u[nm]=gl.getUniformLocation(p,nm);}return {p,u};}
-  let P;try{P={
-    adv:prog('uniform sampler2D uV,uS;uniform float dt,dis;void main(){vec2 c=v-dt*texture2D(uV,v).xy*px;gl_FragColor=dis*texture2D(uS,c);}'),
-    div:prog('uniform sampler2D uV;void main(){float L=texture2D(uV,v-vec2(px.x,0.)).x,R=texture2D(uV,v+vec2(px.x,0.)).x,B=texture2D(uV,v-vec2(0.,px.y)).y,T=texture2D(uV,v+vec2(0.,px.y)).y;gl_FragColor=vec4(.5*(R-L+T-B),0.,0.,1.);}'),
-    curl:prog('uniform sampler2D uV;void main(){float L=texture2D(uV,v-vec2(px.x,0.)).y,R=texture2D(uV,v+vec2(px.x,0.)).y,B=texture2D(uV,v-vec2(0.,px.y)).x,T=texture2D(uV,v+vec2(0.,px.y)).x;gl_FragColor=vec4(.5*(R-L-T+B),0.,0.,1.);}'),
-    vort:prog('uniform sampler2D uV,uC;uniform float dt,k;void main(){float L=texture2D(uC,v-vec2(px.x,0.)).x,R=texture2D(uC,v+vec2(px.x,0.)).x,B=texture2D(uC,v-vec2(0.,px.y)).x,T=texture2D(uC,v+vec2(0.,px.y)).x,C=texture2D(uC,v).x;vec2 f=.5*vec2(abs(T)-abs(B),abs(R)-abs(L));f/=length(f)+.0001;f*=k*C;f.y*=-1.;vec2 vel=texture2D(uV,v).xy+f*dt;gl_FragColor=vec4(clamp(vel,-1000.,1000.),0.,1.);}'),
-    pres:prog('uniform sampler2D uP,uD;void main(){float L=texture2D(uP,v-vec2(px.x,0.)).x,R=texture2D(uP,v+vec2(px.x,0.)).x,B=texture2D(uP,v-vec2(0.,px.y)).x,T=texture2D(uP,v+vec2(0.,px.y)).x;gl_FragColor=vec4((L+R+B+T-texture2D(uD,v).x)*.25,0.,0.,1.);}'),
-    grad:prog('uniform sampler2D uP,uV;void main(){float L=texture2D(uP,v-vec2(px.x,0.)).x,R=texture2D(uP,v+vec2(px.x,0.)).x,B=texture2D(uP,v-vec2(0.,px.y)).x,T=texture2D(uP,v+vec2(0.,px.y)).x;gl_FragColor=vec4(texture2D(uV,v).xy-vec2(R-L,T-B),0.,1.);}'),
-    mul:prog('uniform sampler2D uS;uniform float k;void main(){gl_FragColor=k*texture2D(uS,v);}'),
-    splat:prog('uniform sampler2D uS;uniform vec3 col;uniform vec2 pt;uniform float rad,asp;void main(){vec2 p=v-pt;p.x*=asp;gl_FragColor=vec4(texture2D(uS,v).rgb+col*exp(-dot(p,p)/rad),1.);}'),
-    stamp:prog('uniform sampler2D uS,uM;uniform vec3 c1,c2;void main(){vec4 m=texture2D(uM,v);gl_FragColor=vec4(texture2D(uS,v).rgb+c1*m.r+c2*m.g,1.);}'),
-    show:prog('uniform sampler2D uS;uniform float ex,ho;uniform vec3 ed;uniform vec4 hb;void main(){vec3 c=texture2D(uS,v).rgb;float dx=dot(texture2D(uS,v+vec2(px.x,0.)).rgb-texture2D(uS,v-vec2(px.x,0.)).rgb,vec3(.33)),dy=dot(texture2D(uS,v+vec2(0.,px.y)).rgb-texture2D(uS,v-vec2(0.,px.y)).rgb,vec3(.33));'+
-      'c=1.-exp(-c*ex);c=c*c*(1.6-.6*c);c+=ed*min(length(vec2(dx,dy))*1.5,.42);vec2 hq=(v-hb.xy)/hb.zw;c*=1.-ho*exp(-dot(hq,hq));c*=smoothstep(0.,.2,v.y)*smoothstep(1.02,.8,v.y);float g=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453);gl_FragColor=vec4(vec3(.0196,.0235,.0314)+c+(g-.5)*.014,1.);}')
-  };}catch(e){return null;}
-  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
-  function fbo(w,h,f){const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,f);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,f);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,w,h,0,gl.RGBA,HF,null);const fb=gl.createFramebuffer();gl.bindFramebuffer(gl.FRAMEBUFFER,fb);gl.framebufferTexture2D(gl.FRAMEBUFFER,gl.COLOR_ATTACHMENT0,gl.TEXTURE_2D,t,0);
-    const ok=gl.checkFramebufferStatus(gl.FRAMEBUFFER)===gl.FRAMEBUFFER_COMPLETE;gl.viewport(0,0,w,h);gl.clearColor(0,0,0,1);gl.clear(gl.COLOR_BUFFER_BIT);return {t,fb,w,h,ok};}
-  const dbl=(w,h,f)=>{let a=fbo(w,h,f),b=fbo(w,h,f);return {get r(){return a;},get w(){return b;},swap(){const t=a;a=b;b=t;},ok:a.ok&&b.ok};};
-  if(!fbo(4,4,gl.NEAREST).ok)return null;
-  let W=0,H=0,vel,dye,prs,dvg,crl,asp=1,MW=2,MH=2;const mc=document.createElement('canvas'),mx=mc.getContext('2d'),mt=gl.createTexture();
-  gl.bindTexture(gl.TEXTURE_2D,mt);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-  const tex=(u,t,i)=>{gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,t);gl.uniform1i(u,i);};
-  const use=(o,t)=>{gl.useProgram(o.p);if(o.u.px)gl.uniform2f(o.u.px,1/t.w,1/t.h);return o.u;};
-  const out=t=>{gl.bindFramebuffer(gl.FRAMEBUFFER,t?t.fb:null);gl.viewport(0,0,t?t.w:cv.width,t?t.h:cv.height);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);};
-  function resize(){const r=hero.getBoundingClientRect();if(r.width<2)return;W=r.width;H=r.height;asp=W/H;const d=Math.min(devicePixelRatio||1,1.25);cv.width=Math.round(W*d);cv.height=Math.round(H*d);
-    const dim=n=>asp>1?[Math.round(n*asp),n]:[n,Math.round(n/asp)],s=dim(W<700?96:128),q=dim(W<700?320:480);
-    vel=dbl(s[0],s[1],FL);prs=dbl(s[0],s[1],gl.NEAREST);dvg=fbo(s[0],s[1],gl.NEAREST);crl=fbo(s[0],s[1],gl.NEAREST);dye=dbl(q[0],q[1],FL);MW=mc.width=q[0];MH=mc.height=q[1];mask();
-    for(let i=0;i<5;i++)splats.push([.15+R()*.7,.25+R()*.6,(R()-.5)*900,(R()-.5)*900,.5]);}
-  /* masque : le logo (canal rouge) et le mot courant (canal vert), dessinés là où ils sont à l'écran */
-  function put(txt,rc,el,col,hr){if(rc.width<2)return;const cs=getComputedStyle(el),fs=parseFloat(cs.fontSize)*MH/hr.height;mx.font='800 '+fs+'px Archivo,system-ui,sans-serif';
-    const m=mx.measureText(txt),cap=mx.measureText('H').actualBoundingBoxAscent||fs*.7;mx.save();mx.translate((rc.left-hr.left)*MW/hr.width,(rc.top-hr.top+rc.height/2)*MH/hr.height+cap/2);mx.scale(rc.width*MW/hr.width/m.width,1);mx.fillStyle=col;mx.fillText(txt,0,0);mx.restore();}
-  function mask(){const hr=hero.getBoundingClientRect();{const l=$('.logo',hero).getBoundingClientRect();HB=[(l.left+l.width/2-hr.left)/hr.width,1-(l.top+l.height/2-hr.top)/hr.height,l.width/hr.width*.62,l.height/hr.height*.75];}mx.globalCompositeOperation='source-over';mx.fillStyle='#000';mx.fillRect(0,0,MW,MH);mx.globalCompositeOperation='lighter';mx.textBaseline='alphabetic';
-    $$('.logo .ln',hero).forEach(el=>{const n=el.firstChild,rg=document.createRange();rg.selectNodeContents(n);put(n.textContent,rg.getBoundingClientRect(),el,'#f00',hr);});
-    $$('.wd',kw).forEach(el=>put(el.textContent,el.getBoundingClientRect(),kw,'#0f0',hr));
-    gl.bindTexture(gl.TEXTURE_2D,mt);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,mc);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,0);}
-  const splats=[];let wb=0,last=performance.now(),tm=0,lp=null,slow=0,it=14;
-  function splat(x,y,dx,dy,c){let u=use(P.splat,vel.r);tex(u.uS,vel.r.t,0);gl.uniform1f(u.asp,asp);gl.uniform2f(u.pt,x,y);gl.uniform3f(u.col,dx,dy,0);gl.uniform1f(u.rad,.0016);out(vel.w);vel.swap();
-    u=use(P.splat,dye.r);tex(u.uS,dye.r.t,0);gl.uniform1f(u.asp,asp);gl.uniform2f(u.pt,x,y);gl.uniform3f(u.col,SMK.dye[0]*c,SMK.dye[1]*c,SMK.dye[2]*c);gl.uniform1f(u.rad,.0011);out(dye.w);dye.swap();}
-  function frame(now){const dt=Math.min((now-last)/1000,.0166);if(now-last>34)slow++;else slow=Math.max(0,slow-1);if(slow>40){it=6;}last=now;tm+=dt;
-    /* sources : le logo fume doucement, chaque nouveau mot s'embrase puis se dissout */
-    const kf=dt*60,la=(.012+.005*Math.sin(tm*.7))*kf;let u=use(P.stamp,vel.r);tex(u.uS,vel.r.t,0);tex(u.uM,mt,1);gl.uniform3f(u.c1,Math.sin(tm*.5)*1.2*kf,2.1*kf,0);gl.uniform3f(u.c2,Math.cos(tm*.8)*5*wb*kf,(1.6+24*wb)*kf,0);out(vel.w);vel.swap();
-    u=use(P.stamp,dye.r);tex(u.uS,dye.r.t,0);tex(u.uM,mt,1);gl.uniform3f(u.c1,SMK.logo[0]*la*10,SMK.logo[1]*la*10,SMK.logo[2]*la*10);gl.uniform3f(u.c2,(.012+.4*wb)*SMK.word[0]*kf,(.012+.4*wb)*SMK.word[1]*kf,(.012+.4*wb)*SMK.word[2]*kf);out(dye.w);dye.swap();wb*=Math.pow(.9,kf);
-    /* deux courants lents font vivre l'ensemble sans qu'on y touche */
-    for(let i=0;i<2;i++){const a=tm*(.23+i*.11)+i*2.4,x=.5+.38*Math.sin(a*1.3+i),y=.45+.3*Math.cos(a*.9+i*1.7);splat(x,y,Math.cos(a*2.1)*46*kf,Math.sin(a*1.7)*46*kf,.004*kf);}
-    while(splats.length){const s=splats.pop();splat(s[0],s[1],s[2],s[3],s[4]);}
-    u=use(P.curl,vel.r);tex(u.uV,vel.r.t,0);out(crl);
-    u=use(P.vort,vel.r);tex(u.uV,vel.r.t,0);tex(u.uC,crl.t,1);gl.uniform1f(u.k,22);gl.uniform1f(u.dt,dt);out(vel.w);vel.swap();
-    u=use(P.div,vel.r);tex(u.uV,vel.r.t,0);out(dvg);
-    u=use(P.mul,prs.r);tex(u.uS,prs.r.t,0);gl.uniform1f(u.k,.8);out(prs.w);prs.swap();
-    u=use(P.pres,prs.r);tex(u.uD,dvg.t,1);for(let i=0;i<it;i++){tex(u.uP,prs.r.t,0);out(prs.w);prs.swap();}
-    u=use(P.grad,vel.r);tex(u.uP,prs.r.t,0);tex(u.uV,vel.r.t,1);out(vel.w);vel.swap();
-    u=use(P.adv,vel.r);tex(u.uV,vel.r.t,0);tex(u.uS,vel.r.t,1);gl.uniform1f(u.dt,dt);gl.uniform1f(u.dis,1/(1+.7*dt));out(vel.w);vel.swap();
-    u=use(P.adv,vel.r);tex(u.uV,vel.r.t,0);tex(u.uS,dye.r.t,1);gl.uniform1f(u.dt,dt);gl.uniform1f(u.dis,1/(1+.85*dt));out(dye.w);dye.swap();
-    u=use(P.show,dye.r);tex(u.uS,dye.r.t,0);if(u.ex)gl.uniform1f(u.ex,SMK.ex);if(u.ho)gl.uniform1f(u.ho,SMK.hole);if(u.ed)gl.uniform3fv(u.ed,SMK.edge);if(u.hb)gl.uniform4fv(u.hb,HB);out(null);}
-  function move(e){const r=hero.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=1-(e.clientY-r.top)/r.height;if(lp){const dx=(x-lp[0])*asp,dy=y-lp[1],sp=Math.min(Math.hypot(dx,dy)*60,1);if(sp>.002)splats.push([x,y,dx*5200,dy*5200,.12+.5*sp]);}lp=[x,y];}
-  hero.addEventListener('pointermove',move);hero.addEventListener('pointerdown',e=>{lp=null;move(e);});hero.addEventListener('pointerleave',()=>lp=null);hero.addEventListener('pointercancel',()=>lp=null);
-  resize();
-  return {frame,resize,mask,word(b){mask();if(b)wb=1;},push(dy){if(Math.abs(dy)>1)splats.push([.3+R()*.4,.3,(R()-.5)*200,clamp(dy,-60,60)*14,.03]);}};
-}
 function start(){if(ready)return;ready=true;setWord(0);}
 const fontOk=(document.fonts&&document.fonts.load)?document.fonts.load('800 80px Archivo').catch(()=>{}):Promise.resolve();
 const tryStart=()=>{if(introDone&&fontsDone)start();};
@@ -1372,72 +1516,6 @@ new IntersectionObserver(e=>{heroOn=e[0].isIntersecting;}).observe(hero);
 let rz,hsy=scrollY;const relayout=()=>{clearTimeout(rz);rz=setTimeout(()=>{if(FX)FX.resize();if(ready)setWord(cur,true);},180);};
 addEventListener('resize',relayout);addEventListener('load',relayout);
 setInterval(()=>{if(ready&&heroOn&&!document.hidden)setWord((cur+1)%WORDS.length);},3600);
-(function hf(now){if(FX&&heroOn&&!soft&&!document.hidden){FX.push(scrollY-hsy);FX.frame(now);}hsy=scrollY;requestAnimationFrame(hf);})(performance.now());
-/* ================= héros · Éclosion (Anneau) : une graine de fibres qui éclot derrière NMD STUDIO, à la place de la fumée ================= */
-if(false){const N3='precision highp float;uniform vec2 R,M;uniform float T,A,P,G,S,F,Q,E;uniform vec2 C;'+
-'float h21(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}'+
-'float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h21(i),h21(i+vec2(1,0)),f.x),mix(h21(i+vec2(0,1)),h21(i+1.),f.x),f.y);}'+
-'float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*vn(p);p=p*2.03+vec2(1.7,9.2);a*=.5;}return s;}'+
-'float rdg(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){float n=1.-abs(vn(p)*2.-1.);s+=a*n*n;p=p*2.1+vec2(3.1,1.7);a*=.5;}return s;}'+
-'mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}'+
-'vec3 fin(vec3 c,vec2 uv){c*=1.-.45*smoothstep(.66,1.,uv.y);c*=1.-.35*smoothstep(.45,.95,length((uv-vec2(.55,.5))*vec2(1.,.8)));return c+(h21(gl_FragCoord.xy)-.5)*.02;}'+
-'\n#define SETUP vec2 uv=gl_FragCoord.xy/R;float as=R.x/R.y;vec2 p=uv;p.x*=as;\n',ECL='vec3 burst(vec2 p,vec2 ce,float R0,float t){vec2 d=p-ce;float r=length(d),a=atan(d.y,d.x);vec2 u=vec2(cos(a),sin(a));'+
- 'float w=vn(u*2.2+vec2(r*.5-t*.05,t*.03))*.65+vn(u*4.1+vec2(r*.8-t*.04,3.))*.35;float tw=a+(w-.5)*.45*smoothstep(0.,R0,r)+0.*r/R0;vec2 v=vec2(cos(tw),sin(tw));'+
- 'float lob=fbm(v*1.3+vec2(t*.04,1.7));lob=pow(lob,1.4)*1.6;float Rb=R0*(.45+.9*lob)*(1.+.35*(fbm(v*9.+t*.05)-.5));'+
- 'float bund=pow(fbm(v*4.+vec2(0.,t*.06)),3.)*3.;'+
- 'float fib=(vn(vec2(tw*36.,t*.05))*.45+vn(vec2(tw*95.,3.+t*.07))*.35+vn(vec2(tw*160.,7.+t*.09))*.2)*(.7+.3*vn(vec2(tw*10.,r*1.5-t*.2)));fib=pow(fib,1.6)*1.6;float fine=pow(vn(vec2(tw*200.,11.+t*.1)),3.)*2.*(.6+.4*vn(vec2(tw*14.,r*2.-t*.3)));'+
- 'float k=r/Rb;float body=smoothstep(1.05,.55,k)*(.3+(1.-.3)*smoothstep(.0,.32,k));float tip=smoothstep(1.45,1.,k)*smoothstep(.75,1.,k);'+
- 'float gr=.86+.28*h21(gl_FragCoord.xy+fract(T*7.)*13.);float dens=(body*(.1+1.1*fib*(.35+bund))+tip*fine*(.5+bund))*gr;'+
- 'float dust=step(.985,h21(gl_FragCoord.xy+floor(T*8.)))*body*.5+step(.996,h21(floor(vec2(tw*220.,r*160.))))*tip*1.2;'+
- 'float kc=clamp(k,0.,1.);vec3 col=mix(vec3(.9,.55,.33),vec3(.5,.45,.6),smoothstep(.1,.55,kc));col=mix(col,vec3(.12,.34,1.),smoothstep(.5,.95,kc));'+
- 'return col*dens*1.5+vec3(1.,.9,.8)*pow(fib*(.3+bund)*.55,3.)*body*1.2+vec3(.12,.34,1.)*dust*.7+vec3(.9,.55,.33)*exp(-r/R0*5.)*.1;}'+
- 'vec3 back(vec2 p,vec2 ce,float R0,float t){vec2 d=p-ce;float r=length(d),a=atan(d.y,d.x)+.4;vec2 v=vec2(cos(a),sin(a));'+
- 'float Rb=R0*(.6+.9*vn(v*1.6+vec2(t*.03,5.)));float k=r/Rb;float f=vn(vec2(a*48.,t*.04))*.6+vn(vec2(a*130.,2.+t*.06))*.4;'+
- 'float m=smoothstep(1.2,.5,k)*smoothstep(.0,.4,k);return mix(vec3(.45,.4,.55),vec3(.1,.3,1.),smoothstep(.3,1.,k))*m*pow(f,2.)*1.4;}'+
-'void main(){SETUP float s2=smoothstep(0.,1.,S);vec2 ce=mix(vec2(C.x*as,C.y),vec2(as*.5,.5),smoothstep(0.,.7,S));float t=T+S*3.;'+
- 'float R0=.245*min(as*1.6,1.)*G*(1.+.035*sin(T*.4)+.1*P)*(1.+2.8*s2*s2);vec2 mm=vec2(M.x*as,M.y);vec2 dm=p-mm;p+=normalize(dm+1e-5)*A*.05*exp(-dot(dm,dm)*28.);'+
- 'float r=length(p-ce),a=atan(p.y-ce.y,p.x-ce.x);'+
- 'vec3 c=vec3(.006,.008,.014)+back(p,ce,R0*1.3,t*.7+9.)*.4*Q+burst(p,ce,R0,t);'+
- /* onde de choc et éclats au moment de l'explosion */
- 'float Rs=R0*(.25+2.6*E);c+=vec3(.55,.68,1.)*exp(-abs(r-Rs)*(40./max(R0,.05)))*pow(1.-E,2.)*1.6*step(0.,E);'+
- 'float N=110.,id=floor((a+3.1416)/6.2832*N),sa=fract((a+3.1416)/6.2832*N)-.5,hs=h21(vec2(id,3.)),rp=R0*(.35+E*(1.4+2.6*hs));'+
- 'float spk=exp(-abs(sa)*14.)*smoothstep(rp-R0*.5*E,rp,r)*smoothstep(rp+.01,rp,r)*step(.35,hs)*(1.-E)*step(0.,E);c+=mix(vec3(1.,.8,.6),vec3(.3,.5,1.),hs)*spk*2.2;'+
- 'float lu=dot(c,vec3(.3,.5,.2));c=mix(vec3(lu)*vec3(.5,.62,1.3),c,Q);c*=(1.+F*1.6)*(1.-.5*s2);c+=vec3(.12,.3,1.)*exp(-r/max(R0,.01)*1.3)*.12*G*Q;'+
- 'float R2=R0*2.5;float sh=smoothstep(R2*.7,R2*1.15,r)*pow(vn(vec2(a*24.,T*.04))*.6+vn(vec2(a*70.,3.+T*.05))*.4,2.)*(.7+.3*vn(vec2(a*8.,r*1.2-T*.15)));c+=mix(vec3(.5,.45,.6),vec3(.12,.34,1.),.6)*sh*1.8*Q;'+
- 'c=c/(1.+c*.35);gl_FragColor=vec4(fin(c,uv),1.);}';
-  const cv=document.createElement('canvas');cv.className='fx2';cv.setAttribute('aria-hidden','true');const fl=$('#fluid');fl.after(cv);
-  let gl;try{gl=cv.getContext('webgl',{alpha:false,antialias:false,depth:false,stencil:false});}catch(e){}
-  const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o;};let ok=false,U={};
-  if(gl){const p=gl.createProgram();gl.attachShader(p,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));gl.attachShader(p,sh(gl.FRAGMENT_SHADER,N3+ECL));
-    gl.bindAttribLocation(p,0,'a');gl.linkProgram(p);ok=gl.getProgramParameter(p,gl.LINK_STATUS);
-    if(ok){gl.useProgram(p);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
-      ['R','M','T','A','P','G','S','F','Q','E','C'].forEach(n=>U[n]=gl.getUniformLocation(p,n));}}
-  if(ok){fl.style.display='none';hero.classList.remove('nofx');
-    const m={x:.6,y:.4,tx:.6,ty:.4,a:0,ta:0,P:0};const mv=e=>{const r=hero.getBoundingClientRect();m.tx=(e.clientX-r.left)/r.width;m.ty=1-(e.clientY-r.top)/r.height;m.ta=1;};
-    hero.addEventListener('pointermove',mv);hero.addEventListener('pointerdown',mv);hero.addEventListener('pointerleave',()=>m.ta=0);hero.addEventListener('pointercancel',()=>m.ta=0);
-    let last=performance.now(),T=0,sc=.8,slow=0,bt=-1,Ss=0;const ball=document.createElement('i');ball.className='seedball';ball.setAttribute('aria-hidden','true');ball.style.display='none';cv.after(ball);const dotEl=$('.hero .logo .dot b');const dotUV=()=>{if(!dotEl)return[.56,.4];const r=dotEl.getBoundingClientRect();return[(r.left+r.width/2)/innerWidth,1-(r.top+r.height/2)/innerHeight];};
-    const resize=()=>{const d=Math.min(devicePixelRatio||1,1.5)*sc;cv.width=Math.round(innerWidth*d);cv.height=Math.round(innerHeight*d);gl.viewport(0,0,cv.width,cv.height);};
-    FX={resize,mask(){},push(){},word(b){if(b)m.P=1;},frame(now){const dt=now-last,k=Math.min(dt/16.7,3);last=now;T+=k/60;
-      /* l'éclosion naît de la bille bleue de « STUDIO. » : une copie de la bille se détache, grossit en filant vers le centre, puis explose */
-      if(introDone&&bt<0){bt=T;const db=$('.hero .logo .dot b');if(db){db.classList.remove('seedpulse');void db.offsetWidth;db.classList.add('seedpulse');}}
-      const e=bt<0?-1:T-bt,cl=x=>Math.max(0,Math.min(1,x)),ez=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
-      const tr=ez(cl((e-.45)/.95)),pe=e-1.6,pop=cl(pe/.75),ob=pop<1?1-Math.pow(2,-9*pop)+.12*Math.sin(pop*3.1416)*(1-pop*.4):1;
-      const g=pe<0?0:.1+.9*ob;
-      const Q=cl(pe/.55),F=pe>0?Math.max(0,1-pe/.7):0,E=pe>0?Math.min(1,pe/1.3):-1;
-      const cx=.56,cy=.4;
-      if(e>=0&&pe<.14&&scrollY<5){const r=dotEl.getBoundingClientRect(),s0=r.width,x0=r.left+s0/2,y0=r.top+s0/2,xe=cx*innerWidth,ye=(1-cy)*innerHeight;
-        const x=x0+(xe-x0)*tr,y=y0+(ye-y0)*tr-Math.sin(Math.PI*tr)*innerHeight*.05,sz=s0*(1+2.4*tr)*(1+.06*Math.sin(e*26)*cl((e-1.35)/.2))*(pe>0?1+pe*28:1);
-        ball.style.cssText='display:block;width:'+s0+'px;height:'+s0+'px;transform:translate('+(x-s0/2).toFixed(1)+'px,'+(y-s0/2).toFixed(1)+'px) scale('+(sz/s0).toFixed(3)+');opacity:'+(pe>0?Math.max(0,1-pe/.14):Math.min(1,e/.15)).toFixed(3);}
-      else if(ball.style.display!=='none')ball.style.display='none';
-      /* le défilement : en descendant, on plonge dans l'éclosion ; la valeur est lissée pour rester fluide */
-      const St=cl(scrollY/(hero.offsetHeight*.95));Ss+=(St-Ss)*(1-Math.pow(.86,k));const S=Ss;cv.style.opacity=(1-cl((S-.55)/.35)).toFixed(3);
-      /* si le téléphone peine, on calcule moins de pixels */
-      if(dt>34&&dt<200){if(++slow>40&&sc>.65){sc-=.1;slow=0;resize();}}else slow=Math.max(0,slow-1);
-      m.x+=(m.tx-m.x)*.07*k;m.y+=(m.ty-m.y)*.07*k;m.a+=(m.ta-m.a)*.05*k;m.P*=Math.pow(.975,k);
-      gl.uniform2f(U.R,cv.width,cv.height);gl.uniform2f(U.M,m.x,m.y);gl.uniform1f(U.T,T);gl.uniform1f(U.A,m.a);gl.uniform1f(U.P,m.P);gl.uniform1f(U.G,g);gl.uniform1f(U.S,S);gl.uniform1f(U.F,F*F);gl.uniform1f(U.Q,Q);gl.uniform1f(U.E,E);gl.uniform2f(U.C,cx,cy);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);}};
-    resize();addEventListener('resize',()=>setTimeout(resize,150));
-    /* hors de l'accueil, l'éclosion est masquée : elle ne doit jamais rester figée derrière la suite du site */
-    const vis=()=>{const S=scrollY/(hero.offsetHeight*.95);cv.style.visibility=S>=1?'hidden':'';if(S>=1){Ss=1;}};addEventListener('scroll',vis,{passive:true});vis();}}
 
 
 /* ================= accueil · la bande-annonce : les quatre exemples se succèdent, cliquables ================= */
@@ -1555,7 +1633,7 @@ function runIntro(){
 runIntro();
 $('#replay').onclick=()=>{go(0);setTimeout(runIntro,60);};
 /* ================= le fil bleu : la bille quitte l'accueil et avance d'étape en étape le long de la page ================= */
-{const secs=['#pourquoi','#simulations','#savoir-faire','#methode','#end'].map(q=>$(q)).filter(Boolean);
+{const secs=['#pourquoi','#simulations','#poles','#operations','#methode','#end'].map(q=>$(q)).filter(Boolean);
   const rail=document.createElement('div');rail.className='rail';rail.setAttribute('aria-hidden','true');
   rail.innerHTML='<i class="tr"></i><i class="fl"></i>'+secs.map(()=>'<i class="st"></i>').join('')+'<i class="bl"></i>';document.body.appendChild(rail);
   const fl=$('.fl',rail),bl=$('.bl',rail),sts=$$('.st',rail);let pos=[],a=0,raf=0;
@@ -1884,16 +1962,133 @@ if(G){const rf=()=>ScrollTrigger.refresh();addEventListener('load',()=>setTimeou
 })();
 </script>
 <script>
+/* ================= v4 · pôles (affiche, objet 3D, site), roue des opérations, brief ================= */
+(()=>{
+const $=(q,r=document)=>r.querySelector(q),$$=(q,r=document)=>[...r.querySelectorAll(q)];
+const soft=()=>document.documentElement.dataset.motion==='soft';
+const seen=(el,cb,th=.15)=>{if(!('IntersectionObserver' in window)){cb(true);return;}new IntersectionObserver(es=>es.forEach(e=>cb(e.isIntersecting)),{threshold:th}).observe(el);};
+
+/* --- l'affiche : quatre compositions qui se répondent --- */
+const poster=$('#poster');
+if(poster){
+  /* [x, y, largeur, hauteur, rotation, taille du texte, couleur] en % de la largeur de l'affiche */
+  const L=[
+    {e1:[55,8,37],e2:[8,66,38,46],e3:[8,8,6,48],e4:[64,58,14,0,0,0,'#6F86FF'],e5:[48,74,0,0,0,30],e6:[18,50,0,0,0,14,'#050608']},
+    {e1:[20,12,60],e2:[0,84,100,32],e3:[46,2,8,9],e4:[78,14,13,0,0,0,'#050608'],e5:[8,56,0,0,0,26],e6:[56,92,0,0,0,16,'#ffffff']},
+    {e1:[-16,56,70],e2:[58,8,34,66,6],e3:[8,12,44,4,-6],e4:[80,96,12,0,0,0,'#3050F0'],e5:[10,22,0,0,0,34],e6:[52,80,0,0,0,14,'#050608']},
+    {e1:[8,8,40],e2:[52,8,40,40],e3:[8,54,84,3],e4:[52,62,40,0,0,0,'#6F86FF'],e5:[8,64,0,0,0,30],e6:[8,98,0,0,0,14,'#050608']}];
+  const els={};['e1','e2','e3','e4','e5','e6'].forEach(k=>els[k]=$('.'+k,poster));
+  let n=0,tm=0,vis=false;
+  const apply=i=>{const l=L[i];for(const k in l){const [x,y,w,h,r,sz,c]=l[k],st=els[k].style;
+    st.setProperty('--x',x);st.setProperty('--y',y);st.setProperty('--w',w);if(h)st.setProperty('--h',h);else st.removeProperty('--h');st.setProperty('--r',r||0);if(sz)st.setProperty('--s',sz);
+    if(c){if(k==='e4')st.setProperty('--c4',c);if(k==='e6')st.setProperty('--c6',c);}}};
+  const next=()=>{n=(n+1)%L.length;apply(n);};
+  const loop=()=>{clearTimeout(tm);tm=setTimeout(()=>{if(vis&&!soft()&&!document.hidden)next();loop();},4200);};
+  apply(0);loop();seen(poster,v=>vis=v,.3);
+  poster.addEventListener('click',()=>{next();loop();});
+}
+
+/* --- l'objet 3D : un tore bleu dessiné au rayon, que l'on fait tourner --- */
+const cv=$('#obj3d');
+if(cv){
+  const box=cv.parentElement;let gl=null;
+  try{gl=cv.getContext('webgl',{antialias:false,alpha:false,depth:false,stencil:false,powerPreference:'low-power'});}catch(e){}
+  const FS=`precision highp float;uniform vec2 R;uniform float T;uniform vec2 A;
+mat2 rot(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
+float smin(float a,float b,float k){float h=clamp(.5+.5*(b-a)/k,0.,1.);return mix(b,a,h)-k*h*(1.-h);}
+float tor(vec3 p,float R,float r){return length(vec2(length(p.xz)-R,p.y))-r;}
+float map(vec3 p){p.yz*=rot(A.y);p.xz*=rot(A.x);
+  float d1=tor(p-vec3(-.34,0.,0.),.6,.19);
+  vec3 q=p-vec3(.34,0.,0.);q=vec3(q.x,q.z,-q.y);float d2=tor(q,.6,.19);
+  return smin(d1,d2,.06)+.012*sin(7.*p.x+T*1.3)*sin(7.*p.y+T*1.1)*sin(7.*p.z+T*.9);}
+vec3 nrm(vec3 p){vec2 e=vec2(.0015,0.);return normalize(vec3(map(p+e.xyy)-map(p-e.xyy),map(p+e.yxy)-map(p-e.yxy),map(p+e.yyx)-map(p-e.yyx)));}
+void main(){vec2 uv=(gl_FragCoord.xy-.5*R)/R.y;vec3 ac=vec3(.19,.31,.94);
+  vec3 col=mix(vec3(.027,.035,.06),vec3(.075,.1,.23),smoothstep(-.7,.9,uv.y));
+  vec2 g=(uv-vec2(0.,-.4))*vec2(1.2,4.5);col+=ac*.3*exp(-dot(g,g)*2.5);
+  vec3 ro=vec3(0.,0.,5.2),rd=normalize(vec3(uv,-1.5));float t=0.,hit=0.;
+  for(int i=0;i<80;i++){float d=map(ro+rd*t);if(d<.0015){hit=1.;break;}t+=d*.85;if(t>7.)break;}
+  if(hit>.5){vec3 p=ro+rd*t,n=nrm(p),l=normalize(vec3(.55,.75,.6));
+    float dif=max(dot(n,l),0.),fre=pow(1.-max(dot(n,-rd),0.),3.),sp=pow(max(dot(n,normalize(l-rd)),0.),80.);
+    col=ac*(.1+.85*dif)+ac*.28*(.5+.5*n.y);vec3 r=reflect(rd,n);
+    col+=vec3(.75,.82,1.)*smoothstep(.55,.95,r.y)*.38+vec3(.55,.62,1.)*fre*.85+vec3(1.)*sp*1.1;}
+  gl_FragColor=vec4(pow(col,vec3(.92)),1.);}`;
+  let ok=false,uR,uT,uA;
+  if(gl){const sh=(t,src)=>{const o=gl.createShader(t);gl.shaderSource(o,src);gl.compileShader(o);return o;},pg=gl.createProgram();
+    gl.attachShader(pg,sh(gl.VERTEX_SHADER,'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}'));gl.attachShader(pg,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(pg);
+    if(gl.getProgramParameter(pg,gl.LINK_STATUS)){ok=true;gl.useProgram(pg);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+      const a=gl.getAttribLocation(pg,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);uR=gl.getUniformLocation(pg,'R');uT=gl.getUniformLocation(pg,'T');uA=gl.getUniformLocation(pg,'A');}}
+  if(!ok){box.classList.add('nogl');}
+  else{
+    let ax=.5,ay=-.3,vx=.006,vy=0,drag=null,vis=false,dirty=true,T=0,last=performance.now();
+    const size=()=>{const k=Math.min(devicePixelRatio||1,1.5)*(innerWidth<700?.55:.7);cv.width=Math.max(2,Math.round(box.clientWidth*k));cv.height=Math.max(2,Math.round(box.clientHeight*k));gl.viewport(0,0,cv.width,cv.height);dirty=true;};
+    size();addEventListener('resize',()=>setTimeout(size,120));
+    box.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};vx=0;vy=0;box.classList.add('used');});
+    addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;vx=dx*.009;vy=dy*.007;ax+=vx;ay=Math.max(-1.3,Math.min(1.3,ay+vy));dirty=true;});
+    const up=()=>{drag=null;};addEventListener('pointerup',up);addEventListener('pointercancel',up);
+    seen(box,v=>{vis=v;dirty=true;},0);
+    (function f(now){const dt=Math.min(now-last,50);last=now;
+      if(vis&&!document.hidden){const still=soft();
+        if(!drag&&!still){vx+=(.006-vx)*.03;vy*=.92;ax+=vx*dt/16;ay=Math.max(-1.3,Math.min(1.3,ay+vy));T+=dt/1000;dirty=true;}
+        if(dirty){gl.uniform2f(uR,cv.width,cv.height);gl.uniform1f(uT,T);gl.uniform2f(uA,ax,ay);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);dirty=false;}}
+      requestAnimationFrame(f);})(last);
+  }
+}
+
+/* --- le site et le téléphone défilent avec la page --- */
+const web=$('.pv-web');
+if(web){let raf=0,vis=false;const upd=()=>{raf=0;const r=web.getBoundingClientRect(),vh=innerHeight;web.style.setProperty('--wp',soft()?'.35':Math.min(1,Math.max(0,(vh-r.top)/(vh+r.height))).toFixed(3));};
+  seen(web,v=>{vis=v;if(v)upd();},0);addEventListener('scroll',()=>{if(vis&&!raf)raf=requestAnimationFrame(upd);},{passive:true});}
+
+/* --- la roue des opérations --- */
+const wh=$('#wheel'),go=$('#wgo'),opr=$('#opr');
+if(wh&&go){
+  const OPS=[['Roue','La roue de la fortune','Le visiteur tente sa chance, vous récoltez une adresse e-mail. Simple, joyeux, efficace.'],
+    ['Quiz','Le quiz','Quelques questions sur votre univers : on apprend en jouant, et vous découvrez qui sont vos clients.'],
+    ['Tirage','Le tirage au sort','Une inscription, une date, un gagnant. Idéal pour un lancement ou une ouverture.'],
+    ['Ticket d’or','Le ticket d’or','Un code glissé dans vos produits ou vos commandes, à saisir en ligne. Le bon ticket gagne.'],
+    ['Grattage','La carte à gratter','On gratte du bout du doigt, sur téléphone. Le geste fait tout le plaisir.'],
+    ['Votre idée','Votre idée','Vous avez une mécanique en tête ? Nous la dessinons, la développons et la mettons en ligne.']];
+  const FILL=['#3050F0','#0E1222','#6F86FF'],INK=['#fff','#fff','#050608'];
+  const P=(a,r)=>{const t=a*Math.PI/180;return (r*Math.sin(t)).toFixed(2)+' '+(-r*Math.cos(t)).toFixed(2);};
+  let svg='<svg viewBox="-100 -100 200 200" aria-hidden="true"><circle r="99" fill="#0E1222"/>';
+  OPS.forEach((o,i)=>{const a0=i*60,a1=a0+60;svg+='<path d="M0 0 L'+P(a0,96)+' A96 96 0 0 1 '+P(a1,96)+' Z" fill="'+FILL[i%3]+'"/>'+
+    '<g transform="rotate('+(a0+30)+')"><text y="-60" text-anchor="middle" fill="'+INK[i%3]+'">'+o[0]+'</text></g>';});
+  for(let i=0;i<6;i++)svg+='<circle cx="'+P(i*60,90).split(' ')[0]+'" cy="'+P(i*60,90).split(' ')[1]+'" r="2.4" fill="#fff"/>';
+  wh.innerHTML=svg+'<circle r="96" fill="none" stroke="rgba(255,255,255,.18)" stroke-width="1"/></svg>';
+  let rot=0,busy=false;
+  go.addEventListener('click',()=>{if(busy)return;busy=true;go.disabled=true;opr.classList.add('wait');
+    const k=Math.floor(Math.random()*6),j=(Math.random()-.5)*34,target=k*60+30+j,delta=((-target-rot)%360+360)%360;
+    rot+=360*(soft()?1:5)+delta;wh.style.transform='rotate('+rot.toFixed(2)+'deg)';
+    let fin=false;const done=()=>{if(fin)return;fin=true;busy=false;go.disabled=false;opr.classList.remove('wait');$('#opn').textContent=OPS[k][1]+'.';$('#opd').textContent=OPS[k][2];go.textContent='Relancer';};
+    wh.addEventListener('transitionend',done,{once:true});setTimeout(done,soft()?1100:5200);});
+}
+
+/* --- le brief s'écrit pendant qu'on coche --- */
+const bf=$('#brief');
+if(bf){const sum=$('#bsum'),cp=$('#bcopy'),EMPTY=sum.textContent;
+  const and=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' et '+a[a.length-1];
+  const upd=()=>{const p=$$('input[name=p]:checked',bf).map(i=>i.value),g=$('input[name=g]:checked',bf),t=$('input[name=t]:checked',bf);
+    if(!p.length&&!g&&!t){sum.textContent=EMPTY;window.NMD_BRIEF='';cp.hidden=true;return;}
+    let txt='Je souhaite '+(p.length?and(p):'un projet sur mesure');if(g)txt+=' pour '+g.value;if(t)txt+=', '+t.value;txt+='.';
+    sum.textContent='« '+txt+' »';window.NMD_BRIEF=txt;cp.hidden=false;cp.textContent='Copier mon brief';};
+  bf.addEventListener('change',upd);
+  cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(window.NMD_BRIEF);cp.textContent='Brief copié';}catch(e){cp.textContent='Copie impossible : sélectionnez le texte';}});
+}
+})();
+</script>
+<script>
 /* prise de rendez-vous : Calendly dans une fenêtre, chargé seulement à la première ouverture */
 (()=>{
 const d=document.getElementById('book');if(!d||typeof d.showModal!=='function')return;
 const url=(d.dataset.url||'').trim();if(!/^https:\/\/calendly\.com\/[\w-]+/.test(url))return; // pas de lien : les boutons gardent leur ancienne adresse
 const main=d.querySelector('.main'),alt=d.querySelector('.alt');alt.href=url;
 let frame=null,last=null;
-const src=()=>{const u=new URL(url);u.searchParams.set('embed_domain',location.host||'localhost');u.searchParams.set('embed_type','Inline');u.searchParams.set('hide_gdpr_banner','1');u.searchParams.set('hide_landing_page_details','1');u.searchParams.set('primary_color','3050f0');u.searchParams.set('text_color','050608');return u.href;};
+const src=()=>{const u=new URL(url);u.searchParams.set('embed_domain',location.host||'localhost');u.searchParams.set('embed_type','Inline');u.searchParams.set('hide_gdpr_banner','1');u.searchParams.set('hide_landing_page_details','1');u.searchParams.set('primary_color','3050f0');u.searchParams.set('text_color','050608');if(window.NMD_BRIEF)u.searchParams.set('a1',window.NMD_BRIEF);return u.href;};
 function open(e){
   if(e){e.preventDefault();last=e.currentTarget;}
-  if(!frame){frame=document.createElement('iframe');frame.title='Choisir un créneau avec NMD Studio';frame.allow='payment';frame.addEventListener('load',()=>d.classList.add('ready'));frame.src=src();main.prepend(frame);}
+  const want=src();
+  if(!frame){frame=document.createElement('iframe');frame.title='Choisir un créneau avec NMD Studio';frame.allow='payment';frame.addEventListener('load',()=>d.classList.add('ready'));frame.src=want;main.prepend(frame);}
+  else if(frame.src!==want){d.classList.remove('ready');frame.src=want;}
   d.classList.remove('booked');d.showModal();document.body.classList.add('booking');if(window.lenis)window.lenis.stop();
 }
 function close(){d.close();}

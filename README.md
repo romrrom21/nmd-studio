@@ -1,6 +1,6 @@
 # NMD Studio — site vitrine
 
-Site vitrine d'un studio web basé à Casablanca : sites immersifs sur mesure, pour chaque métier.
+Site vitrine de NMD Studio, studio de création basé à Casablanca, organisé en trois pôles : design, 3D et web.
 Identité : noir, blanc et bleu (`--a: #3050F0`, bleu clair `--a-k: #6F86FF`).
 Polices : Archivo (grands titres), Inter (texte courant), Fraunces (exemples Maison Rivage et Braise).
 
@@ -8,13 +8,17 @@ Polices : Archivo (grands titres), Inter (texte courant), Fraunces (exemples Mai
 
 ```
 NMD-STUDIO/
-├── index.html            Toute la page : HTML, CSS (une balise <style>) et JavaScript (deux balises <script>)
+├── index.html            Toute la page : HTML, CSS (une balise <style>) et JavaScript (plusieurs balises <script>)
 ├── vendor/               Librairies d'animation, hébergées avec le site
 │   ├── gsap.min.js           GSAP 3.15.1
 │   ├── ScrollTrigger.min.js  Module de GSAP pour les animations au défilement
 │   ├── lenis.min.js          Lenis 1.3.30, défilement doux
 │   └── lenis.css             Styles requis par Lenis
-├── images/               9 photos (WebP, 2000 px de large) pour les 4 exemples et l'accueil
+├── images/               9 photos WebP en deux tailles (2000 px, et 1200 px pour les téléphones : *-1200.webp)
+│   └── og.jpg                Image d'aperçu quand le lien est partagé (1200 × 630)
+├── favicon.svg, favicon-32.png, apple-touch-icon.png   Icônes d'onglet et d'écran d'accueil
+├── 404.html              Page « Cette page s'est perdue » (servie par GitHub Pages)
+├── robots.txt, sitemap.xml   Pour les moteurs de recherche
 ├── .claude/launch.json   Configuration du serveur de prévisualisation local
 └── README.md             Ce fichier
 ```
@@ -34,7 +38,11 @@ Puis ouvrir http://localhost:5173.
 
 ## Mise en ligne
 
-Envoyer `index.html` **avec** les dossiers `vendor/` et `images/`, en gardant la même arborescence. Les polices viennent de Google Fonts (connexion internet requise).
+Le site est publié par GitHub Pages depuis la branche `main` : https://romrrom21.github.io/nmd-studio/. Chaque envoi sur `main` le met à jour en une à deux minutes.
+
+Pour un autre hébergeur, envoyer tous les fichiers en gardant la même arborescence. Les polices viennent de Google Fonts (connexion internet requise).
+
+**Changement d'adresse (nom de domaine) :** l'adresse `https://romrrom21.github.io/nmd-studio/` est écrite dans la balise `canonical`, les balises `og:` et le bloc `application/ld+json` d'`index.html`, ainsi que dans `robots.txt`, `sitemap.xml` et les liens de `404.html` (`/nmd-studio/`). Les remplacer toutes par la nouvelle adresse.
 
 ## Architecture de la page
 
@@ -45,14 +53,15 @@ Tout est dans `index.html`. Le CSS est organisé en couches successives : chaque
 | Élément | Identifiant | Rôle |
 |---|---|---|
 | Intro | `#intro` | Écran d'ouverture animé (canvas `#icv`) |
-| En-tête | `#hd` | Navigation fixe : Exemples, Savoir-faire, Méthode, Parlons-en |
+| En-tête | `#hd` | Navigation fixe : Exemples, Pôles, Opérations, Méthode, Parlons-en |
 | Accueil | `#top` | Bande-annonce des exemples, logo, promesse, mot qui change, boutons |
 | Pourquoi | `#pourquoi` | Pourquoi un site sur mesure |
 | Exemples | `#simulations` | Quatre faux sites clients, joués au défilement |
 | Séquence cinéma | `#seq` | « Alors nous dessinons des sites qui se traversent comme un film. » |
-| Savoir-faire | `#savoir-faire` | Les sept savoir-faire |
-| Méthode | `#methode` | Le parcours en quatre étapes |
-| Contact | `#end` | « Parlons de votre site », bouton « Réserver un créneau » |
+| Trois pôles | `#poles` | Design (affiche qui se recompose), 3D (objet WebGL à faire tourner), Web (site et téléphone qui défilent) |
+| Opérations | `#operations` | Pages d'opération et jeux : roue à lancer qui présente six mécaniques |
+| Méthode | `#methode` | Le parcours en quatre étapes, puis « Et après ? » (suivi) |
+| Contact | `#end` | « Parlons de votre site », brief à cocher (`#brief`), bouton « Réserver un créneau » |
 | Pied de page | `footer` | Réglage des animations (`#tog`) et « Revoir l'intro » |
 
 ### JavaScript
@@ -80,7 +89,7 @@ La bille bleue se divise, forme une grille, la grille écrit « NMD STUDIO », p
 ### Accueil (`#top`)
 - **Bande-annonce** : les photos des quatre exemples se succèdent toutes les 6 secondes, en fondu, avec un lent zoom, un voile sombre et un grain de pellicule.
 - **Chapitres** : 4 boutons en bas d'écran, avec une barre qui se remplit pendant chaque plan. Un clic affiche l'exemple correspondant.
-- **Mot qui change** : « Un seul interlocuteur pour votre… » suivi de sept savoir-faire, qui apparaissent tour à tour avec quatre effets (machine à écrire, fondu, lueur, étincelle).
+- **Mot qui change** : « Un seul interlocuteur pour votre… » suivi de huit savoir-faire (de la stratégie à l'opération en ligne), qui apparaissent tour à tour avec quatre effets (machine à écrire, fondu, lueur, étincelle).
 - **Logo** : le trait bleu se déroule et le point bleu apparaît. En descendant, le logo se réduit et se fixe en haut à gauche ; il s'efface avec l'en-tête quand on descend et revient quand on remonte.
 
 ### Fil bleu
@@ -111,10 +120,16 @@ Section épinglée sur environ 4 écrans :
 - **Titres** : parallaxe légère au défilement.
 - **Méthode** : parcours en quatre étapes piloté par le défilement. La bille glisse d'étape en étape, un grand chiffre défile ; on peut cliquer sur une étape pour y aller.
 - **Contact** : le bloc bleu arrive avec des coins arrondis puis s'élargit jusqu'à remplir l'écran.
+- **Référencement et partage** : description, balises Open Graph (image `images/og.jpg`), données structurées `ProfessionalService`, icônes, `robots.txt` et `sitemap.xml`.
 - **Défilement doux** (Lenis) sur tout le site, y compris pour les liens du menu.
 
-### Code présent mais désactivé
-L'ancienne « éclosion » WebGL et la « fumée de lumière » de l'accueil sont encore dans le script principal, mais désactivées (`if(false){...}` et `FX=null`). Elles ont été remplacées par la bande-annonce et peuvent être supprimées pour alléger le fichier.
+### Trois pôles, opérations et brief (script « v4 »)
+- **Design** : une affiche faite de six formes (ronds, aplats, « Aa », « NMD ») passe d'une composition à l'autre toutes les 4 secondes, ou au clic sur l'affiche ou sur « Recomposer ». Les compositions sont dans le tableau `L`.
+- **3D** : deux anneaux entrelacés dessinés en WebGL (lancer de rayons dans un seul shader). Ils tournent seuls ; on les fait tourner en glissant. Le rendu ne tourne que lorsque l'objet est à l'écran.
+- **Web** : un faux site (Maison Rivage) et un téléphone (Braise) dont les pages défilent avec la page.
+- **Roue des opérations** : six mécaniques (`OPS`) ; la roue s'arrête sur l'une d'elles et le texte à côté la décrit.
+- **Brief** : les cases cochées écrivent une phrase (« Je souhaite… »). Elle peut être copiée, et elle est transmise à Calendly (voir plus bas).
+- En mode « Animations douces », l'affiche ne change qu'au clic, l'objet 3D ne tourne qu'à la main et la roue tourne en moins d'une seconde.
 
 ## Licences et crédits
 
@@ -143,5 +158,6 @@ Les 4 boutons de contact (« Parlons-en », « Démarrer un projet », « Parlon
 - **Activer :** mettre le lien Calendly dans `data-url` de `<dialog id="book">`, par exemple `data-url="https://calendly.com/votre-nom/30min"`.
 - **Sans lien :** les boutons gardent leur adresse d’origine (`nmdstudio.fr/contact.html`).
 - L’agenda n’est chargé qu’à la première ouverture : aucun script ni cookie Calendly sur la page avant le clic.
+- Si le visiteur a composé un brief, il est transmis comme réponse à la **première question** du rendez-vous Calendly (paramètre `a1`). Pour le recevoir, ajouter dans Calendly une question du type « Votre projet en quelques mots ».
 - Après une réservation, Calendly prévient la page et la fenêtre affiche « À très vite. ».
 - Fermeture : bouton ×, touche Échap ou clic hors de la fenêtre. Le défilement doux (Lenis) est mis en pause tant qu’elle est ouverte.
