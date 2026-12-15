@@ -1134,6 +1134,12 @@ body.booking .cur{opacity:0!important}
 @media (max-width:720px){.end .bcta{align-items:stretch}.end .btn{padding-inline:22px;flex-wrap:wrap;gap:2px 12px}}
 .end .btn small{white-space:nowrap}
 .end .l2>*{min-width:0}
+#hello{position:fixed;left:50%;top:14px;margin-left:0!important;z-index:60;white-space:nowrap;margin:0;display:flex;align-items:center;gap:10px;padding:9px 14px 9px 12px;border-radius:999px;background:rgba(5,6,8,.72);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font-size:12px;letter-spacing:.06em;pointer-events:none;opacity:0;transform:translate(-50%,-14px);transition:opacity .6s,transform .7s cubic-bezier(.2,.8,.2,1)}
+#hello.on{opacity:1;transform:translate(-50%,0)}
+#hello i{width:8px;height:8px;border-radius:50%;background:var(--a);box-shadow:0 0 0 0 rgba(48,80,240,.6);animation:helloPulse 1.8s ease-out infinite}
+@keyframes helloPulse{to{box-shadow:0 0 0 10px rgba(48,80,240,0)}}
+@media (max-width:640px){#hello{font-size:11px;top:auto;bottom:calc(var(--pad) + 4px);left:var(--pad);transform:translateY(14px);white-space:normal;max-width:calc(100vw - 2*var(--pad))}#hello.on{transform:none}}
+[data-motion="soft"] #hello{display:none}
 </style>
 </head>
 <body data-amb="a">
@@ -1489,7 +1495,7 @@ const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 function setMotion(m){soft=m==='soft';root.dataset.motion=m;$$('#tog button[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));}
 setMotion(soft?'soft':'full');
 $$('#tog button[data-m]').forEach(b=>b.onclick=()=>setMotion(b.dataset.m));
-$('#softnote').onclick=()=>{setMotion('full');go(0);setTimeout(()=>{if(typeof runIntro==='function')runIntro();},60);};
+$('#softnote').onclick=()=>{setMotion('full');go(0);setTimeout(()=>{if(typeof runIntro==='function')runIntro(true);},60);};
 
 
 const clock=$('#clock');
@@ -1553,10 +1559,15 @@ const e3=x=>1-Math.pow(1-x,3),eio=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2,ei2=x=>
 const TL={pop:[0,460],split:[380,820],pill:[760,1120],burst:[1040,1400],zoom:[1100,2250],form:[2150,2750],swell:[2700,3000],solid:[2800,3080],hz:[2900,3300],drop:[2950,3600],flip:[3650,4350]};
 const END=4350,SKIP=3080;
 function mix(a,b,t){const p=s=>(s.match(/[\d.]+/g)||[0,0,0]).map(Number),A=p(a),C=p(b);return 'rgb('+[0,1,2].map(i=>Math.round(A[i]+(C[i]-A[i])*t)).join(',')+')';}
-function runIntro(){
+/* une fois par visite : après le premier passage, l'onglet ouvre le site directement (le bouton « rejouer » force l'intro) */
+const SEEN='nmd-intro-vu';
+let SP=1.6;/* vitesse de l'acte 1 : 4,35 s → 2,7 s ; le compteur passe de 1,8 s à 0,9 s */
+function runIntro(force){
   const run=++introRun,B=document.body;
+  let seen=false;try{seen=!force&&sessionStorage.getItem(SEEN)==='1';sessionStorage.setItem(SEEN,'1');}catch(e){}
+  if(force===true)SP=1;else SP=1.6;
   const done=()=>{B.classList.add('ready');introDone=true;tryStart();};
-  if(soft){intro.classList.add('gone');done();return;}
+  if(soft||seen){intro.classList.add('gone');done();if(!soft)welcome(true);return;}
   intro.style.animation='none';intro.classList.remove('gone','out','lift','p2');
   const cnt=$('#icount'),bar=$('#ibar');cnt.textContent='000';bar.style.transform='scaleX(0)';
   let G=null,ended=false,act=1,t0=performance.now(),off=0;
@@ -1597,17 +1608,17 @@ function runIntro(){
   let rzT;const onRz=()=>{clearTimeout(rzT);rzT=setTimeout(()=>{if(run===introRun&&act===1)geo();},120);};addEventListener('resize',onRz);
   const U=(s,t)=>clamp((t-s[0])/(s[1]-s[0]),0,1);
   /* acte 2 : le compteur d'origine */
-  const D1=1800,ec=v=>v<=0?0:v>=1?1:1-Math.pow(1-v,3),curve=u=>.55*ec(u*1.9)+.45*ec((u-.5)*2.1);let t2=0,off2=0;
+  const D1=SP>1?900:1800,ec=v=>v<=0?0:v>=1?1:1-Math.pow(1-v,3),curve=u=>.55*ec(u*1.9)+.45*ec((u-.5)*2.1);let t2=0,off2=0;
   intro.onpointerdown=()=>{const now=performance.now();
-    if(act===1){const t=now-t0+off;if(t<SKIP)off+=SKIP-t;else if(t<TL.flip[0])off+=TL.flip[0]-t;}
+    if(act===1){const t=(now-t0)*SP+off;if(t<SKIP)off+=SKIP-t;else if(t<TL.flip[0])off+=TL.flip[0]-t;}
     else{const t=now-t2+off2;if(t<D1)off2+=D1-t;}};
   function count(now){if(run!==introRun)return;const t=now-t2+off2,pr=curve(clamp(t/D1,0,1));
     cnt.textContent=String(Math.round(pr*100)).padStart(3,'0');bar.style.transform='scaleX('+pr.toFixed(3)+')';
     if(t<D1+250){requestAnimationFrame(count);return;}
-    if(!ended){ended=true;intro.classList.add('out','lift');setTimeout(done,250);setTimeout(()=>{if(run===introRun)intro.classList.add('gone');},1150);}}
+    if(!ended){ended=true;intro.classList.add('out','lift');setTimeout(done,250);setTimeout(()=>{if(run===introRun)intro.classList.add('gone');},1150);setTimeout(welcome,900);}}
   function frame(now){
     if(run!==introRun)return;
-    const t=now-t0+off,g=G,c=ix,{W,H,cx,cy,S0,Sf}=g;
+    const t=(now-t0)*SP+off,g=G,c=ix,{W,H,cx,cy,S0,Sf}=g;
     c.setTransform(g.dpr,0,0,g.dpr,0,0);c.clearRect(0,0,W,H);
     const uZ=U(TL.zoom,t),Sz=S0*Math.pow(Sf/S0,eio(uZ)),uB=U(TL.burst,t),uSo=U(TL.solid,t),rS=S0*.42;
     /* 1 · la grille : un carré de billes qui s'ouvre, puis on recule jusqu'à la trame fine */
@@ -1644,10 +1655,19 @@ function runIntro(){
   }
   requestAnimationFrame(frame);
   /* filet de sécurité : si l'animation est interrompue (onglet en arrière-plan, appareil lent), le site s'ouvre quand même */
-  setTimeout(()=>{if(run===introRun&&!ended){ended=true;intro.classList.add('out','lift');setTimeout(done,250);setTimeout(()=>{if(run===introRun)intro.classList.add('gone');},1150);}},END+D1+2500);
+  setTimeout(()=>{if(run===introRun&&!ended){ended=true;intro.classList.add('out','lift');setTimeout(done,250);setTimeout(welcome,900);setTimeout(()=>{if(run===introRun)intro.classList.add('gone');},1150);}},END/SP+D1+2500);
 }
+/* petite surprise : un mot d'accueil à l'heure de Casablanca, une seule fois, une fois l'intro levée */
+function welcome(quick){
+  if(soft||document.getElementById('hello'))return;
+  let h=12,hm='';try{const f=new Intl.DateTimeFormat('fr-FR',{timeZone:'Africa/Casablanca',hour:'numeric',minute:'2-digit',hour12:false}).formatToParts(new Date());
+    h=+f.find(x=>x.type==='hour').value;hm=f.find(x=>x.type==='hour').value+' h '+f.find(x=>x.type==='minute').value;}catch(e){return;}
+  const hi=h<5||h>=18?'Bonsoir':h<12?'Bonjour':'Bon après-midi';
+  const el=document.createElement('p');el.id='hello';el.setAttribute('aria-hidden','true');
+  el.innerHTML='<i></i><span>'+hi+'. Il est '+hm+' à Casablanca.</span>';document.body.appendChild(el);
+  setTimeout(()=>el.classList.add('on'),quick?500:80);setTimeout(()=>el.classList.remove('on'),quick?4200:5200);setTimeout(()=>el.remove(),quick?5000:6000);}
 runIntro();
-$('#replay').onclick=()=>{go(0);setTimeout(runIntro,60);};
+$('#replay').onclick=()=>{go(0);setTimeout(()=>runIntro(true),60);};
 /* ================= le fil bleu : la bille quitte l'accueil et avance d'étape en étape le long de la page ================= */
 {const secs=['#pourquoi','#simulations','#poles','#operations','#methode','#end'].map(q=>$(q)).filter(Boolean);
   const rail=document.createElement('div');rail.className='rail';rail.setAttribute('aria-hidden','true');

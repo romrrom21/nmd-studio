@@ -161,3 +161,10 @@ Les 4 boutons de contact (« Parlons-en », « Démarrer un projet », « Parlon
 - Si le visiteur a composé un brief, il est transmis comme réponse à la **première question** du rendez-vous Calendly (paramètre `a1`). Pour le recevoir, ajouter dans Calendly une question du type « Votre projet en quelques mots ».
 - Après une réservation, Calendly prévient la page et la fenêtre affiche « À très vite. ».
 - Fermeture : bouton ×, touche Échap ou clic hors de la fenêtre. Le défilement doux (Lenis) est mis en pause tant qu’elle est ouverte.
+
+## Intro : une fois par visite
+
+- L'intro (billes, logo, compteur) dure environ 3,6 s au premier passage (vitesse x1,6, compteur de 0,9 s). Un tap la raccourcit.
+- Elle ne joue qu'une fois par onglet (`sessionStorage`, clé `nmd-intro-vu`). Un rechargement ou un retour sur l'accueil ouvre le site directement. Le bouton « rejouer » force l'intro complète.
+- Une fois l'intro levée, une pastille « Bonjour / Bon après-midi / Bonsoir. Il est 8 h 32 à Casablanca. » apparaît quelques secondes (fonction `welcome`, heure du fuseau Africa/Casablanca).
+- Idées de réglages du skill preloaders-site-premium appliquées : une fois par visite, durée courte, jamais bloquant.
