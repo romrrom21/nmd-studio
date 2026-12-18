@@ -88,7 +88,8 @@ async function chapter(id,y){
  if(token===generation)veil.remove();
 }
 function push(hash,extra={}){
- history.replaceState({...history.state,y:scrollY},'',extra.study?'#simulations':location.href);
+ // Un fragment sans cible empêche le navigateur de déplacer le décor pendant le retour.
+ history.replaceState({...history.state,y:scrollY},'',extra.study?'#portfolio':location.href);
  history.pushState(extra,'',hash);
 }
 history.scrollRestoration='manual';
@@ -127,6 +128,7 @@ async function collapse(y){
  const token=reset();
  if(y!=null)position(y);
  motion($('#project .caption'),[{opacity:1},{opacity:0}],160);
+ motion(project.querySelector('.exit'),[{opacity:1},{opacity:0}],110);
  await motion(photo,[full,frame()],440);
  if(token!==generation)return;
  close(project);
@@ -175,7 +177,7 @@ function route(initial=false){
   study(article,state?.index);
  }else if(project.open)collapse(state?.y);
  else{
-  const id=location.hash.slice(1)||'top';
+  const id=location.hash==='#portfolio'?'simulations':location.hash.slice(1)||'top';
   if(Object.hasOwn(chapters,id)){
    if(initial)enter(id,state?.y);
    else chapter(id,state?.y);
