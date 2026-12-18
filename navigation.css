@@ -1,0 +1,31 @@
+#hd .r{align-items:center}
+#hd:focus-within{transform:none}
+#hd nav a[aria-current],#index a[aria-current]{color:#8297ff}
+#menuKey,.exit,.expand{font:700 11px var(--f);text-transform:uppercase;letter-spacing:.1em}
+#menuKey:after{content:"";display:inline-block;width:19px;height:5px;border-block:1px solid;vertical-align:middle;margin-left:10px}
+#menuKey:hover,.expand:hover{color:#8ba0ff}
+@media(max-width:1100px){#hd{grid-template-columns:auto 1fr}#hd nav{display:none}}
+body:has(.screen[open]){overflow:hidden}
+.screen,#curtain{position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;padding:0;border:none;color:white;background:#090a0d;overflow:hidden}
+.screen::backdrop{background:transparent}
+.screen .exit{position:absolute;right:var(--pad);top:22px;z-index:3;padding:12px 18px;background:#090a0d;border:1px solid #ffffff66;border-radius:30px}
+.exit:hover{background:#3050f0}
+#index[open]{display:grid;align-content:center;padding:80px var(--pad) 30px;overflow:auto}
+#index a{display:flex;align-items:center;gap:4vw;border-top:1px solid #ffffff38;padding:.09em 0;font-size:min(10.5svh,12vw);transition:color .22s}
+#index small{font:500 12px var(--f);color:#9095a6;letter-spacing:.08em}
+#index a:after{content:"↗";font:400 .55em var(--f);margin-left:auto}
+#index a:hover{color:#8297ff}
+.expand{color:white;display:flex;gap:8px;align-items:center;padding:6px 0}
+.expand:after{content:"↗";transition:transform .28s}
+.expand:hover:after{transform:translate(2px,-2px)}
+.case .site{cursor:zoom-in}
+#project{background:transparent}
+#project img,#project .caption{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#project .caption{display:flex;flex-direction:column;justify-content:end;align-items:start;gap:18px;padding:var(--pad) var(--pad) max(7svh,32px);background:linear-gradient(transparent 25%,#030511d9)}
+.caption h2{font-size:clamp(54px,12vw,22svh);max-width:100%;line-height:.88}
+.caption small{font-size:11px;letter-spacing:.13em;text-transform:uppercase}
+#curtain{z-index:87;pointer-events:none;display:flex;background:transparent}
+#curtain b{background:#2548e6;flex:1;display:grid;place-items:center;font-size:32vw}
+#curtain.cut b{background:#101116;color:transparent}
+@media(max-height:440px){#index[open]{align-content:start}}
+@media(prefers-reduced-motion:reduce){#index a,.expand:after{transition:none}}

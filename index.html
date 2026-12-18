@@ -1167,6 +1167,7 @@ body.booking .cur{opacity:0!important}
 [data-motion="soft"] .nmd-dna{min-height:0}[data-motion="soft"] .nmd-dna-stage{position:relative;min-height:80svh}[data-motion="soft"] .dna-progress{display:none}
 @media(prefers-reduced-motion:reduce){.nmd-dna-visual canvas,.dna-fallback{transition:none}}
 </style>
+<link rel="stylesheet" href="navigation.css">
 </head>
 <body data-amb="a">
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -1611,7 +1612,7 @@ function runIntro(force){
   let seen=false;try{seen=!force&&sessionStorage.getItem(SEEN)==='1';sessionStorage.setItem(SEEN,'1');}catch(e){}
   if(force===true)SP=1;else SP=1.6;
   const done=()=>{B.classList.add('ready');introDone=true;tryStart();};
-  if(soft||seen){intro.classList.add('gone');done();if(!soft)welcome(true);return;}
+  if(soft||seen||(!force&&location.hash)){intro.classList.add('gone');done();if(!soft)welcome(true);return;}
   intro.style.animation='none';intro.classList.remove('gone','out','lift','p2');
   const cnt=$('#icount'),bar=$('#ibar');cnt.textContent='000';bar.style.transform='scaleX(0)';
   let G=null,ended=false,act=1,t0=performance.now(),off=0;
@@ -2033,7 +2034,7 @@ function fx(){if(!G)return;ctx=G.context(()=>{
   if(end)G.fromTo(end,{clipPath:'inset(0% 5% 0% 5% round 36px)'},{clipPath:'inset(0% 0% 0% 0% round 0px)',ease:'none',scrollTrigger:{trigger:end,start:'top bottom',end:'top 25%',scrub:true}});
 });}
 function on(){if(lenis)return;
-  if(L){lenis=new L({lerp:.1,wheelMultiplier:1,anchors:{duration:1.4},autoRaf:!G});window.lenis=lenis;if(G)lenis.on('scroll',ScrollTrigger.update);}
+  if(L){lenis=new L({lerp:.1,wheelMultiplier:1,anchors:false,autoRaf:!G});window.lenis=lenis;if(G)lenis.on('scroll',ScrollTrigger.update);}
   fx();}
 /* sans épinglage, chaque site montre son état le plus parlant */
 const STILL={rivage:.95,oued:1,braise:0,zephyr:.92};
@@ -2302,5 +2303,6 @@ faces.sort((a,b)=>a.z-b.z);c.clearRect(0,0,w,h);for(const f of faces){c.beginPat
 vis.classList.add('ready');fill.style.transform='scaleX('+p+')';const k=Math.min(2,Math.floor(p*3));if(k!==lastPhase){phase.textContent=['01 / La structure','02 / La matière','03 / Le mouvement'][k];lastPhase=k;}}
 function wake(){if(active&&!raf)raf=requestAnimationFrame(render);}new IntersectionObserver(es=>{active=es[0].isIntersecting;if(active){progress=-1;wake();}},{rootMargin:'100px'}).observe(sec);addEventListener('scroll',wake,{passive:true});addEventListener('resize',()=>{progress=-1;wake();},{passive:true});if(window.ResizeObserver)new ResizeObserver(()=>{progress=-1;wake();}).observe(vis);vis.addEventListener('pointermove',e=>{const r=vis.getBoundingClientRect();mouse=(e.clientX-r.left)/Math.max(1,r.width)*2-1;wake();},{passive:true});vis.addEventListener('pointerleave',()=>{mouse=0;wake();});new MutationObserver(()=>{progress=-1;wake();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-motion']});})();
 </script>
+<script src="navigation.js"></script>
 </body>
 </html>
