@@ -4,6 +4,21 @@ Site vitrine de NMD Studio, studio de création basé à Casablanca, organisé e
 Identité : noir, blanc et bleu (`--a: #3050F0`, bleu clair `--a-k: #6F86FF`).
 Polices : Archivo (grands titres), Inter (texte courant), Fraunces (exemples Maison Rivage et Braise).
 
+## Version de travail nmd-studio-final-master
+
+Les règles permanentes se trouvent dans [AGENTS.md](AGENTS.md). Pour guider une prochaine itération, préciser le geste recherché et joindre des captures dans [le carnet du studio](.agents/skills/nmd-design/references/direction.md). La compétence du projet est [nmd-design](.agents/skills/nmd-design/SKILL.md).
+
+Le site est statique. Depuis la racine du dépôt, lancer `python3 -m http.server 5173 --bind 127.0.0.1` pour une revue locale. Aucune compilation nécessaire. La mise en production reste soumise à validation.
+
+- `index.html` contient les sections et les animations originales. `filaments.js` dessine la colonne lumineuse. `studio.css` harmonise les chapitres.
+- `navigation.js` et `navigation.css` pilotent le menu, les transitions, le retour et la progression des quatre expériences. Les adresses directes sont `#projet-oued`, `#projet-rivage`, `#projet-braise` et `#projet-zephyr`.
+- Les photos originales, les nouvelles illustrations et les polices locales sont documentées dans [AUDIT.md](AUDIT.md). Conserver `fonts/`, `vendor/` et `images/` à côté de la page.
+- Le brief se copie localement ou se partage sur les navigateurs compatibles. Pour activer la réservation, renseigner un lien Calendly validé dans `data-url` de `dialog#book`. La page contact.html externe renvoyait une erreur 404.
+- La version indépendante `preview-adn.html` reste inchangée.
+
+<details>
+<summary>Documentation historique de la version précédente, conservée pour référence</summary>
+
 ## Contenu de l'archive
 
 ```
@@ -168,3 +183,5 @@ Les 4 boutons de contact (« Parlons-en », « Démarrer un projet », « Parlon
 - Elle ne joue qu'une fois par onglet (`sessionStorage`, clé `nmd-intro-vu`). Un rechargement ou un retour sur l'accueil ouvre le site directement. Le bouton « rejouer » force l'intro complète.
 - Une fois l'intro levée, une pastille « Bonjour / Bon après-midi / Bonsoir. Il est 8 h 32 à Casablanca. » apparaît quelques secondes (fonction `welcome`, heure du fuseau Africa/Casablanca).
 - Idées de réglages du skill preloaders-site-premium appliquées : une fois par visite, durée courte, jamais bloquant.
+
+</details>
