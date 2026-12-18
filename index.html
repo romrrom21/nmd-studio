@@ -2270,5 +2270,24 @@ addEventListener('scroll',wake,{passive:true});visual.addEventListener('pointerm
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;visual.classList.remove('ready');if(raf)cancelAnimationFrame(raf);raf=0;});
 })();
 </script>
+
+<script id="nmd-spine-fallback">
+(()=>{const cv=document.getElementById('nmd-spine'),sec=document.getElementById('adn');if(!cv||!sec)return;try{if(cv.getContext('webgl'))return;}catch(e){}
+const c=cv.getContext('2d');if(!c)return;const vis=cv.parentElement,fill=document.getElementById('dna-fill'),phase=document.getElementById('dna-phase'),tau=2*Math.PI;
+const mesh=[],clamp=x=>Math.max(0,Math.min(1,x)),norm=v=>{const l=Math.hypot(...v)||1;return v.map(x=>x/l);};
+function surface(fn,a,b){for(let i=0;i<a;i++)for(let j=0;j<b;j++){const q=[fn(i/a,j/b),fn((i+1)/a,j/b),fn((i+1)/a,(j+1)/b),fn(i/a,(j+1)/b)];mesh.push({p:q.map(v=>v[0]),n:norm([0,1,2].map(k=>q.reduce((s,v)=>s+v[1][k],0)))});}}
+function ell(cx,cy,cz,rx,ry,rz,rot=0){const C=Math.cos(rot),S=Math.sin(rot);surface((u,v)=>{const a=u*tau,b=(v-.5)*Math.PI,x=Math.cos(a)*Math.cos(b),y=Math.sin(b),z=Math.sin(a)*Math.cos(b),n=norm([x/rx,y/ry,z/rz]);return [[cx+C*x*rx+S*z*rz,cy+y*ry,cz-S*x*rx+C*z*rz],[C*n[0]+S*n[2],n[1],-S*n[0]+C*n[2]]];},12,8);}
+surface((u,v)=>{const a=u*tau,b=v*tau,R=.16+.03*Math.cos(2*a),x=Math.cos(a),z=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);return [[(.43+R*cb)*x,.14*sb,(.37+R*cb)*z-.06],norm([x*cb,sb,z*cb])];},20,10);
+ell(0,0,.36,.53,.18,.37);ell(0,.01,-.43,.15,.13,.41);ell(-.49,0,-.17,.35,.12,.15,-.34);ell(.49,0,-.17,.35,.12,.15,.34);ell(-.28,.13,-.30,.16,.13,.17);ell(.28,.13,-.30,.16,.13,.17);
+let active=false,raf=0,progress=-1,mouse=0,lastMouse=999,w=1,h=1,lastPhase=-1;
+function render(){raf=0;if(!active)return;const box=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.5),W=Math.max(1,Math.round(box.width*d)),H=Math.max(1,Math.round(box.height*d)),resized=W!==cv.width||H!==cv.height;if(resized){cv.width=W;cv.height=H;}w=W;h=H;
+const r=sec.getBoundingClientRect(),soft=document.documentElement.dataset.motion==='soft'||matchMedia('(prefers-reduced-motion: reduce)').matches,p=soft?.5:clamp(-r.top/Math.max(1,r.height-innerHeight));if(!resized&&Math.abs(progress-p)<.0008&&mouse===lastMouse)return;progress=p;lastMouse=mouse;
+const angle=-.7+p*tau+(soft?0:mouse*.18),spread=Math.sin(p*Math.PI),tilt=-.08+spread*.21,C=Math.cos(tilt),S=Math.sin(tilt),faces=[],light=norm([-.6,.9,1.2]);
+const transform=(v,co,si,k,i,t,isN)=>{let x=(co*v[0]+si*v[2])*k,y=v[1]*k,z=(-si*v[0]+co*v[2])*k;if(!isN){y+=(i-7)*(.46+spread*.075);x+=Math.sin(t*5.2)*.29;z+=Math.sin(t*4.4)*.24;}const X=C*x-S*y,Y=S*x+C*y;return [X,.982*Y-.189*z,.189*Y+.982*z];};
+for(let i=0;i<15;i++){const t=i/14,k=.78+.28*Math.sin(t*Math.PI),a=angle+Math.sin(t*3.8)*.22,co=Math.cos(a),si=Math.sin(a);for(const f of mesh){const n=transform(f.n,co,si,1,i,t,true);if(n[2]<-.09)continue;const q=f.p.map(v=>transform(v,co,si,k,i,t,false));const z=q.reduce((s,v)=>s+v[2],0)/4,diff=Math.max(0,n[0]*light[0]+n[1]*light[1]+n[2]*light[2]),rim=Math.pow(1-Math.max(0,n[2]),2.2),spec=Math.pow(Math.max(0,n[0]*-.27+n[1]*.4+n[2]*.87),25);const color=[23+94*diff+122*spec+38*rim,33+115*diff+158*spec+69*rim,64+176*diff+255*spec+173*rim].map(x=>Math.min(255,Math.round(x)));faces.push({z,q,color});}}
+faces.sort((a,b)=>a.z-b.z);c.clearRect(0,0,w,h);for(const f of faces){c.beginPath();for(let i=0;i<4;i++){const v=f.q[i],scale=h*1.35/(12-v[2]),x=w*.5+v[0]*scale,y=h*.5-v[1]*scale;if(i)c.lineTo(x,y);else c.moveTo(x,y);}c.closePath();c.fillStyle='rgb('+f.color.join(',')+')';c.strokeStyle=c.fillStyle;c.lineWidth=.55;c.fill();c.stroke();}
+vis.classList.add('ready');fill.style.transform='scaleX('+p+')';const k=Math.min(2,Math.floor(p*3));if(k!==lastPhase){phase.textContent=['01 / La structure','02 / La matière','03 / Le mouvement'][k];lastPhase=k;}}
+function wake(){if(active&&!raf)raf=requestAnimationFrame(render);}new IntersectionObserver(es=>{active=es[0].isIntersecting;if(active){progress=-1;wake();}},{rootMargin:'100px'}).observe(sec);addEventListener('scroll',wake,{passive:true});addEventListener('resize',()=>{progress=-1;wake();},{passive:true});if(window.ResizeObserver)new ResizeObserver(()=>{progress=-1;wake();}).observe(vis);vis.addEventListener('pointermove',e=>{const r=vis.getBoundingClientRect();mouse=(e.clientX-r.left)/Math.max(1,r.width)*2-1;wake();},{passive:true});vis.addEventListener('pointerleave',()=>{mouse=0;wake();});new MutationObserver(()=>{progress=-1;wake();}).observe(document.documentElement,{attributes:true,attributeFilter:['data-motion']});})();
+</script>
 </body>
 </html>
