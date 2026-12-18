@@ -176,7 +176,7 @@ body.seams #seamtag{display:block}
 
 /* ---------- du modèle au sur-mesure (défilement épinglé) ---------- */
 .fit{height:380vh;background:var(--soft);position:relative}
-.pin{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,4vw,64px);align-items:center;padding:84px calc(var(--pad) + 8px) 32px var(--pad)}
+.legacy-method .pin{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,4vw,64px);align-items:center;padding:84px calc(var(--pad) + 8px) 32px var(--pad)}
 .fit h2{font-size:clamp(30px,4.6vw,72px)}
 .states{position:relative;margin-top:clamp(18px,3vw,40px);min-height:150px}
 .st{position:absolute;inset:0;opacity:0;transform:translateY(14px);transition:opacity .45s,transform .6s var(--ease);display:grid;gap:8px;align-content:start}
@@ -195,7 +195,7 @@ body.seams #seamtag{display:block}
 .ab .tagl s{opacity:calc(1 - var(--p)*.6)}
 .ab .dim{color:var(--a);opacity:clamp(0,calc((var(--p) - .8)*5),1);animation:none}
 .ab .dim b{background:var(--soft)}
-@media (max-width:820px){.pin{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);align-items:start;gap:34px}.states{min-height:184px}.ab{align-self:start}}
+@media (max-width:820px){.legacy-method .pin{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);align-items:start;gap:34px}.states{min-height:184px}.ab{align-self:start}}
 
 body::after{content:"";position:fixed;inset:0;z-index:70;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27180%27%20height%3D%27180%27%3E%3Cfilter%20id%3D%27n%27%3E%3CfeTurbulence%20type%3D%27fractalNoise%27%20baseFrequency%3D%27.85%27%20numOctaves%3D%272%27%20stitchTiles%3D%27stitch%27/%3E%3CfeColorMatrix%20values%3D%270%200%200%200%20.5%200%200%200%200%20.5%200%200%200%200%20.5%200%200%200%20.8%200%27/%3E%3C/filter%3E%3Crect%20width%3D%27100%25%27%20height%3D%27100%25%27%20filter%3D%27url%28%23n%29%27/%3E%3C/svg%3E")}
 /* ---------- simulations : quatre sites de clients en plein écran ---------- */
@@ -1168,6 +1168,7 @@ body.booking .cur{opacity:0!important}
 @media(prefers-reduced-motion:reduce){.nmd-dna-visual canvas,.dna-fallback{transition:none}}
 </style>
 <link rel="stylesheet" href="navigation.css">
+<link rel="stylesheet" href="studio.css">
 </head>
 <body data-amb="a">
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -1181,87 +1182,83 @@ body.booking .cur{opacity:0!important}
 <div class="amb" id="amb" role="group" aria-label="Choisir l’ambiance du fond"><span>Ambiance</span><button type="button" data-a="a" aria-pressed="true">Poussière</button><button type="button" data-a="b" aria-pressed="false">Liquide</button><button type="button" data-a="c" aria-pressed="false">Constellation</button></div>
 
 <header class="hd6" id="hd">
-  <nav aria-label="Navigation"><a href="#simulations">Exemples</a><a href="#poles">Pôles</a><a href="#operations">Opérations</a><a href="#methode">Méthode</a></nav>
-  <a class="mk" href="#top" aria-label="NMD Studio, haut de page"><i></i></a>
-  <div class="r"><a href="https://nmdstudio.fr/contact.html" data-cur="Go" data-book>Parlons-en</a></div>
+  <a class="mk" href="#top" aria-label="NMD Studio, haut de page">
+    <svg viewBox="-20 -20 40 40" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><ellipse rx="18" ry="7" transform="rotate(0)"/><ellipse rx="18" ry="7" transform="rotate(20)"/><ellipse rx="18" ry="7" transform="rotate(40)"/><ellipse rx="18" ry="7" transform="rotate(60)"/><ellipse rx="18" ry="7" transform="rotate(80)"/><ellipse rx="18" ry="7" transform="rotate(100)"/><ellipse rx="18" ry="7" transform="rotate(120)"/><ellipse rx="18" ry="7" transform="rotate(140)"/><ellipse rx="18" ry="7" transform="rotate(160)"/></svg><span id="clock">Casablanca</span>
+  </a>
+  <nav aria-label="Navigation"><a href="#simulations">Expériences</a><a href="#pourquoi">Studio</a><a href="#poles">Expertises</a><a href="#methode">Méthode</a></nav>
+  <div class="r"><a class="talk" href="#end">Parlons-en <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 14 14 2M2 2H14V14"/></svg></a></div>
 </header>
 
 <main>
 <section class="hero" id="top">
   <div class="reel" aria-hidden="true">
-    <img src="images/rivage-jour.webp" srcset="images/rivage-jour-1200.webp 1200w, images/rivage-jour.webp 2000w" sizes="100vw" alt="" decoding="async" fetchpriority="high">
-    <img src="images/oued-facade.webp" srcset="images/oued-facade-1200.webp 1200w, images/oued-facade.webp 2000w" sizes="100vw" alt="" decoding="async">
-    <img src="images/braise-feu.webp" srcset="images/braise-feu-1200.webp 1200w, images/braise-feu.webp 2000w" sizes="100vw" alt="" decoding="async">
-    <img src="images/zephyr-patio.webp" srcset="images/zephyr-patio-1200.webp 1200w, images/zephyr-patio.webp 2000w" sizes="100vw" alt="" decoding="async">
+    <img src="images/oued-cover.webp" srcset="images/oued-cover-960.webp 960w, images/oued-cover.webp 1672w" sizes="100vw" alt="" fetchpriority="high" class="on">
+    <img src="images/rivage-cover.webp" srcset="images/rivage-cover-960.webp 960w, images/rivage-cover.webp 1536w" sizes="100vw" alt="" decoding="async" fetchpriority="low">
+    <img src="images/braise-cover.webp" srcset="images/braise-cover-960.webp 960w, images/braise-cover.webp 1672w" sizes="100vw" alt="" decoding="async" fetchpriority="low">
+    <img src="images/zephyr-cover.webp" srcset="images/zephyr-cover-960.webp 960w, images/zephyr-cover.webp 1672w" sizes="100vw" alt="" decoding="async" fetchpriority="low">
     <i class="veil"></i><i class="grn"></i>
   </div>
   <h1 class="logo" aria-label="NMD Studio"><span class="ln">NMD</span><span class="hz"></span><span class="ln">STUDIO<i class="dot" id="dot"><b></b></i></span></h1>
-  <p class="hsub">Un site qui <em>vous ressemble.</em></p>
-  <div class="say">
-    <p class="lead">Un seul interlocuteur pour votre</p>
-    <div class="band" id="band"><span class="sr" id="srword" aria-live="polite">stratégie</span><div class="kw" id="kw" aria-hidden="true"></div></div>
-    <button id="softnote" type="button">Animations douces activées. Tout réactiver</button>
-  </div>
   <div class="hbot">
-    <span class="scr">Défiler<br>pour explorer</span>
-    <div class="chap" aria-label="Exemples à l’écran">
-      <button type="button" class="on" data-i="0"><i></i><span>Maison Rivage<small>Immobilier</small></span></button>
-      <button type="button" data-i="1"><i></i><span>OUED<small>Architecture</small></span></button>
-      <button type="button" data-i="2"><i></i><span>Braise<small>Restaurant</small></span></button>
-      <button type="button" data-i="3"><i></i><span>Dar Zéphyr<small>Riad</small></span></button>
+    <div class="pitch">
+      <p class="hsub">Studio indépendant de design<br>et de création digitale.</p>
+      <a class="discover" href="#simulations"><i><svg viewBox="0 0 24 24"><path d="M12 2V22M3 13L12 22L21 13"/></svg></i>Explorer les expériences</a>
     </div>
-    <div class="cta">
-      <a class="btn2 mag" href="https://nmdstudio.fr/contact.html" data-cur="Go" data-book><i><svg viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6"/></svg></i>Démarrer un projet</a>
-      <a class="btn2 ghost mag" href="#simulations"><i><svg viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6"/></svg></i>Voir nos exemples</a>
+    <div class="director">
+      <div class="now"><button id="featured" type="button"><span>OUED architectes</span><svg viewBox="0 0 16 16"><path d="M2 14 14 2M2 2H14V14"/></svg></button><span id="counter">01 / 04</span></div>
+      <div class="chap" role="group" aria-label="Choisir une expérience">
+        <button type="button" data-i="0" data-id="oued" aria-label="OUED architectes"><img src="images/oued-cover.webp" srcset="images/oued-cover-960.webp 960w, images/oued-cover.webp 1672w" sizes="100vw" alt="" ><i></i></button>
+        <button type="button" data-i="1" data-id="rivage" aria-label="Maison Rivage"><img src="images/rivage-cover.webp" srcset="images/rivage-cover-960.webp 960w, images/rivage-cover.webp 1536w" sizes="100vw" alt="" ><i></i></button>
+        <button type="button" data-i="2" data-id="braise" aria-label="Braise"><img src="images/braise-cover.webp" srcset="images/braise-cover-960.webp 960w, images/braise-cover.webp 1672w" sizes="100vw" alt="" ><i></i></button>
+        <button type="button" data-i="3" data-id="zephyr" aria-label="Dar Zéphyr"><img src="images/zephyr-cover.webp" srcset="images/zephyr-cover-960.webp 960w, images/zephyr-cover.webp 1672w" sizes="100vw" alt="" ><i></i></button>
+      </div>
     </div>
-  </div>
-</section>
-
-<section class="sec why" id="pourquoi">
-  <h2 class="cond big rv"><span class="l"><span>Pourquoi</span></span><span class="l"><span>sur</span></span><span class="l"><span>mesure ?</span></span></h2>
-  <div class="col">
-    <p class="txt fd" style="font-size:clamp(17px,1.5vw,21px)">Un modèle va à tout le monde. Donc à personne. Nous partons de vous : votre métier, vos clients, ce qui vous distingue. Le site en découle, il ne le précède pas. Voici ce que cela change.</p>
-    <div class="feat fd"><h3 class="wide">Dessiné pour vous, sans template</h3><p class="txt">Votre site part d’une page blanche. Chaque écran est pensé pour votre métier et pour la façon dont vos clients vous cherchent.</p></div>
-    <div class="feat fd"><h3 class="wide">Écrit pour vos clients et pour Google</h3><p class="txt">Chaque phrase est rédigée pour ceux qui vous cherchent, et pour que Google vous trouve dans votre ville.</p></div>
-    <div class="feat fd"><h3 class="wide">Votre lieu, vos produits, votre équipe</h3><p class="txt">Nous pilotons le shooting de votre lieu, de vos produits et de votre équipe avec des photographes partenaires.</p></div>
-    <div class="feat fd"><h3 class="wide">Une seule personne, du premier appel à la mise en ligne</h3><p class="txt">Vous parlez à la même personne du début à la fin. Elle connaît votre projet par cœur.</p></div>
-  </div>
-</section>
-
-<section class="sec">
-  <div class="stmt">
-  <h2 class="cond big rv" style="margin:0"><span class="l"><span>Un site n’est</span></span><span class="l"><span>pas une</span></span><span class="l"><span style="color:var(--a-k)">brochure.</span></span></h2>
-  <p class="txt fd" style="font-size:clamp(17px,1.5vw,21px)">C’est un lieu que l’on traverse. Nous dessinons des sites qui se parcourent comme un film, et dont vos clients se souviennent. Ce que vous voyez ici, la lumière qui suit votre main, les vertèbres qui s’articulent, les exemples qui vivent et l’objet 3D que vous faites tourner, nous le fabriquons pour vous.</p>
-  </div>
-</section>
-
-
-<section class="nmd-dna" id="adn" data-th="k" aria-labelledby="dna-h">
-  <div class="nmd-dna-stage">
-    <div class="nmd-dna-copy">
-      <p class="eyebrow"><i>●</i> NMD Studio / Notre ADN</p>
-      <h2 class="cond" id="dna-h">Le design.<br><em>En mouvement.</em></h2>
-      <p class="txt">Une idée. Une structure. Une expérience. Chaque détail s’articule pour créer un site qui ne ressemble qu’à vous.</p>
-      <div class="dna-phase" aria-hidden="true"><span id="dna-phase">01 / La structure</span></div>
-    </div>
-    <div class="nmd-dna-visual">
-      <div class="dna-fallback" aria-hidden="true"><i style="--w:42%;--x:0px"></i><i style="--w:52.01344202803415%;--x:5.541350106497795px"></i><i style="--w:61.52476826029012%;--x:9.83029881961198px"></i><i style="--w:70.05704108364301%;--x:11.897500178300238px"></i><i style="--w:77.18241671106134%;--x:11.2757456842239px"></i><i style="--w:82.54359905560887%;--x:8.105558166613811px"></i><i style="--w:85.87175604818206%;--x:3.1034321959333298px"></i><i style="--w:87%;--x:-2.6001009646485556px"></i><i style="--w:85.87175604818206%;--x:-7.715984904646906px"></i><i style="--w:82.54359905560887%;--x:-11.087977904678255px"></i><i style="--w:77.18241671106134%;--x:-11.953975306030088px"></i><i style="--w:70.05704108364301%;--x:-10.118252902277007px"></i><i style="--w:61.52476826029012%;--x:-5.995702597402829px"></i><i style="--w:52.01344202803415%;--x:-0.5180626225047442px"></i><i style="--w:42.00000000000001%;--x:5.076664765715962px"></i></div>
-      <canvas id="nmd-spine" role="img" aria-label="Colonne de vertèbres stylisées en trois dimensions, assemblées et mises en rotation au défilement."></canvas>
-      <div class="dna-note" aria-hidden="true"><span>NMD / Objet 001</span><span>Forme · Matière · Mouvement</span></div>
-    </div>
-    <div class="dna-progress" aria-hidden="true"><b id="dna-fill"></b></div>
   </div>
 </section>
 
 <section class="cases" id="simulations" aria-labelledby="cases-h">
   <header class="cases-head">
-    <h2 class="cond big rv" id="cases-h" style="margin:0"><span class="l"><span>Ce que nous</span></span><span class="l"><span>savons faire.</span></span></h2>
-    <p class="txt fd">Quatre sites conçus par le studio pour montrer notre approche&nbsp;: une agence immobilière, un cabinet d’architecte, un restaurant et un riad. Les marques sont imaginaires, les techniques sont réelles. Faites défiler&nbsp;: chaque site se raconte sous vos yeux.</p>
+    <div><div class="folio">Sélection &nbsp;/&nbsp; 01 — 04</div>
+      <h2 class="cond big rv" id="cases-h"><span class="l"><span>Expériences<span class="period">.</span></span></span></h2>
+    </div>
+    <p class="txt fd">Quatre marques imaginaires, quatre sites à explorer. Ouvrez une scène, puis faites défiler ou déplacez le curseur pour la parcourir.</p>
   </header>
 
+  <article class="case" data-case="oued" aria-label="OUED architectes, site d’un cabinet d’architecte imaginaire">
+    <button class="cover" type="button" aria-label="OUED architectes · Assembler les volumes" aria-haspopup="dialog">
+      <img src="images/oued-cover.webp" srcset="images/oued-cover-960.webp 960w, images/oued-cover.webp 1672w" sizes="100vw" alt="" loading="lazy" decoding="async">
+      <span class="slate"><span>01 &nbsp; / &nbsp; 04</span><span>Architecture &nbsp;·&nbsp; Rabat</span></span>
+      <span class="wordmark"><strong>OUED</strong><small>Architectes</small></span>
+      <span class="enter">Assembler les volumes<svg viewBox="0 0 16 16"><path d="M2 14 14 2M2 2H14V14"/></svg></span>
+    </button>
+    <div class="frame" hidden>
+      <div class="site s-oued">
+        <nav class="snav" hidden aria-hidden="true"><b>OUED <span>architectes</span></b><span>Projets</span><span>Agence</span><em>Contact</em></nav>
+        <div class="otext">
+          <h3>Les Jardins<br>suspendus.</h3>
+          <div class="phs">
+            <p class="w0"><b>01 · Esquisse</b>Tout commence par un trait, et par une question&nbsp;: comment y vivra-t-on&nbsp;?</p>
+            <p class="w1"><b>02 · Structure</b>Les volumes trouvent leur place, étage après étage.</p>
+            <p class="w2"><b>03 · Matière</b>Béton clair, brique rouge, des loggias qui respirent.</p>
+          </div>
+          <p class="cap">Rabat, Maroc &nbsp; / &nbsp; Logements, atelier et commerces</p>
+        </div>
+        <div class="ovis">
+          <svg id="axo" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Un immeuble en axonométrie éclatée qui s’assemble étage par étage"></svg>
+          <figure class="real"><img src="images/oued-facade.webp" srcset="images/oued-facade-1200.webp 1200w, images/oued-facade.webp 2000w" sizes="100vw" alt="Façade d’immeuble en béton clair et brique orange" loading="lazy" decoding="async"></figure>
+          <figure class="mat w2"><img src="images/oued-brique.webp" srcset="images/oued-brique-1200.webp 1200w, images/oued-brique.webp 2000w" sizes="(max-width: 760px) 100vw, 50vw" alt="Détail de façade en brique et béton" loading="lazy" decoding="async"><figcaption>Matière</figcaption></figure>
+        </div>
+      </div></div>
+  </article>
+
   <article class="case" data-case="rivage" aria-label="Maison Rivage, site d’une agence immobilière imaginaire">
-    <div class="case-meta"><b>Maison Rivage</b><span>Agence immobilière · une visite du jour au crépuscule</span><i>1 / 4</i></div>
-    <div class="frame"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>maisonrivage.ma</span></div>
+    <button class="cover" type="button" aria-label="Maison Rivage · Changer la lumière" aria-haspopup="dialog">
+      <img src="images/rivage-cover.webp" srcset="images/rivage-cover-960.webp 960w, images/rivage-cover.webp 1536w" sizes="100vw" alt="" loading="lazy" decoding="async">
+      <span class="slate"><span>02 &nbsp; / &nbsp; 04</span><span>Immobilier &nbsp;·&nbsp; Dar Bouazza</span></span>
+      <span class="wordmark">Maison <em>Rivage</em></span>
+      <span class="enter">Changer la lumière<svg viewBox="0 0 16 16"><path d="M2 14 14 2M2 2H14V14"/></svg></span>
+    </button>
+    <div class="frame" hidden>
       <div class="site s-rivage">
         <svg class="rfx" aria-hidden="true" width="0" height="0"><filter id="rwater" x="0" y="0" width="100%" height="100%"><feTurbulence id="rturb" type="fractalNoise" baseFrequency="0.006 0.09" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
         <div class="rscene day">
@@ -1274,80 +1271,67 @@ body.booking .cur{opacity:0!important}
           <button type="button" class="hs side" style="--x:82%;--y:66%;--i:3" data-k="3"><i></i><span><b>Jardin</b>Bougainvilliers et palmiers</span></button>
         </div>
         <div class="rscene dusk">
-          <img class="ph" src="images/rivage-soir.webp" srcset="images/rivage-soir-1200.webp 1200w, images/rivage-soir.webp 2000w" sizes="100vw" alt="" loading="lazy" decoding="async">
+          <img src="images/rivage-cover.webp" srcset="images/rivage-cover-960.webp 960w, images/rivage-cover.webp 1536w" sizes="100vw" alt="" class="ph">
           <i class="stars" aria-hidden="true"></i><i class="stars s2" aria-hidden="true"></i>
           <div class="lights" aria-hidden="true"><i style="--x:30%;--y:76%"></i><i style="--x:48%;--y:66%"></i><i style="--x:66%;--y:70%"></i><i style="--x:84%;--y:52%"></i><i style="--x:40%;--y:63%;--d:1.4s"></i><i style="--x:72%;--y:58%;--d:.7s"></i></div>
         </div>
         <div class="sunfx" aria-hidden="true"></div>
         <div class="scrim"></div>
-        <nav class="snav" aria-hidden="true"><b>Maison Rivage</b><span>Acheter</span><span>Louer</span><span>Estimer</span><em>Contact</em></nav>
+        <nav class="snav" hidden aria-hidden="true"><b>Maison Rivage</b><span>Acheter</span><span>Louer</span><span>Estimer</span><em>Contact</em></nav>
         <div class="clock" aria-hidden="true"><span class="cl-t">15 h 00</span><i class="cl-arc"><b></b></i><span>Dar Bouazza</span></div>
         <div class="cp r0"><h3>Vivre face <em>à l’océan.</em></h3><p>Villas et appartements d’exception sur la côte atlantique, de Casablanca à Tanger.</p></div>
         <div class="cp rcard card"><small>Dar Bouazza · première ligne</small><b>Villa Les Dunes</b>
           <dl><div><dt>Chambres</dt><dd>5</dd></div><div><dt>Surface</dt><dd>620 m²</dd></div><div><dt>Terrain</dt><dd>2 400 m²</dd></div><div><dt>Prix</dt><dd>Sur demande</dd></div></dl></div>
-        <div class="cp r2"><h3>La visite commence <em>au coucher du soleil.</em></h3><span class="sbtn">Planifier une visite privée</span></div>
+        <div class="cp r2"><h3>La terrasse à <em>l’heure dorée.</em></h3><span class="villa">Villa Les Dunes · Dar Bouazza</span></div>
         <button type="button" class="sound" aria-pressed="false" aria-label="Activer le son des vagues"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 8v4h3l4 3V5L6 8H3z" fill="currentColor" stroke="none"/><path class="w1" d="M13 7.5c1 .7 1.5 1.5 1.5 2.5s-.5 1.8-1.5 2.5"/><path class="w2" d="M15.5 5c1.8 1.3 2.7 3 2.7 5s-.9 3.7-2.7 5"/></svg><span>Ambiance</span></button>
-      </div><i class="prog" aria-hidden="true"></i></div>
-  </article>
-
-  <article class="case" data-case="oued" aria-label="OUED architectes, site d’un cabinet d’architecte imaginaire">
-    <div class="case-meta"><b>OUED architectes</b><span>Cabinet d’architecte · du plan à la réalité</span><i>2 / 4</i></div>
-    <div class="frame"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>oued-architectes.ma</span></div>
-      <div class="site s-oued">
-        <nav class="snav" aria-hidden="true"><b>OUED <span>architectes</span></b><span>Projets</span><span>Agence</span><em>Contact</em></nav>
-        <div class="otext">
-          <h3>Des lieux<br>qui durent.</h3>
-          <div class="phs">
-            <p class="w0"><b>01 · Esquisse</b>Tout commence par un trait, et par une question&nbsp;: comment y vivra-t-on&nbsp;?</p>
-            <p class="w1"><b>02 · Structure</b>Les volumes trouvent leur place, étage après étage.</p>
-            <p class="w2"><b>03 · Matière</b>Béton clair, brique rouge, des loggias qui respirent.</p>
-          </div>
-          <p class="cap">Les Jardins suspendus, Rabat. Logements, atelier et commerces.</p>
-        </div>
-        <div class="ovis">
-          <svg id="axo" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Un immeuble en axonométrie éclatée qui s’assemble étage par étage"></svg>
-          <figure class="real"><img src="images/oued-facade.webp" srcset="images/oued-facade-1200.webp 1200w, images/oued-facade.webp 2000w" sizes="100vw" alt="Façade d’immeuble en béton clair et brique orange" loading="lazy" decoding="async"></figure>
-          <figure class="mat w2"><img src="images/oued-brique.webp" srcset="images/oued-brique-1200.webp 1200w, images/oued-brique.webp 2000w" sizes="(max-width: 760px) 100vw, 50vw" alt="Détail de façade en brique et béton" loading="lazy" decoding="async"><figcaption>Matière</figcaption></figure>
-        </div>
-      </div><i class="prog" aria-hidden="true"></i></div>
+      </div></div>
   </article>
 
   <article class="case" data-case="braise" aria-label="Braise, site d’un restaurant imaginaire">
-    <div class="case-meta"><b>Braise</b><span>Restaurant · la carte se déroule à l’horizontale</span><i>3 / 4</i></div>
-    <div class="frame"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>braise.ma</span></div>
+    <button class="cover" type="button" aria-label="Braise · Découvrir le menu" aria-haspopup="dialog">
+      <img src="images/braise-cover.webp" srcset="images/braise-cover-960.webp 960w, images/braise-cover.webp 1672w" sizes="100vw" alt="" loading="lazy" decoding="async">
+      <span class="slate"><span>03 &nbsp; / &nbsp; 04</span><span>Restaurant &nbsp;·&nbsp; Casablanca</span></span>
+      <span class="wordmark">Braise</span>
+      <span class="enter">Découvrir le menu<svg viewBox="0 0 16 16"><path d="M2 14 14 2M2 2H14V14"/></svg></span>
+    </button>
+    <div class="frame" hidden>
       <div class="site s-braise">
         <canvas id="embers" aria-hidden="true"></canvas>
-        <nav class="snav" aria-hidden="true"><b>Braise</b><span>La carte</span><span>La cave</span><em>Réserver</em></nav>
+        <nav class="snav" hidden aria-hidden="true"><b>Braise</b><span>La carte</span><span>La cave</span><em>Réserver</em></nav>
         <div class="btrack">
-          <div class="bp hero"><img src="images/braise-feu.webp" srcset="images/braise-feu-1200.webp 1200w, images/braise-feu.webp 2000w" sizes="100vw" alt="Flammes vives sur un grill au feu de bois" loading="lazy" decoding="async"><div><small>Cuisine de feu · Casablanca</small><h3>Braise</h3><p>Un menu en sept temps, cuit au bois, servi au comptoir.</p></div></div>
+          <div class="bp hero"><img src="images/braise-cover.webp" srcset="images/braise-cover-960.webp 960w, images/braise-cover.webp 1672w" sizes="100vw" alt="" ><div><small>Cuisine de feu · Casablanca</small><h3>Braise</h3><p>Le bois d’olivier crépite. Au comptoir, le premier plat arrive.</p></div></div>
           <div class="bp dish"><figure><img src="images/braise-poulpe.webp" srcset="images/braise-poulpe-1200.webp 1200w, images/braise-poulpe.webp 2000w" sizes="(max-width: 760px) 100vw, 50vw" alt="Poulpe grillé dressé sur une assiette sombre" loading="lazy" decoding="async"></figure><div><small>Premier temps</small><h4>Poulpe, harissa fumée, citron confit</h4><p>Saisi sur la braise, laqué au piment doux.</p></div></div>
           <div class="bp dish"><figure><img src="images/braise-agneau.webp" srcset="images/braise-agneau-1200.webp 1200w, images/braise-agneau.webp 2000w" sizes="(max-width: 760px) 100vw, 50vw" alt="Viande grillée sur les flammes" loading="lazy" decoding="async"></figure><div><small>Quatrième temps</small><h4>Agneau de l’Atlas, purée d’herbes</h4><p>Douze heures près du feu, jus court au safran.</p></div></div>
-          <div class="bp fin"><small>Du mardi au samedi · dès 19 h 30</small><h4>Une table pour ce soir&nbsp;?</h4><span class="sbtn">Réserver</span></div>
+          <div class="bp fin"><small>Du mardi au samedi · dès 19 h 30</small><h4>À la table du chef.</h4><span>Casablanca</span></div>
         </div>
-      </div><i class="prog" aria-hidden="true"></i></div>
+      </div></div>
   </article>
 
   <article class="case" data-case="zephyr" aria-label="Dar Zéphyr, site d’un riad imaginaire">
-    <div class="case-meta"><b>Dar Zéphyr</b><span>Riad · la caméra traverse l’arche</span><i>4 / 4</i></div>
-    <div class="frame"><div class="bar" aria-hidden="true"><i></i><i></i><i></i><span>darzephyr.ma</span></div>
+    <button class="cover" type="button" aria-label="Dar Zéphyr · Traverser le riad" aria-haspopup="dialog">
+      <img src="images/zephyr-cover.webp" srcset="images/zephyr-cover-960.webp 960w, images/zephyr-cover.webp 1672w" sizes="100vw" alt="" loading="lazy" decoding="async">
+      <span class="slate"><span>04 &nbsp; / &nbsp; 04</span><span>Hôtellerie &nbsp;·&nbsp; Marrakech</span></span>
+      <span class="wordmark">Dar <em>Zéphyr</em></span>
+      <span class="enter">Traverser le riad<svg viewBox="0 0 16 16"><path d="M2 14 14 2M2 2H14V14"/></svg></span>
+    </button>
+    <div class="frame" hidden>
       <div class="site s-zephyr">
         <img class="ph patio" src="images/zephyr-patio.webp" srcset="images/zephyr-patio-1200.webp 1200w, images/zephyr-patio.webp 2000w" sizes="100vw" alt="Patio de riad avec bassin et végétation" loading="lazy" decoding="async">
-        <img class="ph arch" src="images/zephyr-arche.webp" srcset="images/zephyr-arche-1200.webp 1200w, images/zephyr-arche.webp 2000w" sizes="100vw" alt="Arche sculptée ouvrant sur la cour d’un palais de Marrakech" loading="lazy" decoding="async">
+        <img src="images/zephyr-cover.webp" srcset="images/zephyr-cover-960.webp 960w, images/zephyr-cover.webp 1672w" sizes="100vw" alt="" class="ph arch">
         <div class="scrim"></div>
-        <nav class="snav" aria-hidden="true"><b>Dar Zéphyr</b><span>Chambres</span><span>Table</span><em>Réserver</em></nav>
-        <div class="cp w0"><small>Riad · Médina de Marrakech</small><h3>Dar <em>Zéphyr</em></h3><p>Poussez la porte.</p></div>
-        <div class="cp w2"><h3>Sept chambres autour <em>d’un patio.</em></h3><p>Petit-déjeuner sur le toit · Hammam privé · Transfert depuis l’aéroport</p><span class="sbtn">Réserver une nuit</span></div>
-      </div><i class="prog" aria-hidden="true"></i></div>
+        <nav class="snav" hidden aria-hidden="true"><b>Dar Zéphyr</b><span>Chambres</span><span>Table</span><em>Réserver</em></nav>
+        <div class="cp w0"><small>Riad · Médina de Marrakech</small><h3>Dar <em>Zéphyr</em></h3><p>Franchissez le seuil.</p></div>
+        <div class="cp w2"><h3>Sept chambres autour <em>d’un patio.</em></h3><p>Petit-déjeuner sur le toit · Hammam privé · Transfert depuis l’aéroport</p></div>
+      </div></div>
   </article>
 
   <footer class="cases-end">
-    <h3 class="cond fd">Votre métier n’est pas dans la liste&nbsp;? C’est le principe.</h3>
-    <div class="fd"><p class="txt">Nous n’avons pas de secteur de prédilection. Nous avons une méthode, et elle s’adapte au vôtre.</p>
-    <a class="btn2 mag" href="https://nmdstudio.fr/contact.html" data-cur="Go" data-book><i><svg viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="1.8" aria-hidden="true"><path d="M3 11L11 3M5 3h6v6"/></svg></i>Parlons du vôtre</a></div>
+    <h3 class="cond fd">Et votre univers<span class="period"> ?</span></h3>
+    <a class="talk" href="#end">Imaginons votre site <svg viewBox="0 0 16 16"><path d="M2 14 14 2M2 2H14V14"/></svg></a>
   </footer>
 </section>
 
-<section class="seq" id="seq" aria-label="Alors nous dessinons des sites qui se traversent comme un film.">
+<section class="seq" id="seq" aria-label="Nous dessinons des sites qui se traversent comme un film.">
   <div class="pin6" aria-hidden="true">
     <div class="screen">
       <img class="sh" src="images/rivage-jour.webp" srcset="images/rivage-jour-1200.webp 1200w, images/rivage-jour.webp 2000w" sizes="100vw" alt="" loading="lazy" decoding="async">
@@ -1358,13 +1342,46 @@ body.booking .cur{opacity:0!important}
     </div>
     <div class="lbx top"><span>NMD Studio · Sc. 01</span><span class="tc">00:00:00:00</span></div>
     <div class="lbx bot"><span class="shotname">Maison Rivage</span><span class="rec"><i></i>Prise 1</span></div>
-    <div class="subs"><p class="cond">Alors nous</p><p class="cond">dessinons des sites</p><p class="cond">qui se traversent</p></div>
+    <div class="subs"><p class="cond">Nous</p><p class="cond">dessinons des sites</p><p class="cond">qui se traversent</p></div>
     <p class="cond title">comme un film.</p>
   </div>
 </section>
 
+<section class="sec why" id="pourquoi">
+  <div class="why-head"><div class="folio">Le studio</div><h2 class="cond big rv"><span class="l"><span>Pourquoi</span></span><span class="l"><span>sur mesure ?</span></span></h2>  <div class="say">
+    <p class="lead">Un seul interlocuteur pour votre</p>
+    <div class="band" id="band"><span class="sr" id="srword" >stratégie</span><div class="kw" id="kw" aria-hidden="true"></div></div>
+    <button id="softnote" type="button">Animations douces activées. Tout réactiver</button>
+  </div>
+</div>
+  <div class="col">
+    <p class="txt fd" style="font-size:clamp(17px,1.5vw,21px)">Depuis Casablanca, nous créons des identités, des objets 3D et des sites pour des marques au Maroc et en France. Tout commence par une question. Que voulez-vous faire vivre à vos visiteurs ?</p>
+    <div class="feat fd"><h3 class="wide">Un dessin original</h3><p class="txt">Votre site part d’une page blanche. Chaque écran est pensé pour votre métier et pour la façon dont vos clients vous cherchent.</p></div>
+    <div class="feat fd"><h3 class="wide">Des mots pour être trouvé</h3><p class="txt">Chaque phrase est rédigée pour ceux qui vous cherchent, et pour que Google vous trouve dans votre ville.</p></div>
+    <div class="feat fd"><h3 class="wide">Vos lieux en images</h3><p class="txt">Nous pilotons le shooting de votre lieu, de vos produits et de votre équipe avec des photographes partenaires.</p></div>
+    <div class="feat fd"><h3 class="wide">Un interlocuteur dédié</h3><p class="txt">Vous parlez à la même personne du début à la fin. Elle connaît votre projet par cœur.</p></div>
+  </div>
+</section>
+
+<section class="nmd-dna" id="adn" data-th="k" aria-labelledby="dna-h">
+  <div class="nmd-dna-stage">
+    <div class="nmd-dna-copy">
+      <p class="eyebrow"><i>●</i> NMD Studio / Notre ADN</p>
+      <h2 class="cond" id="dna-h">Le design.<br><em>En mouvement.</em></h2>
+      <p class="txt">Faites défiler. Les lignes dessinent une colonne, les vertèbres prennent du volume. C’est ainsi que nous travaillons, de la première esquisse au mouvement final.</p>
+      <div class="dna-phase" aria-hidden="true"><span id="dna-phase">01 / La structure</span></div>
+    </div>
+    <div class="nmd-dna-visual">
+      <div class="dna-fallback" aria-hidden="true"><i style="--w:42%;--x:0px"></i><i style="--w:52.01344202803415%;--x:5.541350106497795px"></i><i style="--w:61.52476826029012%;--x:9.83029881961198px"></i><i style="--w:70.05704108364301%;--x:11.897500178300238px"></i><i style="--w:77.18241671106134%;--x:11.2757456842239px"></i><i style="--w:82.54359905560887%;--x:8.105558166613811px"></i><i style="--w:85.87175604818206%;--x:3.1034321959333298px"></i><i style="--w:87%;--x:-2.6001009646485556px"></i><i style="--w:85.87175604818206%;--x:-7.715984904646906px"></i><i style="--w:82.54359905560887%;--x:-11.087977904678255px"></i><i style="--w:77.18241671106134%;--x:-11.953975306030088px"></i><i style="--w:70.05704108364301%;--x:-10.118252902277007px"></i><i style="--w:61.52476826029012%;--x:-5.995702597402829px"></i><i style="--w:52.01344202803415%;--x:-0.5180626225047442px"></i><i style="--w:42.00000000000001%;--x:5.076664765715962px"></i></div>
+      <canvas id="nmd-spine" role="img" aria-label="Colonne de vertèbres stylisées en trois dimensions, assemblées et mises en rotation au défilement."></canvas>
+      <div class="dna-note" aria-hidden="true"><span>NMD / Objet 001</span><span>Forme · Matière · Mouvement</span></div>
+    </div>
+    <div class="dna-progress" aria-hidden="true"><b id="dna-fill"></b></div>
+  </div>
+</section>
+
 <section class="sec poles" id="poles" aria-labelledby="poles-h">
-  <div class="sfh"><h2 class="cond big rv" id="poles-h" style="margin:0"><span class="l"><span>Trois pôles,</span></span><span class="l"><span style="color:var(--a-k)">un seul studio.</span></span></h2><p class="txt fd">Une idée se pense, se voit, puis se vit. Nous la dessinons, nous lui donnons du volume, puis nous la mettons en ligne. Une seule équipe et une seule cohérence, du premier croquis au dernier pixel.</p></div>
+  <div class="folio">Expertises</div><div class="sfh"><h2 class="cond big rv" id="poles-h" style="margin:0"><span class="l"><span>Trois pôles,</span></span><span class="l"><span style="color:var(--a-k)">un seul studio.</span></span></h2><p class="txt fd">Du premier croquis à la mise en ligne, la même équipe travaille le graphisme, la matière et le mouvement. Essayez nos trois outils ci-dessous.</p></div>
 
   <article class="pole" aria-labelledby="pole-d">
     <div class="pv pv-design fd" id="poster" data-cur="Composer">
@@ -1424,6 +1441,7 @@ body.booking .cur{opacity:0!important}
 </section>
 
 <section class="sec ops" id="operations" aria-labelledby="ops-h">
+  <div class="folio">Activations</div>
   <div class="opg">
     <div class="opc">
       <h2 class="cond big rv" id="ops-h" style="margin:0"><span class="l"><span>Une page,</span></span><span class="l"><span>un jeu,</span></span><span class="l"><span style="color:var(--a-k)">des clients.</span></span></h2>
@@ -1440,6 +1458,7 @@ body.booking .cur{opacity:0!important}
 </section>
 
 <section class="sec" id="methode">
+  <div class="folio">Méthode</div>
   <h2 class="cond big rv" style="margin:0"><span class="l"><span>Quatre étapes,</span></span><span class="l"><span style="color:var(--a-k)">zéro surprise.</span></span></h2>
   <div class="route" id="route">
     <div class="rpin">
@@ -1463,7 +1482,7 @@ body.booking .cur{opacity:0!important}
 <section class="wrap end blue" id="end" data-th="k">
   <h2 id="road" aria-label="Parlons de votre site.">Parlons de votre site.</h2>
   <div class="l2">
-    <div><p>30 minutes pour parler de votre projet et de vos clients : en visio, par téléphone ou autour d’un café à Casablanca. C’est offert, et sans engagement.</p>
+    <p>Parlez-nous de votre projet en visio, par téléphone ou autour d’un café à Casablanca. Le premier échange est offert, sans engagement.</p>
       <form class="brief" id="brief" aria-label="Composer votre brief" onsubmit="return false">
         <fieldset><legend>Votre projet</legend><div class="chips">
           <label><input type="checkbox" name="p" value="une identité"><span>Identité</span></label>
@@ -1486,7 +1505,6 @@ body.booking .cur{opacity:0!important}
         </div></fieldset>
         <p class="bsum" id="bsum" aria-live="polite">Cochez ce qui vous ressemble : votre brief s’écrit tout seul.</p>
       </form>
-    </div>
     <div class="cta bcta"><a class="btn mag" href="https://nmdstudio.fr/contact.html" data-cur="Go" data-book><span>Réserver un créneau</span><small>30 MIN · OFFERT</small></a><button type="button" class="bcopy" id="bcopy" hidden>Copier mon brief</button></div>
   </div>
   <div class="pit" id="pit" data-cur="Lancer"><canvas id="pitc" aria-hidden="true"></canvas><span class="eyebrow">Le bac à billes · attrapez-en une</span></div>
@@ -1582,14 +1600,19 @@ Promise.race([fontOk,new Promise(r=>setTimeout(r,1800))]).then(()=>{fontsDone=tr
 new IntersectionObserver(e=>{heroOn=e[0].isIntersecting;}).observe(hero);
 let rz,hsy=scrollY;const relayout=()=>{clearTimeout(rz);rz=setTimeout(()=>{if(FX)FX.resize();if(ready)setWord(cur,true);},180);};
 addEventListener('resize',relayout);addEventListener('load',relayout);
-setInterval(()=>{if(ready&&heroOn&&!soft&&!document.hidden)setWord((cur+1)%WORDS.length);},3600);
+setInterval(()=>{if(ready&&bandEl.getBoundingClientRect().top<innerHeight&&bandEl.getBoundingClientRect().bottom>0&&!soft&&!document.hidden)setWord((cur+1)%WORDS.length);},3600);
 
 
 /* ================= accueil · la bande-annonce : les quatre exemples se succèdent, cliquables ================= */
-{const imgs=$$('.hero .reel img'),bt=$$('.hero .chap button'),DUR=6000;let i=0,tm=0;
-  const show=n=>{i=n;imgs.forEach((im,k)=>{im.classList.toggle('on',k===n);});
+{const imgs=$$('.hero .reel img'),bt=$$('.hero .chap button'),DUR=16000;let i=0,tm=0;
+  const show=n=>{i=n;
+    $('#featured span').textContent=bt[n].getAttribute('aria-label');
+    $('#featured').dataset.id=bt[n].dataset.id;
+    $('#counter').textContent='0'+(n+1)+' / 04';
+    bt.forEach((b,k)=>b.setAttribute('aria-pressed',k===n));
+    imgs.forEach((im,k)=>{im.classList.toggle('on',k===n);});
     bt.forEach((b,k)=>{b.classList.remove('on');b.classList.toggle('done',k<n);});void(bt[n]&&bt[n].offsetWidth);if(bt[n]){bt[n].style.setProperty('--dur',DUR+'ms');bt[n].classList.add('on');}};
-  const next=()=>{clearTimeout(tm);tm=setTimeout(()=>{if(!soft&&heroOn&&!document.hidden)show((i+1)%imgs.length);next();},DUR);};
+  const next=()=>{clearTimeout(tm);tm=setTimeout(()=>{if(!soft&&introDone&&heroOn&&!document.hidden&&!document.querySelector("dialog[open],.director:hover,.director:focus-within"))show((i+1)%imgs.length);next();},DUR);};
   bt.forEach(b=>b.addEventListener('click',()=>{show(+b.dataset.i);next();}));
   show(0);next();}
 /* ================= 01 intro, acte 1 : la bille se divise, devient grille, la grille écrit NMD STUDIO ; acte 2 : le compteur, puis le rideau ================= */
@@ -1708,13 +1731,14 @@ function welcome(quick){
   let h=12,hm='';try{const f=new Intl.DateTimeFormat('fr-FR',{timeZone:'Africa/Casablanca',hour:'numeric',minute:'2-digit',hour12:false}).formatToParts(new Date());
     h=+f.find(x=>x.type==='hour').value;hm=f.find(x=>x.type==='hour').value+' h '+f.find(x=>x.type==='minute').value;}catch(e){return;}
   const hi=h<5||h>=18?'Bonsoir':h<12?'Bonjour':'Bon après-midi';
-  const el=document.createElement('p');el.id='hello';el.setAttribute('aria-hidden','true');
-  el.innerHTML='<i></i><span>'+hi+'. Il est '+hm+' à Casablanca.</span>';document.body.appendChild(el);
-  setTimeout(()=>el.classList.add('on'),quick?500:80);setTimeout(()=>el.classList.remove('on'),quick?4200:5200);setTimeout(()=>el.remove(),quick?5000:6000);}
+  const el=document.createElement('span');el.id='hello';el.setAttribute('aria-hidden','true');
+  el.textContent=hi+' · ';
+  clock.prepend(el);
+  setTimeout(()=>el.remove(),4000);}
 runIntro();
 $('#replay').onclick=()=>{go(0);setTimeout(()=>runIntro(true),60);};
 /* ================= le fil bleu : la bille quitte l'accueil et avance d'étape en étape le long de la page ================= */
-{const secs=['#pourquoi','#simulations','#poles','#operations','#methode','#end'].map(q=>$(q)).filter(Boolean);
+{const secs=['#simulations','#pourquoi','#adn','#poles','#operations','#methode','#end'].map(q=>$(q)).filter(Boolean);
   const rail=document.createElement('div');rail.className='rail';rail.setAttribute('aria-hidden','true');
   rail.innerHTML='<i class="tr"></i><i class="fl"></i>'+secs.map(()=>'<i class="st"></i>').join('')+'<i class="bl"></i>';document.body.appendChild(rail);
   const fl=$('.fl',rail),bl=$('.bl',rail),sts=$$('.st',rail);let pos=[],a=0,raf=0;
@@ -1737,7 +1761,7 @@ $('#replay').onclick=()=>{go(0);setTimeout(()=>runIntro(true),60);};
   function geo(){const st=scrollY,sv=src.style.visibility;src.style.visibility='hidden';
     const r=src.getBoundingClientRect(),lns=[...src.querySelectorAll('.ln')].map(l=>l.getBoundingClientRect());
     const W2=Math.max(...lns.map(b=>b.right))-r.left,cs=getComputedStyle(hd),pt=parseFloat(cs.paddingTop),pl=parseFloat(cs.paddingLeft);
-    const mob=innerWidth<720,th=mob?34:40,kt=th/r.height,mw=mk.offsetWidth,mh=mk.offsetHeight;
+    const mob=innerWidth<720,th=mob?32:38,kt=th/r.height,mh=mk.offsetHeight;
     g={top0:r.top+st,left0:r.left,W:r.width,W2,H:r.height,kt,tl:pl,tt:pt+mh/2-th/2,D:r.top+st+r.height*.6};
     src.style.visibility=sv;upd();}
   function upd(){raf=0;if(!g)return;const s=scrollY;
@@ -1831,6 +1855,7 @@ const CASES={};window.NMDcases=CASES;
       '--clk':p};
     for(const k in v)site.style.setProperty(k,v[k].toFixed(4));
     site.dataset.tour=(p>.2&&p<.46)?'1':'0';
+    site.querySelectorAll('.hs').forEach((el,i)=>el.disabled=site.dataset.tour!=='1'||v['--tour']*4.4<i);
     if(clk)clk.textContent=fmt(15*60+p*(20.5-15)*60);};
   /* profondeur : la scène suit la souris, en douceur */
   let tx=0,ty=0,mx=0,my=0,mraf=0;
@@ -1841,7 +1866,7 @@ const CASES={};window.NMDcases=CASES;
   /* l'eau : la turbulence glisse lentement, seulement quand le site est à l'écran */
   const tb=$('#rturb');let on=false,last=0;
   if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{on=e.isIntersecting;if(!on)stopSound();}),{threshold:.05}).observe(site);
-  (function wf(now){if(on&&!soft&&!document.hidden&&now-last>40){last=now;const t=now/1000;tb.setAttribute('baseFrequency',(0.006+Math.sin(t*.35)*.0012).toFixed(5)+' '+(0.09+Math.sin(t*.6)*.015).toFixed(4));}requestAnimationFrame(wf);})(0);
+  (function wf(now){if(on&&!soft&&!document.hidden&&now-last>60){last=now;const t=now/1000;tb.setAttribute('baseFrequency',(0.006+Math.sin(t*.35)*.0012).toFixed(5)+' '+(0.09+Math.sin(t*.6)*.015).toFixed(4));}requestAnimationFrame(wf);})(0);
   /* un point de visite cliqué reste ouvert un instant (utile au toucher) */
   $$('.hs',site).forEach(h=>h.addEventListener('click',()=>{h.classList.add('pin');setTimeout(()=>h.classList.remove('pin'),2400);}));
   /* le son des vagues : du bruit filtré dont l'intensité monte et descend comme la houle. Aucun fichier, rien ne se lance sans geste. */
@@ -1866,11 +1891,12 @@ const CASES={};window.NMDcases=CASES;
 /* 3 · restaurant : la carte à l'horizontale, et les braises */
 (()=>{const site=$('.s-braise');if(!site)return;const tr=$('.btrack',site);
   const fix=()=>site.style.setProperty('--dx',(-Math.max(0,tr.scrollWidth-site.clientWidth))+'px');
-  fix();addEventListener('resize',fix);addEventListener('load',fix);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fix);
+  new ResizeObserver(fix).observe(site);fix();addEventListener('resize',fix);addEventListener('load',fix);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fix);
   CASES.braise=p=>site.style.setProperty('--q',clamp((p-.06)/.88,0,1).toFixed(4));
   const c=$('#embers'),x=c.getContext('2d');let W=0,H=0,E=[],on=false,init=false;
   if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>on=e.isIntersecting),{threshold:.1}).observe(site);else on=true;
   const size=()=>{W=c.offsetWidth;H=c.offsetHeight;const d=Math.min(devicePixelRatio||1,1.5);c.width=Math.round(W*d);c.height=Math.round(H*d);x.setTransform(d,0,0,d,0,0);};
+  new ResizeObserver(()=>{if(c.offsetWidth&&init)size();}).observe(c);
   const born=(e,any)=>{e.x=R()*W;e.y=any?R()*H:H+20;e.v=.4+R()*1.3;e.r=.8+R()*2;e.ph=R()*6.28;e.l=.4+R()*.6;return e;};
   (function f(){if(on&&!soft&&!document.hidden){if(!init){size();E=Array.from({length:W<700?30:60},()=>born({},true));init=true;}
       x.clearRect(0,0,W,H);x.globalCompositeOperation='lighter';
@@ -1878,7 +1904,7 @@ const CASES={};window.NMDcases=CASES;
         x.fillStyle='rgba(228,87,46,'+(a*.14).toFixed(3)+')';x.beginPath();x.arc(e.x,e.y,e.r*5,0,6.2832);x.fill();
         x.fillStyle='rgba(255,170,90,'+(a*.9).toFixed(3)+')';x.beginPath();x.arc(e.x,e.y,e.r,0,6.2832);x.fill();}}
     requestAnimationFrame(f);})();
-  addEventListener('resize',()=>{if(init)size();});
+  addEventListener('resize',()=>{if(init&&on)size();});
 })();
 /* 4 · riad : la caméra avance dans l'arche, de plus en plus vite, puis le patio apparaît */
 (()=>{const z=$('.s-zephyr');if(z)CASES.zephyr=p=>z.style.setProperty('--z',Math.pow(clamp(p/.62,0,1),2.4).toFixed(4));})();
@@ -1895,9 +1921,9 @@ function loop(){
   if(Math.abs(dy)>2){const h=dy>0&&y>200;hd.classList.toggle('hide',h);document.body.classList.toggle('hdh',h);}document.body.classList.toggle('past',y>vh*.5);
   let r=seq.getBoundingClientRect();
   if(r.bottom>0&&r.top<vh){const p=clamp(-r.top/Math.max(1,r.height-vh),0,1),SS=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);},BD=(x,a,b,c,d)=>Math.min(SS(a,b,x),1-SS(c,d,x));
-    const v={'--bar':Math.min(SS(-.02,.08,p),1-SS(.93,1,p)),'--scr':SS(0,.1,p)*(1-SS(.64,.72,p)),
+    const v={'--bar':Math.min(SS(-.02,.08,p),1-SS(.93,1,p)),'--scr':1-SS(.66,.79,p),
       '--s0':1-SS(.2,.27,p),'--s1':BD(p,.2,.27,.37,.44),'--s2':BD(p,.37,.44,.54,.61),'--s3':SS(.54,.61,p),
-      '--l0':BD(p,.08,.14,.22,.27),'--l1':BD(p,.27,.32,.4,.45),'--l2':BD(p,.45,.5,.6,.65),'--tt':SS(.68,.8,p),'--k':p};
+      '--l0':BD(p,.08,.14,.22,.27),'--l1':BD(p,.27,.32,.4,.45),'--l2':BD(p,.45,.5,.6,.65),'--tt':SS(.63,.75,p),'--k':p};
     for(const k in v)seq.style.setProperty(k,v[k].toFixed(4));
     const sh=p<.27?0:p<.44?1:p<.61?2:3;if(seq._sh!==sh){seq._sh=sh;seqName.textContent=['Maison Rivage','OUED architectes','Braise','Dar Zéphyr'][sh];}
     const f=Math.floor(p*24*42);seqTc.textContent='00:00:'+String(Math.floor(f/24)).padStart(2,'0')+':'+String(f%24).padStart(2,'0');}
@@ -2019,27 +2045,24 @@ if(fine){const c=$('#cur'),lab=$('b span',c);let x=innerWidth/2,y=innerHeight/2,
    Coupés en mode « Animations douces » : on revient au défilement natif et les effets sont annulés. */
 (()=>{
 const root=document.documentElement,G=window.gsap&&window.ScrollTrigger?window.gsap:null,L=window.Lenis;
-if(G)G.registerPlugin(ScrollTrigger);else setTimeout(()=>still(),0);
+if(G)G.registerPlugin(ScrollTrigger);
 let lenis=null,ctx=null;
 function fx(){if(!G)return;ctx=G.context(()=>{
   /* les grands titres glissent un peu moins vite que la page : une profondeur discrète */
   G.utils.toArray('.sec h2.big').forEach(h=>G.fromTo(h,{yPercent:22},{yPercent:-12,ease:'none',scrollTrigger:{trigger:h,start:'top bottom',end:'bottom top',scrub:true}}));
   /* la section contact s'ouvre comme un rideau bleu : coins arrondis et marges qui s'effacent */
   const end=document.getElementById('end');
-  /* exemples : chaque site est épinglé le temps de raconter son effet, le cadre grandit en arrivant */
-  G.utils.toArray('.case').forEach(c=>{const set=p=>{c.style.setProperty('--p',p.toFixed(4));const fn=window.NMDcases&&NMDcases[c.dataset.case];if(fn)fn(p);};
-    set(0);
-    ScrollTrigger.create({trigger:c,start:'top top',end:c.dataset.case==='rivage'?'+=300%':'+=170%',pin:true,anticipatePin:1,onUpdate:st=>set(st.progress)});
-    G.fromTo(c.querySelector('.frame'),{scale:.9},{scale:1,ease:'none',scrollTrigger:{trigger:c,start:'top bottom',end:'top top',scrub:true}});});
+  // Entrée des couvertures dans le cadre. Le récit complet reste à la demande.
+  G.utils.toArray('.cover').forEach(cover=>{
+    G.fromTo(cover.querySelector('img'),{yPercent:-6},{yPercent:6,ease:'none',scrollTrigger:{trigger:cover,start:'top bottom',end:'bottom top',scrub:true}});
+    G.fromTo(cover.querySelector('.wordmark'),{yPercent:36},{yPercent:-24,ease:'none',scrollTrigger:{trigger:cover,start:'top bottom',end:'bottom top',scrub:true}});
+  });
   if(end)G.fromTo(end,{clipPath:'inset(0% 5% 0% 5% round 36px)'},{clipPath:'inset(0% 0% 0% 0% round 0px)',ease:'none',scrollTrigger:{trigger:end,start:'top bottom',end:'top 25%',scrub:true}});
 });}
 function on(){if(lenis)return;
   if(L){lenis=new L({lerp:.1,wheelMultiplier:1,anchors:false,autoRaf:!G});window.lenis=lenis;if(G)lenis.on('scroll',ScrollTrigger.update);}
   fx();}
-/* sans épinglage, chaque site montre son état le plus parlant */
-const STILL={rivage:.95,oued:1,braise:0,zephyr:.92};
-function still(){document.querySelectorAll('.case').forEach(c=>{const p=STILL[c.dataset.case]||0;c.style.setProperty('--p',p);const fn=window.NMDcases&&NMDcases[c.dataset.case];if(fn)fn(p);});}
-function off(){if(lenis){lenis.destroy();lenis=null;window.lenis=null;}if(ctx){ctx.revert();ctx=null;}still();}
+function off(){if(lenis){lenis.destroy();lenis=null;window.lenis=null;}if(ctx){ctx.revert();ctx=null;}}
 if(G){G.ticker.add(t=>{if(lenis)lenis.raf(t*1000);});G.ticker.lagSmoothing(0);}
 const sync=()=>root.dataset.motion==='soft'?off():on();
 sync();new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-motion']});
@@ -2113,7 +2136,7 @@ void main(){vec2 uv=(gl_FragCoord.xy-.5*R)/R.y;vec3 ac=vec3(.19,.31,.94);
     if(gl.getProgramParameter(pg,gl.LINK_STATUS)){ok=true;gl.useProgram(pg);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
       const a=gl.getAttribLocation(pg,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);
       [uR,uT,uA,uKA,uKB,uM,uRD]=['R','T','A','KA','KB','M','RD'].map(n=>gl.getUniformLocation(pg,n));}}
-  if(!ok){box.classList.add('nogl');cv.setAttribute('aria-hidden','true');cv.removeAttribute('tabindex');}
+  if(!ok){box.classList.add('nogl');box.insertAdjacentHTML('beforeend','<div class="sphere" role="img" aria-label="Étude de matière, sphère en verre bleu"></div>');cv.setAttribute('aria-hidden','true');cv.removeAttribute('tabindex');}
   else{
     let ax=.5,ay=-.3,vx=.006,vy=0,drag=null,vis=false,dirty=true,T=0,last=performance.now();
     /* la forme : ka -> kb (mo de 0 à 1), puis le rendu rd balaie l'objet de bas en haut */
