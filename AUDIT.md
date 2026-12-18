@@ -1,0 +1,4 @@
+# Sources
+Cinq branches, seize commits, aucune étiquette au clonage. Les versions 6644ccd et bd61089 contiennent la colonne lumineuse v9, retirée en 00e78cb. bd93611 introduit la bande-annonce. main (73e3fec) y ajoute preview-adn.html, conservé tel quel. nmd-v4 (29d5494) traite le mouvement réduit, repris par 8c0a736 et documenté dans nmd-final-2026-12-18 (c2630cc).
+La base nmd-final-spine (4c5f8df) inclut nmd-chatgpt-preview (94c125b), le chapitre ADN et sa géométrie WebGL (1a8b154) et le secours Canvas. Aucun fichier de modèle, texture 3D externe ou animation de double hélice distincte retrouvé. Géométries, lumières et matériaux procéduraux dans les scripts. Les quatre marques sont des démonstrations fictives.
+Site statique, GSAP, ScrollTrigger et Lenis locaux. Aucune compilation. Le contact externe reste celui du site, Calendly est désactivé faute d’URL configurée.
