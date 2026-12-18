@@ -73,7 +73,7 @@ Fonctions utiles définies dans le script principal : `$` / `$$` (sélecteurs), 
 
 ### Animations complètes et animations douces
 
-L'attribut `data-motion` sur `<html>` vaut `full` ou `soft`. Il se règle avec les boutons « Complètes » et « Douces » du pied de page. Par choix, il reste sur `full` même quand l'appareil demande moins de mouvement (`let soft=false` dans le script). En mode doux, un lien « Animations douces activées. Tout réactiver » apparaît sous la promesse de l'accueil.
+L'attribut `data-motion` sur `<html>` vaut `full` ou `soft`. Il se règle avec les boutons « Complètes » et « Douces » du pied de page. Au premier affichage, le mode respecte la préférence système `prefers-reduced-motion`. Le visiteur peut ensuite choisir son mode. En mode doux, un lien « Animations douces activées. Tout réactiver » apparaît sous la promesse de l'accueil.
 
 En mode doux :
 - Lenis et les effets GSAP sont coupés ;
