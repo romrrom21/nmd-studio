@@ -183,3 +183,9 @@ body.mini #menuKey{background:none;padding-right:0}
  .wordmark{font-size:17vw}
 }
 @media(max-width:359px){#clock{display:none}}
+#end [hidden]{display:none}
+#end .bcta .btn{cursor:pointer}
+#end .bcta{align-self:start}
+#end .brief:focus-within legend{color:white}
+@media(max-height:700px) and (max-width:700px){#top .logo,.mlogo .logo{font-size:min(21vw,11.8svh)}}
+body.hdh:has(#hd:not(.hide)) .mlogo.pin{opacity:1;pointer-events:auto}

@@ -6,3 +6,8 @@ Site statique, GSAP, ScrollTrigger et Lenis locaux. Aucune compilation. Le conta
 ## Revue des expériences après 7c032c9
 Les quatre visuels de couverture *-cover.webp sont des créations générées pour les concepts fictifs, avec versions légères de 960 px. Le crépuscule de Rivage dérive de rivage-jour-1200.webp. Les photographies initiales sont conservées dans images/. OUED ouvre la bande-annonce. Les expériences précèdent la présentation, le manifeste est condensé et la séquence cinéma reste accessible.
 Les quatre moteurs NMDcases sont montés en plein écran sur demande, avec progression par défilement natif, curseur et clavier. La piste remplace les épinglages systématiques dans la page. Les fenêtres de navigateur simulées et la photo statique au clic ont été retirées. La structure et les shaders ADN sont conservés.
+
+## Interactions et diffusion
+La maquette OUED pivote au glissement ou au clic. Les fiches de Braise donnent accès aux gestes du chef. Braise et Dar Zéphyr utilisent deux nouvelles images générées (braise-harissa et zephyr-suite). Les étapes de chaque scène sont accessibles au clavier, même en mode réduit. Les polices latines sont hébergées localement avec leurs licences SIL OFL.
+
+Le lien https://nmdstudio.fr/contact.html renvoyait HTTP 404 lors de la revue. Aucun destinataire ni calendrier vérifié dans le dépôt. Le brief peut être copié ou partagé localement. Un lien de rendez-vous validé reste nécessaire pour la réservation.

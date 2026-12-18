@@ -121,11 +121,16 @@ const stories={
  oued:[[0,'Esquisse'],[.54,'Structure'],[1,'Matière']],
  rivage:[[0,'Après-midi'],[.405,'Visite'],[.55,'La villa'],[1,'Crépuscule']],
  braise:[[0,'Le feu'],[.353,'Poulpe'],[.647,'Agneau'],[1,'La table']],
- zephyr:[[0,'Le seuil'],[.42,'Sous l’arche'],[1,'Le patio']]
+ zephyr:[[0,'Le seuil'],[.26,'Sous l’arche'],[.67,'Le patio'],[1,'La suite']]
 };
 const story=$('.story'),stage=$('.stage'),range=$('.track input');
 const prev=$('.transport .prev'),next=$('.transport .next');
 let current,steps,progress=0,activeStep=-1,flight=0;
+function followingStep(){
+ // Un point de visite reste dans le même chapitre quel que soit le cadrage.
+ if(current.dataset.case==='rivage'&&progress>=.3&&progress<.46)return steps[2];
+ return steps.find(([x])=>x>progress+.012);
+}
 function render(p){
  progress=Math.max(0,Math.min(1,p));
  if(!current)return;
@@ -135,8 +140,9 @@ function render(p){
  range.style.setProperty('--played',progress*100+'%');
  prev.disabled=progress<=.001;
  const index=steps.reduce((n,[x],i)=>Math.abs(progress-x)<Math.abs(progress-steps[n][0])?i:n,0);
- const following=steps.find(([x])=>x>progress+.012);
- next.querySelector('span').textContent=following?following[1]:'Projet suivant';
+ const following=followingStep();
+ const text=following?following[1]:'Projet suivant';
+ if(next.querySelector('span').textContent!==text)next.querySelector('span').textContent=text;
  next.setAttribute('aria-label',following?'Aller à l’étape '+following[1]:'Projet suivant');
  if(index!==activeStep){
   activeStep=index;
@@ -144,39 +150,50 @@ function render(p){
   range.setAttribute('aria-valuetext',steps[index][1]);
  }
 }
-function length(){return Math.max(1,story.scrollHeight-story.clientHeight)}
+function scrollDistance(){return Math.max(1,story.scrollHeight-story.clientHeight)}
 function stop(){cancelAnimationFrame(flight);flight=0}
+function syncMotion(){
+ story.classList.toggle('stepped',quiet());
+}
+new MutationObserver(syncMotion).observe(root,{attributes:true,attributeFilter:['data-motion']});
+syncMotion();
 function seek(p,tween=false){
  stop();
+ if(quiet()){render(p);return}
  const from=progress,start=performance.now();
  function frame(t){
   const u=tween&&!quiet()?Math.min(1,(t-start)/(compact.matches?560:820)):1;
   const x=from+(p-from)*u*u*(3-2*u);
-  story.scrollTop=x*length();
+  story.scrollTop=x*scrollDistance();
   render(x);
   flight=u<1?requestAnimationFrame(frame):0;
  }
  frame(start);
 }
-story.addEventListener('scroll',()=>{if(!flight&&project.open)render(story.scrollTop/length())},{passive:true});
+story.addEventListener('scroll',()=>{if(!flight&&project.open&&!quiet())render(story.scrollTop/scrollDistance())},{passive:true});
 for(const event of ['pointerdown','wheel','touchstart'])story.addEventListener(event,stop,{passive:true});
 range.oninput=()=>seek(+range.value/1000);
 prev.onclick=()=>seek([...steps].reverse().find(([x])=>x<progress-.012)?.[0]??0,true);
 next.onclick=()=>{
- const to=steps.find(([x])=>x>progress+.012);
+ const to=followingStep();
  if(to)return seek(to[0],true);
  const list=[...cases.values()],article=list[(list.indexOf(current)+1)%list.length];
  history.replaceState({...history.state,hero:false},'','#projet-'+article.dataset.case);
  study(article,false,true);
 };
+// Le navigateur peut recentrer une cible au focus dans le conteneur sticky.
+stage.addEventListener('focusin',()=>{
+ if(!flight&&project.open&&!quiet())story.scrollTop=progress*scrollDistance();
+});
 project.onkeydown=e=>{
- if(e.target===range||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.target===range||e.altKey||e.ctrlKey||e.metaKey||e.repeat)return;
  const btn={ArrowLeft:prev,ArrowRight:next,ArrowDown:next,ArrowUp:prev,PageUp:prev,PageDown:next}[e.key];
  if(btn){e.preventDefault();btn.click()}
 };
 function unmount(){
  stop();
  if(!current)return;
+ stage.querySelectorAll('details').forEach(el=>el.open=false);
  const sound=stage.querySelector('.sound[aria-pressed=true]');
  if(sound)sound.click();
  current.querySelector('.frame').append(stage.firstElementChild);
@@ -213,6 +230,7 @@ function study(article,fromHero=false,cycling=false){
  photo.src=img.currentSrc||img.src;
  if(!quiet()){
   const start={opacity:1,...(cycling?full:frame())};
+  motion(stage,[{opacity:0},{opacity:1}],360);
   motion(photo,[start,{...full,opacity:1,offset:.46},{transform:'scale(1.12)',opacity:0}],850);
   motion($('.transport'),[{transform:'translateY(100%)'},{transform:'none'}],460,380);
   motion($('.credits'),[{opacity:0},{opacity:1}],380,400);
@@ -224,6 +242,8 @@ async function collapse(y){
  if(y!=null)position(y);
  // L’image de départ se reforme avant de retrouver les limites de sa couverture.
  if(!quiet()){
+  motion(stage,[{opacity:1},{opacity:0}],320);
+  motion($('.credits'),[{opacity:1},{opacity:0}],180);
   motion($('.transport'),[{opacity:1},{opacity:0}],160);
   motion(project.querySelector('.exit'),[{opacity:1},{opacity:0}],110);
   const original=trigger.id==='featured'?$('#top .reel img.on'):trigger.querySelector('img');

@@ -22,9 +22,9 @@
 <meta property="og:image:alt" content="NMD Studio, un site qui vous ressemble.">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"NMD Studio","url":"https://nmdstudio.fr/","image":"https://nmdstudio.fr/images/og.jpg","description":"NMD Studio, studio de création à Casablanca : design, 3D et sites web immersifs sur mesure. Un seul interlocuteur, de l’idée à la mise en ligne.","areaServed":"Maroc","address":{"@type":"PostalAddress","addressLocality":"Casablanca","addressCountry":"MA"},"knowsAbout":["Identité visuelle","Design graphique","Modélisation 3D","Sites web sur mesure","Pages d’opération et jeux concours"]}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Inter:wght@400..700&family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..600&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/archivo-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts/local.css">
 <link rel="stylesheet" href="vendor/lenis.css">
 <style>
 /* Identité : noir, blanc, bleu Nomad,
@@ -1244,6 +1244,7 @@ body.booking .cur{opacity:0!important}
           <p class="cap">Rabat, Maroc &nbsp; / &nbsp; Logements, atelier et commerces</p>
         </div>
         <div class="ovis">
+          <button type="button" class="turn-model" aria-label="Tourner la maquette de 30 degrés ou la faire pivoter en glissant"><span>Faire pivoter</span></button>
           <svg id="axo" viewBox="0 0 1000 1000" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Un immeuble en axonométrie éclatée qui s’assemble étage par étage"></svg>
           <figure class="real"><img src="images/oued-facade.webp" srcset="images/oued-facade-1200.webp 1200w, images/oued-facade.webp 2000w" sizes="100vw" alt="Façade d’immeuble en béton clair et brique orange" loading="lazy" decoding="async"></figure>
           <figure class="mat w2"><img src="images/oued-brique.webp" srcset="images/oued-brique-1200.webp 1200w, images/oued-brique.webp 2000w" sizes="(max-width: 760px) 100vw, 50vw" alt="Détail de façade en brique et béton" loading="lazy" decoding="async"><figcaption>Matière</figcaption></figure>
@@ -1260,7 +1261,7 @@ body.booking .cur{opacity:0!important}
     </button>
     <div class="frame" hidden>
       <div class="site s-rivage">
-        <svg class="rfx" aria-hidden="true" width="0" height="0"><filter id="rwater" x="0" y="0" width="100%" height="100%"><feTurbulence id="rturb" type="fractalNoise" baseFrequency="0.006 0.09" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+        <svg class="rfx" aria-hidden="true" width="0" height="0"><filter id="rwater" x="0" y="52%" width="100%" height="42%"><feTurbulence id="rturb" type="fractalNoise" baseFrequency="0.006 0.09" numOctaves="1" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
         <div class="rscene day">
           <img class="ph" src="images/rivage-jour.webp" srcset="images/rivage-jour-1200.webp 1200w, images/rivage-jour.webp 2000w" sizes="100vw" alt="Villa contemporaine et piscine à débordement face à l’océan" loading="lazy" decoding="async">
           <img class="ph water" src="images/rivage-jour.webp" srcset="images/rivage-jour-1200.webp 1200w, images/rivage-jour.webp 2000w" sizes="100vw" alt="" loading="lazy" decoding="async">
@@ -1300,8 +1301,8 @@ body.booking .cur{opacity:0!important}
         <nav class="snav" hidden aria-hidden="true"><b>Braise</b><span>La carte</span><span>La cave</span><em>Réserver</em></nav>
         <div class="btrack">
           <div class="bp hero"><img src="images/braise-cover.webp" srcset="images/braise-cover-960.webp 960w, images/braise-cover.webp 1672w" sizes="100vw" alt="" ><div><small>Cuisine de feu · Casablanca</small><h3>Braise</h3><p>Le bois d’olivier crépite. Au comptoir, le premier plat arrive.</p></div></div>
-          <div class="bp dish"><figure><img src="images/braise-poulpe.webp" srcset="images/braise-poulpe-1200.webp 1200w, images/braise-poulpe.webp 2000w" sizes="(max-width: 760px) 100vw, 50vw" alt="Poulpe grillé dressé sur une assiette sombre" loading="lazy" decoding="async"></figure><div><small>Premier temps</small><h4>Poulpe, harissa fumée, citron confit</h4><p>Saisi sur la braise, laqué au piment doux.</p></div></div>
-          <div class="bp dish"><figure><img src="images/braise-agneau.webp" srcset="images/braise-agneau-1200.webp 1200w, images/braise-agneau.webp 2000w" sizes="(max-width: 760px) 100vw, 50vw" alt="Viande grillée sur les flammes" loading="lazy" decoding="async"></figure><div><small>Quatrième temps</small><h4>Agneau de l’Atlas, purée d’herbes</h4><p>Douze heures près du feu, jus court au safran.</p></div></div>
+          <div class="bp dish"><figure><img src="images/braise-harissa.webp" alt="Poulpe grillé sur un trait de harissa fumée" loading="lazy" decoding="async"></figure><div><small>Premier temps</small><h4>Poulpe, harissa fumée, citron confit</h4><p>Saisi sur la braise, laqué au piment doux.</p><details class="secret"><summary>Le geste du chef</summary><p>Le poulpe confit dans l’huile d’olive avant un passage éclair sur le gril. Le citron confit relève le fumé de la harissa.</p></details></div></div>
+          <div class="bp dish"><figure><img src="images/braise-agneau.webp" srcset="images/braise-agneau-1200.webp 1200w, images/braise-agneau.webp 2000w" sizes="(max-width: 760px) 100vw, 50vw" alt="Viande grillée sur les flammes" loading="lazy" decoding="async"></figure><div><small>Quatrième temps</small><h4>Agneau de l’Atlas, purée d’herbes</h4><p>Douze heures près du feu, jus court au safran.</p><details class="secret"><summary>Le geste du chef</summary><p>Après la cuisson lente, le chef saisit la viande au bois d’olivier. Le persil et la coriandre apportent la fraîcheur.</p></details></div></div>
           <div class="bp fin"><small>Du mardi au samedi · dès 19 h 30</small><h4>À la table du chef.</h4><span>Casablanca</span></div>
         </div>
       </div></div>
@@ -1320,6 +1321,8 @@ body.booking .cur{opacity:0!important}
         <img src="images/zephyr-cover.webp" srcset="images/zephyr-cover-960.webp 960w, images/zephyr-cover.webp 1672w" sizes="100vw" alt="" class="ph arch">
         <div class="scrim"></div>
         <nav class="snav" hidden aria-hidden="true"><b>Dar Zéphyr</b><span>Chambres</span><span>Table</span><em>Réserver</em></nav>
+        <img class="ph suite" src="images/zephyr-suite.webp" srcset="images/zephyr-suite-960.webp 960w, images/zephyr-suite.webp 1672w" sizes="100vw" alt="Suite en terre cuite baignée de soleil, ouverte sur le patio" loading="lazy" decoding="async">
+        <div class="cp suite-name"><small>Premier étage</small><h3>La suite <em>Safran.</em></h3><p>Lin lavé, terre cuite et vue sur le bassin.</p></div>
         <div class="cp w0"><small>Riad · Médina de Marrakech</small><h3>Dar <em>Zéphyr</em></h3><p>Franchissez le seuil.</p></div>
         <div class="cp w2"><h3>Sept chambres autour <em>d’un patio.</em></h3><p>Petit-déjeuner sur le toit · Hammam privé · Transfert depuis l’aéroport</p></div>
       </div></div>
@@ -1482,7 +1485,7 @@ body.booking .cur{opacity:0!important}
 <section class="wrap end blue" id="end" data-th="k">
   <h2 id="road" aria-label="Parlons de votre site.">Parlons de votre site.</h2>
   <div class="l2">
-    <p>Parlez-nous de votre projet en visio, par téléphone ou autour d’un café à Casablanca. Le premier échange est offert, sans engagement.</p>
+    <p>Choisissez vos priorités. Votre brief se rédige en direct, prêt à être copié ou partagé pour un premier échange.</p>
       <form class="brief" id="brief" aria-label="Composer votre brief" onsubmit="return false">
         <fieldset><legend>Votre projet</legend><div class="chips">
           <label><input type="checkbox" name="p" value="une identité"><span>Identité</span></label>
@@ -1505,7 +1508,7 @@ body.booking .cur{opacity:0!important}
         </div></fieldset>
         <p class="bsum" id="bsum" aria-live="polite">Cochez ce qui vous ressemble : votre brief s’écrit tout seul.</p>
       </form>
-    <div class="cta bcta"><a class="btn mag" href="https://nmdstudio.fr/contact.html" data-cur="Go" data-book><span>Réserver un créneau</span><small>30 MIN · OFFERT</small></a><button type="button" class="bcopy" id="bcopy" hidden>Copier mon brief</button></div>
+    <div class="cta bcta"><a class="btn mag" href="#brief" data-cur="Go" data-book hidden><span>Réserver un créneau</span><small>30 MIN · OFFERT</small></a><button type="button" class="btn" id="bcopy">Composer mon brief</button><button type="button" class="bcopy" id="shareBrief" hidden>Partager mon brief</button></div>
   </div>
   <div class="pit" id="pit" data-cur="Lancer"><canvas id="pitc" aria-hidden="true"></canvas><span class="eyebrow">Le bac à billes · attrapez-en une</span></div>
 </section>
@@ -1820,7 +1823,8 @@ const CASES={};window.NMDcases=CASES;
     if(f.roof)f.tr=[[-44,-34,24],[40,28,16]].map(t=>({t,el:mk('circle',{class:'tree',r:t[2]},g)}));
     f.ld=mk('line',{class:'lead'},g);f.tx=mk('text',{class:'lab'},g);f.tx.textContent=f.n;});
   const C=[[1,1],[-1,1],[-1,-1],[1,-1]],NRM=[[0,1],[-1,0],[0,-1],[1,0]],LX=cx+292;
-  function draw(sp){const th=(45+sp*115)*Math.PI/180,cs=Math.cos(th),sn=Math.sin(th);
+  let rotation=0,assembled=0;
+  function draw(sp){const th=(45+sp*115+rotation)*Math.PI/180,cs=Math.cos(th),sn=Math.sin(th);
     const pr=(X,Y,Z)=>[cx+X*cs-Y*sn,G+(X*sn+Y*cs)*.5-Z];
     for(let i=0;i<9;i++){const v=-252+i*63;set(GL[i*2],pr(v,-252,0),pr(v,252,0));set(GL[i*2+1],pr(-252,v,0),pr(252,v,0));}
     AF.forEach((f,i)=>{const q=clamp(sp*3-i*.3,0,1),e=1-Math.pow(1-q,3),zb=f.z+(i*92+56)*(1-e),zt=zb+f.h;
@@ -1834,7 +1838,30 @@ const CASES={};window.NMDcases=CASES;
       if(f.tr)f.tr.forEach(t=>{const p=pr(f.ox+t.t[0],f.oy+t.t[1],zt+t.t[2]*.7);t.el.setAttribute('cx',p[0].toFixed(1));t.el.setAttribute('cy',p[1].toFixed(1));});
       let rx=-1e9,ry=0;P.forEach(c=>{const p=pr(c[0],c[1],(zb+zt)/2);if(p[0]>rx){rx=p[0];ry=p[1];}});
       set(f.ld,[rx+8,ry],[LX-10,ry]);f.tx.setAttribute('x',LX);f.tx.setAttribute('y',(ry+8).toFixed(1));});}
-  CASES.oued=p=>draw(clamp(p/.55,0,1));draw(0);
+  const dial=$('.turn-model');
+  let drag,moved=false;
+  dial.onpointerdown=e=>{
+    moved=false;drag={x:e.clientX,angle:rotation};
+    dial.setPointerCapture(e.pointerId);
+  };
+  dial.onpointermove=e=>{
+    if(!drag)return;
+    if(Math.abs(e.clientX-drag.x)>4)moved=true;
+    rotation=drag.angle+(e.clientX-drag.x)*.65;
+    draw(assembled);
+  };
+  dial.onlostpointercapture=()=>{drag=null};
+  dial.onclick=e=>{
+    if(e.detail&&moved)return;
+    rotation+=30;
+    draw(assembled);
+  };
+  CASES.oued=p=>{
+    assembled=clamp(p/.55,0,1);
+    dial.hidden=p>.61;
+    draw(assembled);
+  };
+  draw(0);
 })();
 /* 1 · Maison Rivage : la visite en cinq temps, l'eau qui ondule, la profondeur à la souris, le son des vagues */
 (()=>{const site=$('.s-rivage');if(!site)return;
@@ -1866,7 +1893,7 @@ const CASES={};window.NMDcases=CASES;
   /* l'eau : la turbulence glisse lentement, seulement quand le site est à l'écran */
   const tb=$('#rturb');let on=false,last=0;
   if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>{on=e.isIntersecting;if(!on)stopSound();}),{threshold:.05}).observe(site);
-  (function wf(now){if(on&&!soft&&!document.hidden&&now-last>60){last=now;const t=now/1000;tb.setAttribute('baseFrequency',(0.006+Math.sin(t*.35)*.0012).toFixed(5)+' '+(0.09+Math.sin(t*.6)*.015).toFixed(4));}requestAnimationFrame(wf);})(0);
+  (function wf(now){if(on&&!soft&&!document.hidden&&now-last>100){last=now;const t=now/1000;tb.setAttribute('baseFrequency',(0.006+Math.sin(t*.35)*.0012).toFixed(5)+' '+(0.09+Math.sin(t*.6)*.015).toFixed(4));}requestAnimationFrame(wf);})(0);
   /* un point de visite cliqué reste ouvert un instant (utile au toucher) */
   $$('.hs',site).forEach(h=>h.addEventListener('click',()=>{h.classList.add('pin');setTimeout(()=>h.classList.remove('pin'),2400);}));
   /* le son des vagues : du bruit filtré dont l'intensité monte et descend comme la houle. Aucun fichier, rien ne se lance sans geste. */
@@ -1892,7 +1919,16 @@ const CASES={};window.NMDcases=CASES;
 (()=>{const site=$('.s-braise');if(!site)return;const tr=$('.btrack',site);
   const fix=()=>site.style.setProperty('--dx',(-Math.max(0,tr.scrollWidth-site.clientWidth))+'px');
   new ResizeObserver(fix).observe(site);fix();addEventListener('resize',fix);addEventListener('load',fix);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fix);
-  CASES.braise=p=>site.style.setProperty('--q',clamp((p-.06)/.88,0,1).toFixed(4));
+  const dishes=$$('.dish',site);
+  CASES.braise=p=>{
+    const q=clamp((p-.06)/.88,0,1);
+    site.style.setProperty('--q',q.toFixed(4));
+    dishes.forEach((dish,i)=>{
+      const inactive=Math.abs(q*3-i-1)>.46;
+      if(inactive!==dish.inert)dish.inert=inactive;
+      if(inactive&&dish.querySelector('details').open)dish.querySelector('details').open=false;
+    });
+  };
   const c=$('#embers'),x=c.getContext('2d');let W=0,H=0,E=[],on=false,init=false;
   if('IntersectionObserver' in window)new IntersectionObserver(es=>es.forEach(e=>on=e.isIntersecting),{threshold:.1}).observe(site);else on=true;
   const size=()=>{W=c.offsetWidth;H=c.offsetHeight;const d=Math.min(devicePixelRatio||1,1.5);c.width=Math.round(W*d);c.height=Math.round(H*d);x.setTransform(d,0,0,d,0,0);};
@@ -1907,7 +1943,12 @@ const CASES={};window.NMDcases=CASES;
   addEventListener('resize',()=>{if(init&&on)size();});
 })();
 /* 4 · riad : la caméra avance dans l'arche, de plus en plus vite, puis le patio apparaît */
-(()=>{const z=$('.s-zephyr');if(z)CASES.zephyr=p=>z.style.setProperty('--z',Math.pow(clamp(p/.62,0,1),2.4).toFixed(4));})();
+(()=>{const z=$('.s-zephyr');if(z)CASES.zephyr=p=>{
+    const entry=clamp(p/.67,0,1),suite=clamp((p-.7)/.3,0,1);
+    z.style.setProperty('--p',entry);
+    z.style.setProperty('--z',Math.pow(clamp(entry/.62,0,1),2.4).toFixed(4));
+    z.style.setProperty('--suite',suite*suite*(3-2*suite));
+  };})();
 function simAuto(){}
 
 /* ================= v6 · apparitions, galerie horizontale, phrase, bille voyageuse ================= */
@@ -2208,16 +2249,29 @@ if(wh&&go){
 
 /* --- le brief s'écrit pendant qu'on coche --- */
 const bf=$('#brief');
-if(bf){const sum=$('#bsum'),cp=$('#bcopy'),EMPTY=sum.textContent;
+if(bf){const sum=$('#bsum'),cp=$('#bcopy'),share=$('#shareBrief'),EMPTY=sum.textContent;
+  share.onclick=async()=>{
+    try{await navigator.share({title:'Mon brief pour NMD Studio',text:window.NMD_BRIEF});}
+    catch(e){if(e.name!=='AbortError')share.textContent='Partage indisponible';}
+  };
   const and=a=>a.length<2?a.join(''):a.slice(0,-1).join(', ')+' et '+a[a.length-1];
   const WORD={'une identité':'marque','une campagne':'campagne','de la 3D':'produit','un site vitrine':'site','une boutique en ligne':'boutique','une opération en ligne':'jeu'};
   const upd=()=>{const p=$$('input[name=p]:checked',bf).map(i=>i.value),g=$('input[name=g]:checked',bf),t=$('input[name=t]:checked',bf);
     if(window.NMD_ROAD)window.NMD_ROAD(p.length===1?WORD[p[0]]:p.length?'projet':'site');
-    if(!p.length&&!g&&!t){sum.textContent=EMPTY;window.NMD_BRIEF='';cp.hidden=true;return;}
+    if(!p.length&&!g&&!t){sum.textContent=EMPTY;window.NMD_BRIEF='';cp.textContent='Composer mon brief';share.hidden=true;return;}
     let txt='Je souhaite '+(p.length?and(p):'un projet sur mesure');if(g)txt+=' pour '+g.value;if(t)txt+=', '+t.value;txt+='.';
-    sum.textContent='« '+txt+' »';window.NMD_BRIEF=txt;cp.hidden=false;cp.textContent='Copier mon brief';};
+    sum.textContent='« '+txt+' »';window.NMD_BRIEF=txt;share.hidden=!navigator.share;cp.textContent='Copier mon brief';};
   bf.addEventListener('change',upd);
-  cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(window.NMD_BRIEF);cp.textContent='Brief copié';}catch(e){cp.textContent='Copie impossible : sélectionnez le texte';}});
+  cp.addEventListener('click',async()=>{
+    if(!window.NMD_BRIEF){
+      bf.querySelector('input').focus({preventScroll:true});
+      const y=bf.getBoundingClientRect().top+scrollY-110;
+      if(window.lenis)window.lenis.scrollTo(y);else scrollTo(0,y);
+      return;
+    }
+    try{await navigator.clipboard.writeText(window.NMD_BRIEF);cp.textContent='Brief copié';}catch(e){const selection=window.getSelection();
+      selection.selectAllChildren(sum);
+      cp.textContent='Texte sélectionné, copiez-le';}});
 }
 })();
 </script>
@@ -2225,7 +2279,8 @@ if(bf){const sum=$('#bsum'),cp=$('#bcopy'),EMPTY=sum.textContent;
 /* prise de rendez-vous : Calendly dans une fenêtre, chargé seulement à la première ouverture */
 (()=>{
 const d=document.getElementById('book');if(!d||typeof d.showModal!=='function')return;
-const url=(d.dataset.url||'').trim();if(!/^https:\/\/calendly\.com\/[\w-]+/.test(url))return; // pas de lien : les boutons gardent leur ancienne adresse
+const url=(d.dataset.url||'').trim();if(!/^https:\/\/calendly\.com\/[\w-]+/.test(url))return; // Pas de réservation sans calendrier configuré.
+document.querySelector('[data-book]').hidden=false;
 const main=d.querySelector('.main'),alt=d.querySelector('.alt');alt.href=url;
 let frame=null,last=null;
 const src=()=>{const u=new URL(url);u.searchParams.set('embed_domain',location.host||'localhost');u.searchParams.set('embed_type','Inline');u.searchParams.set('hide_gdpr_banner','1');u.searchParams.set('hide_landing_page_details','1');u.searchParams.set('primary_color','3050f0');u.searchParams.set('text_color','050608');if(window.NMD_BRIEF)u.searchParams.set('a1',window.NMD_BRIEF);return u.href;};
