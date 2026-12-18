@@ -1141,6 +1141,32 @@ body.booking .cur{opacity:0!important}
 @media (max-width:640px){#hello{font-size:11px;top:auto;bottom:calc(var(--pad) + 4px);left:var(--pad);transform:translateY(14px);white-space:normal;max-width:calc(100vw - 2*var(--pad))}#hello.on{transform:none}}
 [data-motion="soft"] #hello{display:none}
 </style>
+
+<style id="nmd-spine-style">
+/* NMD / ADN — liaison cinématographique entre manifeste et démonstrations */
+.nmd-dna{--dna-blue:#3050F0;--dna-ice:#6F86FF;position:relative;isolation:isolate;color:#fff;background:#050608;min-height:180svh;z-index:2}
+.nmd-dna-stage{position:sticky;top:0;min-height:100svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;overflow:hidden;padding:clamp(72px,10vh,120px) var(--pad) 60px;gap:clamp(16px,5vw,88px);background:radial-gradient(ellipse at 74% 48%,#151f4b 0%,#090d1a 33%,#050608 69%)}
+.nmd-dna-copy{position:relative;z-index:2;max-width:760px;padding-left:clamp(0px,4vw,70px)}
+.nmd-dna-copy .eyebrow{color:var(--dna-ice);margin-bottom:24px}
+.nmd-dna-copy h2{font-size:clamp(54px,8.2vw,138px);line-height:.84;letter-spacing:-.04em;margin:0;text-wrap:balance}
+.nmd-dna-copy h2 em{font-style:normal;color:var(--dna-ice)}
+.nmd-dna-copy .txt{color:#c3c8dc;max-width:37ch;margin-top:30px;font-size:clamp(16px,1.35vw,22px)}
+.nmd-dna-visual{position:relative;min-width:0;height:min(78svh,880px);display:grid;place-items:center}
+.nmd-dna-visual canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .45s}
+.nmd-dna-visual.ready canvas{opacity:1}.nmd-dna-visual.ready .dna-fallback{opacity:0}
+.dna-fallback{width:45%;height:88%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;transform:rotate(-8deg);transition:opacity .3s}
+.dna-fallback i{display:block;width:var(--w);height:5.8%;border:1px solid #8494ff;border-radius:48% 48% 32% 32%;background:radial-gradient(ellipse at 45% 20%,#c6cfff,#5369d0 30%,#222c68 62%,#10162a 77%);box-shadow:0 0 18px #3050f02b;transform:translateX(var(--x))}
+.nmd-dna-visual:before{content:"";position:absolute;inset:5% 9%;background:linear-gradient(90deg,transparent 49.8%,#7890ff22 50%,transparent 50.2%),repeating-linear-gradient(0deg,transparent 0 11.9%,#8193ff12 12%,transparent 12.2%);pointer-events:none}
+.dna-note{position:absolute;bottom:2%;left:0;right:0;display:flex;justify-content:space-between;color:#9da9cf;font:600 10px/1.5 var(--f);letter-spacing:.14em;text-transform:uppercase}
+.dna-progress{position:absolute;bottom:0;left:var(--pad);right:var(--pad);height:1px;background:#a5b2ff26}
+.dna-progress b{display:block;background:var(--dna-ice);height:2px;width:100%;transform-origin:left;transform:scaleX(0)}
+.dna-phase{display:flex;align-items:center;gap:12px;margin-top:40px;color:#a6abc0;font:600 11px/1.5 var(--f);letter-spacing:.12em;text-transform:uppercase}
+.dna-phase:before{content:"";width:8px;height:8px;border-radius:50%;background:var(--dna-ice);box-shadow:0 0 14px var(--dna-blue)}
+.nmd-dna + .cases .cases-head{padding-top:clamp(70px,12vh,140px)}
+@media(max-width:760px){.nmd-dna{min-height:145svh}.nmd-dna-stage{grid-template-columns:1fr;align-content:center;gap:0;padding:80px var(--pad) 30px}.nmd-dna-copy{padding:0}.nmd-dna-copy h2{font-size:clamp(49px,12.5vw,82px)}.nmd-dna-copy .eyebrow{margin-bottom:14px}.nmd-dna-copy .txt{margin-top:16px}.dna-phase{margin-top:16px}.nmd-dna-visual{height:min(45svh,420px)}.dna-note{bottom:0}.dna-progress{bottom:4px}}
+[data-motion="soft"] .nmd-dna{min-height:0}[data-motion="soft"] .nmd-dna-stage{position:relative;min-height:80svh}[data-motion="soft"] .dna-progress{display:none}
+@media(prefers-reduced-motion:reduce){.nmd-dna-visual canvas,.dna-fallback{transition:none}}
+</style>
 </head>
 <body data-amb="a">
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -1204,7 +1230,25 @@ body.booking .cur{opacity:0!important}
 <section class="sec">
   <div class="stmt">
   <h2 class="cond big rv" style="margin:0"><span class="l"><span>Un site n’est</span></span><span class="l"><span>pas une</span></span><span class="l"><span style="color:var(--a-k)">brochure.</span></span></h2>
-  <p class="txt fd" style="font-size:clamp(17px,1.5vw,21px)">C’est un lieu que l’on traverse. Nous dessinons des sites qui se parcourent comme un film, et dont vos clients se souviennent. Ce que vous voyez ici, la lumière qui suit votre main, les exemples qui vivent, l’objet 3D que vous faites tourner, nous le fabriquons pour vous.</p>
+  <p class="txt fd" style="font-size:clamp(17px,1.5vw,21px)">C’est un lieu que l’on traverse. Nous dessinons des sites qui se parcourent comme un film, et dont vos clients se souviennent. Ce que vous voyez ici, la lumière qui suit votre main, les vertèbres qui s’articulent, les exemples qui vivent et l’objet 3D que vous faites tourner, nous le fabriquons pour vous.</p>
+  </div>
+</section>
+
+
+<section class="nmd-dna" id="adn" data-th="k" aria-labelledby="dna-h">
+  <div class="nmd-dna-stage">
+    <div class="nmd-dna-copy">
+      <p class="eyebrow"><i>●</i> NMD Studio / Notre ADN</p>
+      <h2 class="cond" id="dna-h">Le design.<br><em>En mouvement.</em></h2>
+      <p class="txt">Une idée. Une structure. Une expérience. Chaque détail s’articule pour créer un site qui ne ressemble qu’à vous.</p>
+      <div class="dna-phase" aria-hidden="true"><span id="dna-phase">01 / La structure</span></div>
+    </div>
+    <div class="nmd-dna-visual">
+      <div class="dna-fallback" aria-hidden="true"><i style="--w:42%;--x:0px"></i><i style="--w:52.01344202803415%;--x:5.541350106497795px"></i><i style="--w:61.52476826029012%;--x:9.83029881961198px"></i><i style="--w:70.05704108364301%;--x:11.897500178300238px"></i><i style="--w:77.18241671106134%;--x:11.2757456842239px"></i><i style="--w:82.54359905560887%;--x:8.105558166613811px"></i><i style="--w:85.87175604818206%;--x:3.1034321959333298px"></i><i style="--w:87%;--x:-2.6001009646485556px"></i><i style="--w:85.87175604818206%;--x:-7.715984904646906px"></i><i style="--w:82.54359905560887%;--x:-11.087977904678255px"></i><i style="--w:77.18241671106134%;--x:-11.953975306030088px"></i><i style="--w:70.05704108364301%;--x:-10.118252902277007px"></i><i style="--w:61.52476826029012%;--x:-5.995702597402829px"></i><i style="--w:52.01344202803415%;--x:-0.5180626225047442px"></i><i style="--w:42.00000000000001%;--x:5.076664765715962px"></i></div>
+      <canvas id="nmd-spine" role="img" aria-label="Colonne de vertèbres stylisées en trois dimensions, assemblées et mises en rotation au défilement."></canvas>
+      <div class="dna-note" aria-hidden="true"><span>NMD / Objet 001</span><span>Forme · Matière · Mouvement</span></div>
+    </div>
+    <div class="dna-progress" aria-hidden="true"><b id="dna-fill"></b></div>
   </div>
 </section>
 
@@ -2175,6 +2219,55 @@ d.addEventListener('click',e=>{if(e.target===d)close();});
 document.querySelectorAll('[data-book]').forEach(a=>a.addEventListener('click',open));
 addEventListener('message',e=>{if(e.origin!=='https://calendly.com'||!e.data||typeof e.data.event!=='string')return;
   if(e.data.event==='calendly.event_scheduled'){d.classList.add('booked');d.querySelector('.done').focus?.();}});
+})();
+</script>
+
+<script id="nmd-spine-script">
+(()=>{'use strict';
+const sec=document.getElementById('adn'),canvas=document.getElementById('nmd-spine');
+if(!sec||!canvas)return;
+const visual=canvas.parentElement,phase=document.getElementById('dna-phase'),fill=document.getElementById('dna-fill');
+let gl;try{gl=canvas.getContext('webgl',{alpha:true,antialias:true,depth:true,premultipliedAlpha:false,powerPreference:'low-power'});}catch(e){}if(!gl)return;
+const V=`attribute vec3 p;attribute vec3 n;uniform float aspect,angle,spread,tilt;uniform float index;varying vec3 N;varying vec3 P;
+vec3 ry(vec3 v,float a){return vec3(cos(a)*v.x+sin(a)*v.z,v.y,-sin(a)*v.x+cos(a)*v.z);}
+void main(){float t=index/14.;float k=0.78+0.28*sin(t*3.14159265);float local=angle+sin(t*3.8)*.22;vec3 q=ry(p*k,local);q.y+=(index-7.)*(.46+spread*.075);q.x+=sin(t*5.2)*.29;q.z+=sin(t*4.4)*.24;
+float c=cos(tilt),s=sin(tilt);q=vec3(c*q.x-s*q.y,s*q.x+c*q.y,q.z);
+vec3 nn=ry(n,local);nn=vec3(c*nn.x-s*nn.y,s*nn.x+c*nn.y,nn.z);
+float cy=.982,sy=.189;q=vec3(q.x,cy*q.y-sy*q.z,sy*q.y+cy*q.z);N=normalize(vec3(nn.x,cy*nn.y-sy*nn.z,sy*nn.y+cy*nn.z));P=q;
+float z=12.-q.z;gl_Position=vec4(q.x*2.7/aspect,q.y*2.7,z*1.04-2.,z);}
+`;
+const F=`precision mediump float;varying vec3 N;varying vec3 P;void main(){vec3 n=normalize(N),v=normalize(vec3(0.,0.,12.)-P);vec3 l=normalize(vec3(-.6,.9,1.2));float d=max(dot(n,l),0.);float spec=pow(max(dot(n,normalize(l+v)),0.),36.);float rim=pow(1.-max(dot(n,v),0.),2.2);float side=max(dot(n,normalize(vec3(.8,-.4,-.4))),0.);vec3 col=vec3(.09,.13,.25)+vec3(.37,.45,.69)*d+vec3(.48,.62,1.)*spec+vec3(.15,.27,.68)*rim+vec3(.09,.14,.38)*side;gl_FragColor=vec4(col,1.);}`;
+function shader(type,src){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s));return s;}
+let program;try{program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,V));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,F));gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));}catch(e){return;}
+gl.useProgram(program);
+const mesh=[];
+function vert(q){mesh.push(...q[0],...q[1]);}
+function surface(fn,a,b){for(let i=0;i<a;i++)for(let j=0;j<b;j++){const A=fn(i/a,j/b),B=fn((i+1)/a,j/b),C=fn((i+1)/a,(j+1)/b),D=fn(i/a,(j+1)/b);[A,B,C,A,C,D].forEach(vert);}}
+const tau=Math.PI*2;
+function norm(a){const l=Math.hypot(...a)||1;return a.map(v=>v/l);}
+function ell(cx,cy,cz,rx,ry,rz,rot=0){const c=Math.cos(rot),s=Math.sin(rot);surface((u,v)=>{const a=u*tau,b=(v-.5)*Math.PI;const x=Math.cos(a)*Math.cos(b),y=Math.sin(b),z=Math.sin(a)*Math.cos(b);const X=x*rx,Z=z*rz,n=norm([x/rx,y/ry,z/rz]);return [[cx+c*X+s*Z,cy+y*ry,cz-s*X+c*Z],[c*n[0]+s*n[2],n[1],-s*n[0]+c*n[2]]];},24,12);}
+surface((u,v)=>{const a=u*tau,b=v*tau;const rad=.16+.03*Math.cos(2*a);const x=Math.cos(a),z=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);return [[(.43+rad*cb)*x,.14*sb,(.37+rad*cb)*z-.06],norm([x*cb,sb,z*cb])];},36,14);
+ell(0,0,.36,.53,.18,.37);
+ell(0,.01,-.43,.15,.13,.41);
+ell(-.49,0,-.17,.35,.12,.15,-.34);ell(.49,0,-.17,.35,.12,.15,.34);
+ell(-.28,.13,-.30,.16,.13,.17);ell(.28,.13,-.30,.16,.13,.17);
+const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(mesh),gl.STATIC_DRAW);
+const p=gl.getAttribLocation(program,'p'),n=gl.getAttribLocation(program,'n');gl.enableVertexAttribArray(p);gl.enableVertexAttribArray(n);gl.vertexAttribPointer(p,3,gl.FLOAT,false,24,0);gl.vertexAttribPointer(n,3,gl.FLOAT,false,24,12);
+const U={};['aspect','angle','spread','tilt','index'].forEach(k=>U[k]=gl.getUniformLocation(program,k));
+gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);
+const clamp=v=>Math.min(1,Math.max(0,v)),reduced=()=>document.documentElement.dataset.motion==='soft'||matchMedia('(prefers-reduced-motion: reduce)').matches;
+let active=false,raf=0,dirty=true,lastPhase=-1,smooth=.0,mouse=0,lastTime=0,lost=false;
+function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,1.65);const w=Math.max(1,Math.round(r.width*d)),h=Math.max(1,Math.round(r.height*d));if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);}dirty=true;}
+function draw(t){raf=0;if(!active||lost)return;const soft=reduced(),r=sec.getBoundingClientRect(),raw=soft?.5:clamp(-r.top/Math.max(1,r.height-innerHeight));smooth=soft?.5:smooth+(raw-smooth)*.13;
+if(dirty||Math.abs(raw-smooth)>.0005||(!soft&&t-lastTime>30)){lastTime=t;dirty=false;gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform1f(U.aspect,canvas.width/canvas.height);gl.uniform1f(U.angle,-.7+smooth*6.283+mouse*.18+(soft?0:Math.sin(t*.00045)*.13));gl.uniform1f(U.spread,Math.sin(smooth*Math.PI)*1.0);gl.uniform1f(U.tilt,-.08+Math.sin(smooth*Math.PI)*.21);
+for(let i=0;i<15;i++){gl.uniform1f(U.index,i);gl.drawArrays(gl.TRIANGLES,0,mesh.length/6);}
+visual.classList.add('ready');fill.style.transform='scaleX('+raw+')';const k=Math.min(2,Math.floor(raw*3));if(k!==lastPhase){phase.textContent=['01 / La structure','02 / La matière','03 / Le mouvement'][k];lastPhase=k;}}
+if(!soft||Math.abs(raw-smooth)>.001)raf=requestAnimationFrame(draw);}
+function wake(){dirty=true;if(active&&!raf&&!lost)raf=requestAnimationFrame(draw);}
+const io=new IntersectionObserver(entries=>{active=entries[0].isIntersecting;if(active){resize();wake();}else if(raf){cancelAnimationFrame(raf);raf=0;}},{rootMargin:'100px'});
+io.observe(sec);if(window.ResizeObserver)new ResizeObserver(()=>{resize();wake();}).observe(visual);else addEventListener('resize',()=>{resize();wake();},{passive:true});
+addEventListener('scroll',wake,{passive:true});visual.addEventListener('pointermove',e=>{const b=visual.getBoundingClientRect();mouse=(e.clientX-b.left)/Math.max(1,b.width)*2-1;wake();},{passive:true});visual.addEventListener('pointerleave',()=>{mouse=0;wake();});new MutationObserver(wake).observe(document.documentElement,{attributes:true,attributeFilter:['data-motion']});
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;visual.classList.remove('ready');if(raf)cancelAnimationFrame(raf);raf=0;});
 })();
 </script>
 </body>
