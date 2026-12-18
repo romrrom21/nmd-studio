@@ -13,10 +13,10 @@ body:has(.screen[open]){overflow:hidden}
 #index[open]{display:grid;align-content:center;padding:80px var(--pad) 30px;overflow:auto}
 #index a{display:flex;align-items:center;gap:4vw;border-top:1px solid #ffffff38;padding:.09em 0;font-size:min(10.5svh,12vw);transition:color .22s}
 #index small{font:500 12px var(--f);color:#9095a6;letter-spacing:.08em}
-#index a:after{content:"↗";font:400 .55em var(--f);margin-left:auto}
+#index a:after{margin-left:auto}
 #index a:hover{color:#8297ff}
 .expand{color:white;display:flex;gap:8px;align-items:center;padding:6px 0}
-.expand:after{content:"↗";transition:transform .28s}
+.expand:after{transition:transform .28s}
 .expand:hover:after{transform:translate(2px,-2px)}
 .case .site{cursor:zoom-in}
 #project{background:transparent}
@@ -29,3 +29,10 @@ body:has(.screen[open]){overflow:hidden}
 #curtain.cut b{background:#101116;color:transparent}
 @media(max-height:440px){#index[open]{align-content:start}}
 @media(prefers-reduced-motion:reduce){#index a,.expand:after{transition:none}}
+
+#index a:after,.expand:after{content:"";width:.38em;height:.38em;background:currentColor;clip-path:polygon(0 0,100% 0,100% 100%,90% 100%,90% 17%,7% 100%,0 93%,83% 10%,0 10%)}
+.expand:after{width:12px;height:12px}
+#hd .r #menuKey{min-height:32px}
+@media(max-width:440px){.case-meta{column-gap:9px}.case-meta b{font-size:13px}.case-meta i{font-size:11px}}
+.dna-note{z-index:1;background:#080b14;padding-block:5px}
+@media(max-width:760px){.nmd-dna-visual canvas{height:92%}}

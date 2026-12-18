@@ -27,7 +27,7 @@ function reset(){
 }
 function motion(el,frames,duration,delay=0){
  if(quiet()||!el.animate)return Promise.resolve();
- const rate=compact.matches?.62:1;
+ const rate=compact.matches ? .62 : 1;
  const a=el.animate(frames,{duration:duration*rate,delay:delay*rate,easing:'cubic-bezier(.68,0,.18,1)',fill:'both'});
  animations.push(a);
  return a.finished.catch(()=>{});
@@ -88,7 +88,7 @@ async function chapter(id,y){
  if(token===generation)veil.remove();
 }
 function push(hash,extra={}){
- history.replaceState({...history.state,y:scrollY},'');
+ history.replaceState({...history.state,y:scrollY},'',extra.study?'#simulations':location.href);
  history.pushState(extra,'',hash);
 }
 history.scrollRestoration='manual';
@@ -103,6 +103,8 @@ document.addEventListener('click',e=>{
 });
 function frame(){
  const r=source.getBoundingClientRect();
+ if(r.bottom<0||r.top>innerHeight||r.right<0||r.left>innerWidth)
+  return {...full,opacity:0};
  return {transformOrigin:'0 0',transform:`translate(${r.x}px,${r.y}px) scale(${r.width/innerWidth},${r.height/innerHeight})`};
 }
 const full={transformOrigin:'0 0',transform:'none'};
@@ -110,6 +112,7 @@ function study(article,index){
  reset();
  source=article.querySelector('.site');
  const image=article.querySelectorAll('img')[index]||article.querySelector('img');
+ if(image.closest('.bp:not(.hero),figure.mat'))source=image;
  photo.src=image.currentSrc||image.src;
  photo.alt=image.alt;
  const title=article.querySelector('.case-meta b').textContent;
@@ -127,6 +130,7 @@ async function collapse(y){
  await motion(photo,[full,frame()],440);
  if(token!==generation)return;
  close(project);
+ if(y!=null)position(y);
  document.title=originalTitle;
  source.closest('.case').querySelector('.expand').focus({preventScroll:true});
 }
@@ -151,7 +155,13 @@ document.querySelectorAll('.case').forEach(article=>{
  article.onclick=e=>{
   if(e.target.closest('button:not(.expand),a,input')||!e.target.closest('.expand,.site'))return;
   const images=[...article.querySelectorAll('img')];
-  const index=Math.max(0,images.indexOf(e.target));
+  let image=e.target.closest('.bp,figure')?.querySelector('img')||e.target;
+  // Le calque supérieur peut être transparent au moment du clic.
+  if(article.dataset.case==='rivage')
+   image=article.querySelector(getComputedStyle(article.querySelector('.dusk')).opacity>.5?'.dusk img':'.day img');
+  if(article.dataset.case==='zephyr')
+   image=article.querySelector(getComputedStyle(article.querySelector('.arch')).opacity>.5?'.arch':'.patio');
+  const index=Math.max(0,images.indexOf(image));
   push(hash,{study:true,index,y:scrollY});
   study(article,index);
  };
